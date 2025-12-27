@@ -1,0 +1,73 @@
+\section{Legendre Transformation and Hamiltonian Formalism}
+
+\begin{definition}
+    Let $f: V \to \R$ be a convex function on a v.s. $V$. 
+    The \underbar{Legendre transformation} of $f$ is the function $f^* : V^* \to \R$ defined by
+    \[    f^*(p) := \sup_{v \in V} \left( p(v) - f(v) \right). \]
+\end{definition}
+
+If $f$ is differentiable, then the supremum is attained at $v$ such that $p = \pdv*{f}{v}$.
+Now consider a Lagrangian $L$ that is convex in speed, that is $D_2^2 L$ is positive definite.
+For this families of convex functions $\{L_{t,q} := L(t, q, \cdot) : T_qC \to \R\}_{t \in \R, q \in C}$, we can define the Legendre transformation for each $q$ and $t$:
+\begin{align*}
+    \R \times T^*C &\to \R \\
+    (t, q, v^*) &\mapsto L_{t,q}^*(v^*) = \sup_{v \in V} \left( v^*(v) - L(t, q, v) \right).
+\end{align*}
+
+\begin{definition}
+    The \underbar{generalized momentum} is defined by
+    \begin{align*}
+        p := \pdv{L}{v}
+    \end{align*}
+\end{definition}
+
+\begin{theorem}
+    [Hamilton's equations of motion]
+    The system of Euler-Lagrange equations, 
+    so $\dot{p} = \pdv*{L}{q}$ for a Lagrangian $L : \R \times TC \to \R$ 
+    that is convex in speed, 
+    is equivalent to the system of first-order ODEs
+    \begin{align*}
+        \dot{q} = \pdv{H}{p},\quad
+        \dot{p} = -\pdv{H}{q}
+    \end{align*}
+    with the \underbar{Hamiltonian} $H = \tau(L)$ for Legendre transformation $\tau$.
+\end{theorem}
+
+\begin{proof}
+    Consider the total differential of $H : \R \times T^*C \to \R$: 
+    \[ dH = \pdv{H}{q} dq + \pdv{H}{p} dp + \pdv{H}{t} dt \]
+    Since $H$ is the restriction of 
+    \[(t, q, v, p) \mapsto p(v) - L(t, q, v)\] 
+    to the submanifold defined by $p = \pdv*{L}{v}$, we have
+    \begin{align*}
+        dH &= d(p(v) - L(t, q, v)) \\
+        &= pdv + vdp - \pdv{L}{q} dq - \pdv{L}{v} dv - \pdv{L}{t} dt \\
+        &= vdp - \pdv{L}{q} dq - \pdv{L}{t} dt \quad \qty(\because \pdv{L}{v} = p).
+    \end{align*}
+    Comparing the coefficients, we get
+    \begin{align*}
+        \pdv{H}{p} = v, \quad \pdv{H}{q} = -\pdv{L}{q}, \quad \pdv{H}{t} = -\pdv{L}{t}.
+    \end{align*}
+    Thus, the Euler-Lagrange equation $\dot{p} = \pdv*{L}{q}$ is equivalent to $\dot{p} = -\pdv*{H}{q}$, and $\dot{q} = v = \pdv*{H}{p}$.
+\end{proof}
+
+\begin{proposition}
+    For a mechanical system with $L = T(v) - U(q)$ with $T = \frac{1}{2} v^T A v$ for positive definite $A$, 
+    the Hamiltonian is given by $H = T^*(p) + U(q)$ where $T^*(\pdv*{L}{v}) = T(v)$.
+    So, $H$ is the total energy.
+\end{proposition}
+\begin{proof} 
+    Under the restriction $p = \pdv*{L}{v}$,
+    \begin{align*}
+        \pdv{L}{v} = A v = p \implies v = A\inv p.
+    \end{align*}
+    Thus, $T^*(p)$ is computed as
+    \begin{align*}
+        T(v) &= \frac{1}{2} v^T A v = \frac{1}{2} (A\inv p)^T A (A\inv p) = \frac{1}{2} p^T A\inv p =: T^*(p).
+    \end{align*}
+    Therefore,
+    \begin{align*}
+        H &= p^T v - L = \frac{1}{2} p^T A\inv p + U(q) = T^*(p) + U(q).
+    \end{align*}
+\end{proof}

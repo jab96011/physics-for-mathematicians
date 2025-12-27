@@ -1,0 +1,331 @@
+\section{Thermodynamic Limit}
+We have seen that the \textit{entropy} is maximized under certain constraints in each ensemble.
+In this section, we will see how the differential entropy can be related to the thermodynamic entropy in the thermodynamic limit.
+\begin{definition}
+    The \uline{Boltzmann entropy} of the system with $\Lambda$, $N$, and $U$ is defined as
+    \[
+        S^B_{\Lambda; N}(U) := \log \mathrm{Vol}(\Omega_{\Lambda; U, N}),
+    \]
+\end{definition}
+We have seen that $S^B_{\Lambda; N}(U)$ is the maximized value of the differential entropy among all the probability measures on $\Omega_{\Lambda; N}$ with the constraint $H = U$.
+Then, is $S^B$ the same as the thermodynamic entropy $S$?
+To answer this question, we need to consider the \textit{thermodynamic limit}.
+\begin{definition}
+    The \uline{volume} of the system is defined as $V := \mathrm{Vol}(\Lambda)$.
+    The \uline{thermodynamic limit} is the limit $V \to \infty$, $N \to \infty$, with the particle density $\rho := N/V$ and the energy density $u := U/V$ fixed.
+\end{definition}
+In the thermodynamic limit, we define the \uline{thermodynamic entropy density} as
+\[
+    s(\rho, u) := \lim_{(\rho,u)} \frac{S^B_{\Lambda; N}(U)}{V},
+\]
+if the limit exists. Note that $\mathrm{Vol}(\Omega_{\Lambda; U, N})$ is the volume of a $Nd$-dimensional submanifold in classical mechanics, so $S^B_{\Lambda; N}(U)$ is proportional to $N$ in the most cases and hence the limit is expected to exist.
+
+Let there be two isolated systems(i.e. systems that do not interact with each other and each system is microcanonical ensemble) with the parameters $(\Lambda_1, N_1, U_1)$ and $(\Lambda_2, N_2, U_2)$, respectively. Then, the total Hamiltonian is additive as
+\[
+    H(\omega_1, \omega_2) = H_{\Lambda_1; N_1}(\omega_1) + H_{\Lambda_2; N_2}(\omega_2)
+\]
+for $\omega_1 \in \Omega_{\Lambda_1; N_1}$ and $\omega_2 \in \Omega_{\Lambda_2; N_2}$.
+And the volume of the microstate space is multiplicative:
+\[
+    \mathrm{Vol}(\Omega_{\Lambda_1 \sqcup \Lambda_2; U_1 : U_2, N_1 : N_2}) = \mathrm{Vol}(\Omega_{\Lambda_1; U_1, N_1}) \cdot \mathrm{Vol}(\Omega_{\Lambda_2; U_2, N_2}).
+\]
+Here, we denote by $\Omega_{\Lambda_1 \sqcup \Lambda_2; U_1 : U_2, N_1 : N_2}$ the microstate space of the combined system with the energy of the first system $U_1$ and that of the second system $U_2$, and the number of particles $N_1$ and $N_2$, respectively.
+Therefore, the Boltzmann entropy is additive:
+\[
+    S^B_{\Lambda_1 \sqcup \Lambda_2; N_1 : N_2}(U_1: U_2) = S^B_{\Lambda_1; N_1}(U_1) + S^B_{\Lambda_2; N_2}(U_2).
+\]
+Let the total energy and the total number of particles be $U = U_1 + U_2$ and $N = N_1 + N_2$, respectively.
+If we know the total energy and the total number of particles of the combined system, but do not know their distributions to each subsystem, the microstate space is given by all the possible distributions:
+\[
+    \Omega_{\Lambda_1 \sqcup \Lambda_2; U, N} = \bigcup_{U_1, N_1} \Omega_{\Lambda_1 \sqcup \Lambda_2; U_1 : U - U_1, N_1 : N - N_1}.
+\]
+Then, the Boltzmann entropy satisfies
+\begin{align*}
+    S^B_{\Lambda_1 \sqcup \Lambda_2; N}(U) &= \log \mathrm{Vol}(\Omega_{\Lambda_1 \sqcup \Lambda_2; U, N}) \\
+    &= \log \qty[\sum_{N_1 = 0}^N \int_0^U \mathrm{Vol}(\Omega_{\Lambda_1; U_1, N_1}) \cdot \mathrm{Vol}(\Omega_{\Lambda_2; U - U_1, N - N_1}) \, dU_1] \\
+    &= \log \qty[\sum_{N_1 = 0}^N \int_0^U \exp(S^B_{\Lambda_1; N_1}(U_1) + S^B_{\Lambda_2; N - N_1}(U - U_1)) \, dU_1] \\
+    &= \log \qty[\sum_{N_1 = 0}^N \int_0^U \exp(V(\alpha s(\rho_1, u_1) + (1 - \alpha) s(\rho_2, u_2) + o(1))) \, dU_1].
+\end{align*}
+where $\alpha = V_1 / V$, $\rho_i = N_i / V_i$, and $u_i = U_i / V_i$ for $i = 1, 2$. Here, we used the assumption that the thermodynamic entropy density of each subsystem exists.
+
+\begin{theorem}
+    Let the thermodynamic entropy densities $s(\rho_1, u_1)$ and $s(\rho_2, u_2)$ of the two subsystems $(\Lambda_1, V_1, N_1)$ and $(\Lambda_2, V_2, N_2)$ exist.
+    If $\bar{\rho}_1$ and $\bar{u}_1$ are the unique maximizers of the total entropy density function
+    \[
+        f(\rho_1, u_1) := \alpha s(\rho_1, u_1) + (1 - \alpha) s\qty(\frac{N}{V} - \alpha \rho_1, \frac{U}{V} - \alpha u_1),
+    \]
+    under the constraints $0 \leq \rho_1 \leq N\alpha/V$ and $0 \leq u_1 \leq U\alpha/V$, where $\alpha = V_1 / V$. Then, in the thermodynamic limit fixing $\alpha$, we have
+    \[
+        \mathbb{P}\qty(\abs{\rho_1 - \bar{\rho}_1} \geq \epsilon), \mathbb{P}\qty(\abs{u_1 - \bar{u}_1} \geq \epsilon) \to 0 \quad \forall \epsilon > 0.
+    \]
+\end{theorem}
+
+\begin{proof}
+    Firstly, consider the particle density $\rho_1$ of the first subsystem.
+    \begin{align*}
+        \mathbb{P}\qty(\abs{\rho_1 - \bar{\rho}_1} \geq \epsilon) &= \frac{\sum_{N_1 : {\abs{\rho_1 - \bar{\rho}_1} \geq \epsilon}}\int_0^U \mathrm{Vol}(\Omega_{\Lambda_1; U_1, N_1}) \cdot \mathrm{Vol}(\Omega_{\Lambda_2; U - U_1, N - N_1}) \, dU_1}{\sum_{N_1} \int_0^U \mathrm{Vol}(\Omega_{\Lambda_1; U_1, N_1}) \cdot \mathrm{Vol}(\Omega_{\Lambda_2; U - U_1, N - N_1}) \, dU_1} \\
+        &= \frac{\sum_{N_1 : {\abs{\rho_1 - \bar{\rho}_1} \geq \epsilon}} \int_0^U \exp(V(f(\rho_1, u_1) + o(1))) \, dU_1}{\sum_{N_1} \int_0^U \exp(V (f(\rho_1, u_1)+ o(1))) \, dU_1}.
+    \end{align*}
+    In the thermodynamic limit, the denominator can be written as
+    \begin{align*}
+        &\sum_{N_1} \int_0^U \exp(V (f(\rho_1, u_1) + o(1))) \, dU_1\\
+        &= \exp(V f(\bar{\rho}_1, \bar{u}_1)) \sum_{N_1} \int_0^U \exp(V (f(\rho_1, u_1) - f(\bar{\rho}_1, \bar{u}_1) + o(1))) \, dU_1
+    \end{align*}
+    However, since $f$ has a unique maximizer at $(\bar{\rho}_1, \bar{u}_1)$, the main contribution to the sum comes from the neighborhood of $(\bar{\rho}_1, \bar{u}_1)$.
+    Therefore, the denominator can be approximated as
+    \[
+        \sum_{N_1} \int_0^U \exp(V (f(\rho_1, u_1) + o(1))) \, dU_1 \approx \exp(V (f(\bar{\rho}_1, \bar{u}_1) + o(1))),
+    \]
+    which is called the \textit{Laplace's method}.
+
+    Next, we consider the numerator.
+    Using the same argument, we have
+    \begin{align*}
+        \sum_{N_1 : {\abs{\rho_1 - \bar{\rho}_1} \geq \epsilon}} \int_0^U \exp(V (f(\rho_1, u_1) + o(1))) \, dU_1 \approx \exp[V \qty(\sup_{\substack{\rho_1, u_1 \\ \abs{\rho_1 - \bar{\rho}_1} \geq \epsilon}} [f(\rho_1, u_1)] + o(1))].
+    \end{align*}
+    Since $f$ has a unique maximizer at $(\bar{\rho}_1, \bar{u}_1)$, we have
+    \[
+        \sup_{\substack{\rho_1, u_1 \\ \abs{\rho_1 - \bar{\rho}_1} \geq \epsilon}} [f(\rho_1, u_1)] < f(\bar{\rho}_1, \bar{u}_1).
+    \]
+    Therefore, we obtain
+    \[
+        \mathbb{P}\qty(\abs{\rho_1 - \bar{\rho}_1} \geq \epsilon) \approx \exp[V \qty(\sup_{\substack{\rho_1, u_1 \\ \abs{\rho_1 - \bar{\rho}_1} \geq \epsilon}} [f(\rho_1, u_1)] - f(\bar{\rho}_1, \bar{u}_1) + o(1))] \to 0
+    \]
+    as $V \to \infty$. We can prove the same result for the energy density $u_1$ in the same way.
+\end{proof}
+This theorem shows that the Boltzmann entropy satisfies the {maximum entropy principle} in the thermodynamic limit.
+
+\newpage
+Now, recall the canonical ensemble with the parameters $\Lambda$, $N$, and $\beta$.
+The partition function is given by
+\[
+    Z_{\beta, \Lambda; N} = \int_{\Omega_{\Lambda; N}} e^{-\beta H(\omega)} d\omega,
+\]
+Before discussing the thermodynamic limit of the canonical ensemble, we define the thermodynamic quantity called \uline{free energy}.
+\begin{definition}
+    The \uline{free energy density} is the Legendre transform of the thermodynamic entropy density with respect to the energy density:
+    \[
+        f(\beta, \rho) := \inf_{u \in \mathbb{R}} [\beta u - s(\rho, u)].
+    \]
+    Note that the free energy density is defined as $\inf_{u \in \mathbb{R}} [u - s(\rho, u)/\beta]$ in physics literature.
+\end{definition}
+
+\begin{theorem}
+    Assume that the thermodynamic entropy density $s(\rho, u)$ exists.
+    Then, the thermodynamic limit of the canonical partition function exists, and the free energy density is given by
+    \[
+        f(\beta, \rho) = - \lim_{V \to \infty} \frac{1}{V} \log Z_{\beta, \Lambda; N}
+    \]
+    Also, for the energy density $u := H/V$ in the canonical ensemble, we have
+    \[
+        \mathbb{P}\bigg(\Big|\big[\beta u - s(\rho, u) \big]- f(\beta, \rho)\Big| \geq \epsilon \bigg) \to 0 \quad \forall \epsilon > 0.
+    \]
+\end{theorem}
+
+\begin{proof}
+    We can rewrite the canonical partition function as
+    \begin{align*}
+        Z_{\beta, \Lambda; N} &= \int_{\Omega_{\Lambda; N}} e^{-\beta H(\omega)} d\omega \\
+        &= \int_0^\infty e^{-\beta U} \mathrm{Vol}(\Omega_{\Lambda; U, N}) \, dU \\
+        &= \int_0^\infty \exp[V(-\beta u + s(\rho, u) + o(1))] \, dU.
+    \end{align*}
+    Using the Laplace's method again, we have
+    \[
+        \lim_{V \to \infty} \frac{1}{V} \log Z_{\beta, \Lambda; N} = \sup_{u \in \mathbb{R}} [-\beta u + s(\rho, u)] = - f(\beta, \rho).
+    \]
+    Next, we consider the energy density $u$ in the canonical ensemble.
+    Let us denote by
+    \[
+        \mathcal{U}_\epsilon := \{ u \in \mathbb{R} : |\beta u - s(\rho, u) - f(\beta, \rho)| \geq \epsilon \}.
+    \]
+    Then, we have
+    \begin{align*}
+        \mathbb{P}(\mathcal{U}_\epsilon) &= \frac{\int_{\mathcal{U}_\epsilon} \exp[V(-\beta u + s(\rho, u) + o(1))] \, dU}{\int_0^\infty \exp[V(-\beta u + s(\rho, u) + o(1))] \, dU} \\
+        &\approx \frac{\exp[V(\sup_{u \in \mathcal{U}_\epsilon} (-\beta u + s(\rho, u)) + o(1))]}{\exp[V(f(\beta, \rho) + o(1))]}.
+    \end{align*}
+    However, the minimizer of $\beta u - s(\rho, u)$ is not in $\mathcal{U}_\epsilon$ by definition, so we have
+    \[
+        \inf_{u \in \mathcal{U}_\epsilon} (\beta u - s(\rho, u)) > f(\beta, \rho).
+    \]
+    Therefore, we obtain
+    \[
+        \mathbb{P}(\mathcal{U}_\epsilon) \approx \exp[V\qty(-\Big(f(\beta, \rho) - \inf_{u \in \mathcal{U}_\epsilon} (\beta u - s(\rho, u))\Big) + o(1))] \to 0
+    \]
+    as $V \to \infty$.
+\end{proof}
+This theorem shows that the energy density in the canonical ensemble concentrates on the minimizer of the function $\beta u - s(\rho, u)$ in the thermodynamic limit. Even though the canonical ensemble allows fluctuations of energy, the fluctuations vanish in the thermodynamic limit as if it were a microcanonical ensemble. It is called the \uline{ensemble equivalence}.
+
+We can do the same for the grand canonical ensemble with the parameters $\Lambda$, $\beta$, and $\mu$.
+The grand canonical partition function is given by
+\[
+    \mathcal{Z}_{\beta, \mu, \Lambda} = \sum_{N=0}^\infty \int_{\Omega_{\Lambda; N}} e^{\beta \mu N - \beta H(\omega)} d\omega = \sum_{N=0}^\infty \int_0^{\infty} e^{\beta \mu N - \beta U} dU.
+\]
+The following definition is similar to that of the free energy density.
+\begin{definition}
+    The \uline{grand potential density} is the Legendre transform of the free energy density with respect to the particle density:
+    \[
+        g(\beta, \mu) := \inf_{\rho \in \mathbb{R}} [-\beta \mu \rho + f(\beta, \rho)] = \inf_{u, \rho \in \mathbb{R}} [\beta u - \beta \mu \rho - s(\rho, u)].
+    \]
+\end{definition}
+\begin{theorem}
+    Assume that the thermodynamic entropy density $s(\rho, u)$ exists.
+    Then, the thermodynamic limit of the grand canonical partition function exists, and the grand potential density is given by
+    \[
+        g(\beta, \mu) = - \lim_{V \to \infty} \frac{1}{V} \log \mathcal{Z}_{\beta, \mu, \Lambda}.
+    \]
+    Also, for the energy density $u := H/V$ and the particle density $\rho := N/V$ in the grand canonical ensemble, we have
+    \[
+        \mathbb{P}\bigg(\Big|\big[\beta u - \beta \mu \rho - s(\rho, u) \big]- g(\beta, \mu)\Big| \geq \epsilon \bigg) \to 0 \quad \forall \epsilon > 0.
+    \]
+\end{theorem}
+\begin{proof}
+    It is similar to the previous theorem.
+\end{proof}
+
+\begin{remark}
+    If we assume that $s(\rho, u)$ is differentiable, the minimizers of the functions in the definitions of $f(\beta, \rho)$ and $g(\beta, \mu)$ satisfy
+    \[
+        \frac{\partial s}{\partial u}(\rho, u) = \beta, \quad \frac{\partial s}{\partial \rho}(\rho, u) = - \beta \mu.
+    \]
+    These equations correspond to the thermodynamic relations
+\end{remark}
+
+\begin{definition}
+    The \uline{grand canonical pressure} is defined as
+    \[
+        p(\beta, \mu) := - \frac{g(\beta, \mu)}{\beta}.
+    \]
+\end{definition}
+
+\begin{example}
+    [ideal gas revisited]
+    We will consider a lattice gas of non-interacting particles in the box $\Lambda \subset \mathbb{R}^d$, with the parameters $\beta > 0$ and $\mu \in \mathbb{R}$, $H \equiv 0$, $|\Lambda| = V$.
+    The grand canonical partition function is given by
+    \[
+        \mathcal{Z}_{\beta, \mu} = \sum_{N, U} e^{\beta\mu N - \beta U} |\Omega_{U, N}| = \sum_{N=0}^\infty \binom{V}{N}e^{\beta \mu N}  = (1 + e^{\beta \mu})^V.
+    \]
+    Then, the grand canonical pressure is obtained by taking the thermodynamic limit:
+    \[
+        p = \lim \frac{1}{\beta V} \log \mathcal{Z}_{\beta, \mu} = \frac{1}{\beta} \log(1 + e^{\beta \mu}).
+    \]
+    If we take the derivative with respect to $\mu$, we obtain the particle density:
+    \[
+        \rho = \frac{\partial p}{\partial \mu} = \frac{e^{\beta \mu}}{1 + e^{\beta \mu}}.
+    \]
+    Solving for $\mu$, we have
+    \[
+        \mu = \frac{1}{\beta} \log \frac{\rho}{1 - \rho}.
+    \]
+    Finally, we get
+    \[
+        p = -\frac{1}{\beta} \log(1 - \rho) = \rho T + O(\rho^2).
+    \]
+    For dilute gases, we have the ideal gas law $pV = NT$.
+\end{example}
+
+\begin{example}
+    [Ising model]
+    We will consider the Ising model on the $d$-dimensional cubic lattice $\mathbb{Z}^d$.
+    And the microstate space is given by $\Omega_{\Lambda; N} = \{ -1, 1\}^{\Lambda}$ for a finite subset $\Lambda \subset \mathbb{Z}^d$.
+    The Hamiltonian is given by
+    \[
+        H_{\Lambda; h}(\sigma) = - \sum_{\substack{\{i, j\} \subset \Lambda \\ |i - j| = 1}} \sigma_i \sigma_j - h \sum_{i \in \Lambda} \sigma_i,
+    \]
+    where $h \in \mathbb{R}$ is the external magnetic field, $\sigma$ is a spin configuration.
+    It is known as the simplest model which describes the ferromagnetic phase transition.
+    We may define total magnetization as
+    \[
+        M_{\Lambda}(\sigma) := \sum_{i \in \Lambda} \sigma_i,
+    \]
+    and the magnetization density as
+    \[
+        m_{\Lambda}(\sigma) := \frac{M_{\Lambda}(\sigma)}{|\Lambda|}.
+    \]
+    However, it is not easy to solve the Ising model exactly except for some special cases such as the one-dimensional case or the two-dimensional case without external magnetic field.
+    Therefore, let us consider the mean-field approximation of the Ising model, which is called the Curie-Weiss model.
+    Consider the nearest-neighbor interaction term in the Hamiltonian:
+    \[
+        \sum_{\substack{\{i, j\} \subset \Lambda \\ |i - j| = 1}} \sigma_i \sigma_j = \frac{1}{2} \sum_{i \in \Lambda} \sigma_i \sum_{\substack{j \in \Lambda \\ |i - j| = 1}} \sigma_j.
+    \]
+    $1/2$ is multiplied to avoid double counting.
+    Note that there are approximately $2d$ neighbors for each site in $\Lambda$.
+    In the mean-field approximation, we replace the sum over neighbors by its average value:
+    \[
+        \sum_{\substack{j \in \Lambda \\ |i - j| = 1}} \sigma_j \approx \frac{2d}{|\Lambda|} \sum_{j \in \Lambda} \sigma_j.
+    \]
+    Therefore, the Hamiltonian in the Curie-Weiss model is given by
+    \[
+        H_{\Lambda; h}^{CW}(\sigma) = - \frac{d}{|\Lambda|} \sum_{\{i, j\} \subset \Lambda} \sigma_i \sigma_j - h \sum_{i \in \Lambda} \sigma_i = - \frac{d}{|\Lambda|} \Big(\sum_{i \in \Lambda} \sigma_i \Big)^2 - h \sum_{i \in \Lambda} \sigma_i.
+    \]
+    Let us assume that the system is in the canonical ensemble with the parameters $\Lambda$, $\beta > 0$, and $h \in \mathbb{R}$.
+    The partition function is given by
+    \begin{align*}
+        Z_{\beta, \Lambda; h}^{CW} &= \sum_{\sigma \in \Omega_{\Lambda; N}} \exp\Big[\beta \frac{d}{|\Lambda|} \Big(\sum_{i \in \Lambda} \sigma_i \Big)^2 + \beta h \sum_{i \in \Lambda} \sigma_i\Big] \\
+        &= \sum_{M} \binom{|\Lambda|}{\frac{|\Lambda| + M}{2}} \exp\Big[\beta \frac{d}{|\Lambda|} M^2 + \beta h M\Big] \\
+        &= \sum_{m} \exp\Big[|\Lambda| \Big(\beta d m^2 + \beta h m + s(m) + o(1)\Big)\Big],
+    \end{align*}
+    where
+    \[
+        s(m) := - \frac{1 + m}{2} \log \frac{1 + m}{2} - \frac{1 - m}{2} \log \frac{1 - m}{2} \approx \frac{1}{|\Lambda|} \log \binom{|\Lambda|}{\frac{|\Lambda| (1 + m)}{2}} + o(1)
+    \]
+    is the entropy density for a fixed magnetization density $m$ (called binary entropy), and the sum is taken over $m = M / |\Lambda|$ with $M = -|\Lambda|, -|\Lambda| + 2, \ldots, |\Lambda|$.
+    In the thermodynamic limit $|\Lambda| \to \infty$, using the Laplace's method, we have
+    \[
+        \lim_{|\Lambda| \to \infty} \frac{1}{|\Lambda|} \log Z_{\beta, \Lambda; h}^{CW} = \sup_{m \in [-1, 1]} \Big[\beta d m^2 + \beta h m + s(m)\Big].
+    \]
+    
+    \begin{theorem}
+        Let us assume that $h = 0$ on the Curie-Weiss model.
+        Then, in the thermodynamic limit $|\Lambda| \to \infty$, we have
+        \begin{enumerate}[(i)]
+            \item If $\beta \leq \frac{1}{2d} =: \beta_c$, 
+            \[
+                \mathbb{P}(|m| \geq \epsilon) \to 0 \quad \forall \epsilon > 0.
+            \]
+            \item If $\beta > \beta_c$, there exists $m^* = m^*(\beta, d) > 0$ such that
+            \[
+                \mathbb{P}(||m| - m^*| \geq \epsilon) \to 0 \quad \forall \epsilon > 0.
+            \]
+            Also, $m^*$ is the unique positive solution of the equation
+            \[
+                m = \tanh(2 \beta d m).
+            \]
+            It is called the \uline{spontaneous magnetization}.
+        \end{enumerate} 
+    \end{theorem}
+
+    \begin{proof}
+        When $h = 0$, the function to be maximized is
+        \[
+            f(m) := \beta d m^2 + s(m)
+        \]
+        which is an even function.
+        By differentiating $f$, we have
+        \[
+            f'(m) = 2 \beta d m - \frac{1}{2} \log \frac{1 + m}{1 - m}, \quad f''(m) = 2 \beta d - \frac{1}{1 - m^2}.
+        \]
+        \begin{enumerate}[(i)]
+            \item If $\beta \leq \beta_c$, we have $f''(m) \leq 0$ for all $m \in [0, 1)$.
+            Therefore, $f'(m)$ is monotonically decreasing in $[0, 1)$ and $f'(m) = 0$ has the unique solution $m = 0$.
+            Thus, $f(m)$ has the unique maximizer at $m = 0$.
+            \item If $\beta > \beta_c$, we have $f''(0) > 0$.
+            Since $f''(m) \to -\infty$ as $m \to 1$, there exists $m_1 \in (0, 1)$ such that $f''(m) > 0$ for $m \in (0, m_1)$ and $f''(m) < 0$ for $m \in (m_1, 1)$.
+            Therefore, $f'(m)$ is increasing in $(0, m_1)$ and decreasing in $(m_1, 1)$.
+            Since $f'(0) = 0$ and $\lim_{m \to 1} f'(m) = -\infty$, there exists a unique $m^* \in (0, 1)$ such that $f'(m^*) = 0$.
+            Thus, $f(m)$ has two maximizers at $m = \pm m^*$.
+            Note that $m^*$ satisfies the equation
+            \[
+                f'(m^*) = 0 \iff m^* = \tanh(2 \beta d m^*).
+            \]
+        \end{enumerate}
+        Then, we can apply the same argument as in the previous theorems to complete the proof.
+    \end{proof}
+
+    This theorem shows that if the temperature $T$ is lower than the critical temperature $T_c = 1/\beta_c = 2d$, the spins likely align in one direction even if there is no external magnetic field. This phenomenon is called the \textit{spontaneous symmetry breaking}.
+    Similar analysis can be done for the case $h \neq 0$, with the equation
+    \[
+        m = \tanh(2 \beta d m + \beta h).
+    \]
+    Unlike the case $h = 0$, there is always a unique nonzero maximizer $m^*$ for any $\beta > 0$ and $h \in \mathbb{R}$ (even if there are multiple solutions to the equation $f'(m) = 0$ for some $\beta$).
+    That is, the spins likely align in the direction of the external magnetic field.
+\end{example}

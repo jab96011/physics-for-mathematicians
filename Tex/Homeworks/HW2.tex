@@ -1,0 +1,173 @@
+\section{Homework 2}
+
+\begin{titleproblembox}{1}{Action and Hamilton-Jacobi equation}
+    Consider a point particle with mass $1$ in $\R$ (so on a line) with coordinate $q$ with uniform acceleration $a$ in the negative $q$ direction, so $\ddot{q} = -a$.
+    \begin{enumerate}[(a)]
+        \item Write down the Lagragian for the motion of such a particle, and give the associated Hamiltonian using the Legendre transformation.
+        \item Assume that $q_0 = 0$. Given $t > 0$, find for every $q_1$ a solution
+        \[
+            s \mapsto q(s)
+        \]
+        to the Euler-Lagrange equations such that $q(0) = q_0$ and $q(t) = q_1$.
+        \item Compute the action of this solution and use this action to find a solution to the Hamilton-Jacobi equations.
+    \end{enumerate}
+\end{titleproblembox}
+
+\paragraph{(a)}
+Since $\ddot{q} = -a$, the potential energy is given by $V(q) = a q$.
+Thus, the Lagrangian is
+\[
+    L(q, \dot{q}) = T - V = \frac{1}{2} \dot{q}^2 - a q.
+\]
+The conjugate momentum is $p = \pdv*{L}{\dot{q}} = \dot{q}$.
+Therefore, the Hamiltonian is
+\[
+    H(q, p) = p \dot{q} - L = p^2 - \left( \frac{1}{2} p^2 - a q \right) = \frac{1}{2} p^2 + a q.
+\] 
+
+\paragraph{(b)}
+The Euler-Lagrange equation is
+\[
+    \frac{d}{dt} \pdv{L}{\dot{q}} - \pdv{L}{q} = 0 \implies \ddot{q} = -a.
+\]
+The general solution is
+\[
+    q(s) = -\frac{a}{2} s^2 + v_0 s + q_0.
+\]
+Since $q_0 = 0$, we have
+\[
+    q(s) = -\frac{a}{2} s^2 + v_0 s.
+\]
+Using the boundary condition $q(t) = q_1$, we have
+\[
+    q(t) = -\frac{a}{2} t^2 + v_0 t = q_1 \implies v_0 = \frac{q_1}{t} + \frac{a}{2} t.
+\]
+Thus, the solution is
+\[
+    q(s) = -\frac{a}{2} s^2 + \left( \frac{q_1}{t} + \frac{a}{2} t \right) s.
+\]
+
+\paragraph{(c)}
+The action is
+\begin{align*}
+    S_{0, t}(q) &= \int_0^t L(q(s), \dot{q}(s)) \,ds \\
+    &= \int_0^t \left( \frac{1}{2} \dot{q}(s)^2 - a q(s) \right) ds \\
+    &= \int_0^t \left( \frac{1}{2} \left( -a s + \frac{q_1}{t} + \frac{a}{2} t \right)^2 - a \left( -\frac{a}{2} s^2 + \left( \frac{q_1}{t} + \frac{a}{2} t \right) s \right) \right) ds \\
+    &= \frac{q_1^2}{2 t} - \frac{a q_1 t}{2} - \frac{a^2 t^3}{24}.
+\end{align*}
+Take an ansatz $\bar{S} : (0, \infty) \times \R \to \R$ defined by
+\[
+    \bar{S}(t, q) = \frac{q^2}{2 t} - \frac{a q t}{2} - \frac{a^2 t^3}{24}
+\]
+for the solution to the Hamilton-Jacobi equation. 
+Then, we have
+\[
+    \pdv{\bar{S}}{t} = -\frac{q^2}{2 t^2} - \frac{a q}{2} - \frac{a^2 t^2}{8}, \quad \pdv{\bar{S}}{q} = \frac{q}{t} - \frac{a t}{2}.
+\]
+Thus,
+\begin{align*}
+    \pdv{\bar{S}}{t} + H\left( t, q, \pdv{\bar{S}}{q} \right) &= -\frac{q^2}{2 t^2} - \frac{a q}{2} - \frac{a^2 t^2}{8} + \frac{1}{2} \left( \frac{q}{t} - \frac{a t}{2} \right)^2 + a q \\
+    &= -\frac{q^2}{2 t^2} - \frac{a q}{2} - \frac{a^2 t^2}{8} + \frac{q^2}{2 t^2} - \frac{a q}{2} + \frac{a^2 t^2}{8} + a q \\
+    &= 0.
+\end{align*}
+Therefore, $\bar{S}(t, q)$ is a solution to the Hamilton-Jacobi equation.
+\newpage
+
+\begin{titleproblembox}{2}{Capacitance}
+    We consider two parrel disks of radius $R$, seperated by a distance $d$
+    \[
+        D_\pm = \{(x,y,z) : x^2 + y^2 \leq R^2, z = \pm d/2\}.
+    \]
+    Assume that $D_\pm$ has chasrge $\pm Q$, and that this charge is uniformly spread out.
+    Compute the potential difference between the plates in the center.
+    
+    \noindent\textbf{Remark.} Typically one assumes that each plate is a perfect conductor, i.e. charges can move freely around. This implies that the potential is constant along the plate. If the plates are very large and the distance relatively small, then the charge distribution will be approximately uniform. The capacitance is defined as
+    \[
+        C = \frac{Q}{V},
+    \]
+    If you want a more challenging problem, then you can also try the case of rectangular plates.
+\end{titleproblembox}
+
+Since the charge is uniformly spread out, the surface charge density on $D_\pm$ is given by
+\[
+    \rho_\pm = \pm \frac{Q}{\pi R^2}.
+\]
+The potential at the center between the plates is
+\begin{align*}
+    \phi(0, 0, z) &= \frac{1}{4 \pi \epsilon_0} \left( \int_{D_+} \frac{\rho_+}{\sqrt{x'^2 + y'^2 + (z - d/2)^2}} \,dA' + \int_{D_-} \frac{\rho_-}{\sqrt{x'^2 + y'^2 + (z + d/2)^2}} \,dA' \right) \\
+    &= \frac{1}{4 \pi \epsilon_0} \left( \int_{0}^{2\pi} \int_{0}^{R} \frac{\frac{Q}{\pi R^2} r'}{\sqrt{r'^2 + (z - d/2)^2}} \,dr' d\theta' + \int_{0}^{2\pi} \int_{0}^{R} \frac{-\frac{Q}{\pi R^2} r'}{\sqrt{r'^2 + (z + d/2)^2}} \,dr' d\theta' \right) \\
+    &= \frac{Q}{2 \pi \epsilon_0 R^2} \left( \int_{0}^{R} \frac{r'}{\sqrt{r'^2 + (z - d/2)^2}} \,dr' - \int_{0}^{R} \frac{r'}{\sqrt{r'^2 + (z + d/2)^2}} \,dr' \right) \\
+    &= \frac{Q}{2 \pi \epsilon_0 R^2} \left( \sqrt{R^2 + (z - d/2)^2} - |z - d/2| - \sqrt{R^2 + (z + d/2)^2} + |z + d/2| \right).
+\end{align*}
+Thus, the potential difference between the plates in the center is
+\begin{align*}
+    V &= \phi(0, 0, d/2) - \phi(0, 0, -d/2) = \frac{Q}{\pi \epsilon_0 R^2} (d - \sqrt{R^2 + d^2} + R).
+\end{align*}
+
+\newpage
+
+\begin{titleproblembox}{3}{Vector potential of a current}
+    Consider current through a square loop. In other words, we are given a directed graph embedded in $\R^3$ with vertices $v_1 = (-1, -1, 0)$, $v_2 = (1, -1, 0)$, $v_3 = (1, 1, 0)$, and $v_4 = (-1, 1, 0)$ connected by directed line segments $v_1 v_2$ , $v_2 v_3$, $v_3 v_4$, and $v_4 v_1$ with current density $1$.
+    \begin{enumerate}[(a)]
+        \item Write down an integral formula for a vector potential in the Coulomb case.
+        \item Evaluate the integrals to obtain the vector potential.
+        \item Compute the magnetic field as a function of $(x, y, z)$.
+    \end{enumerate}
+\end{titleproblembox}
+
+\paragraph{(a)}
+Since there is no $z$ component of the current, we have $A = (A_x, A_y, 0)$.
+\begin{align*}
+    A_x(r) &= \frac{\mu_0}{4 \pi} \oint \frac{J_x(r')}{|r - r'|} \,dx' \\
+    &= \frac{\mu_0}{4 \pi} \left( \int_{-1}^{1} \frac{1}{\sqrt{(x - x')^2 + (y + 1)^2 + z^2}} \,dx' + \int_{1}^{-1} \frac{1}{\sqrt{(x - x')^2 + (y - 1)^2 + z^2}} \,dx' \right) \\
+    &= \frac{\mu_0}{4 \pi} \left( \int_{-1}^{1} \frac{1}{\sqrt{(x - x')^2 + (y + 1)^2 + z^2}} \,dx' - \int_{-1}^{1} \frac{1}{\sqrt{(x - x')^2 + (y - 1)^2 + z^2}} \,dx' \right). \\
+    A_y(r) &= \frac{\mu_0}{4 \pi} \oint \frac{J_y(r')}{|r - r'|} \,dy' \\
+    &= \frac{\mu_0}{4 \pi} \left( \int_{-1}^{1} \frac{1}{\sqrt{(x - 1)^2 + (y - y')^2 + z^2}} \,dy' - \int_{-1}^{1} \frac{1}{\sqrt{(x + 1)^2 + (y - y')^2 + z^2}} \,dy' \right).
+\end{align*} 
+
+\paragraph{(b)}
+To compute the integral, let us think about the integral
+\[
+    I(a, b) = \int_{-1}^{1} \frac{1}{\sqrt{(u - a)^2 + b^2}} \,du.
+\]
+Using the substitution $w = u - a$, we can use hyperbolic substitution to compute the integral:
+\begin{align*}
+    I(a, b) &= \int_{-1 - a}^{1 - a} \frac{1}{\sqrt{w^2 + b^2}} \,dw = \left[ \sinh^{-1} \left( \frac{w}{b} \right) \right]_{-1 - a}^{1 - a}\\
+    &= \ln \left( 1 - a + \sqrt{(1 - a)^2 + b^2} \right) - \ln \left( -1 - a + \sqrt{(1 + a)^2 + b^2} \right) \\
+    &= \ln \left( \frac{1 - a + \sqrt{(1 - a)^2 + b^2}}{-1 - a + \sqrt{(1 + a)^2 + b^2}} \right).
+\end{align*}
+Thus, we have
+\begin{align*}
+    A_x(r) &= \frac{\mu_0}{4 \pi} \left( I(x, y + 1) - I(x, y - 1) \right) \\
+    &= \frac{\mu_0}{4 \pi} \ln \left( \frac{(1 - x + \sqrt{(1 - x)^2 + (y + 1)^2 + z^2})(-1 - x + \sqrt{(1 + x)^2 + (y - 1)^2 + z^2})}{(-1 - x + \sqrt{(1 + x)^2 + (y + 1)^2 + z^2})(1 - x + \sqrt{(1 - x)^2 + (y - 1)^2 + z^2})} \right). \\
+    A_y(r) &= \frac{\mu_0}{4 \pi} \left( I(y, x - 1) - I(y, x + 1) \right) \\
+    &= \frac{\mu_0}{4 \pi} \ln \left( \frac{(1 - y + \sqrt{(1 - y)^2 + (x - 1)^2 + z^2})(-1 - y + \sqrt{(1 + y)^2 + (x + 1)^2 + z^2})}{(-1 - y + \sqrt{(1 + y)^2 + (x - 1)^2 + z^2})(1 - y + \sqrt{(1 - y)^2 + (x + 1)^2 + z^2})} \right).
+\end{align*}
+
+\paragraph{(c)}
+The magnetic field is given by
+\[
+    B = \nabla \times A = \left( \pdv{A_z}{y} - \pdv{A_y}{z}, \pdv{A_x}{z} - \pdv{A_z}{x}, \pdv{A_y}{x} - \pdv{A_x}{y} \right) = \left( - \pdv{A_y}{z}, \pdv{A_x}{z}, \pdv{A_y}{x} - \pdv{A_x}{y} \right).
+\]
+
+Let us define
+\[
+    f_\pm(x, y, z) = ((y \pm 1)^2 + z^2)^{1/2}, \quad g_\pm(x, y, z) = ((x \pm 1)^2 + z^2)^{1/2}.
+\]
+\[
+    F_\pm(x,y,z) = \frac{1 - x}{f_\pm(x,y,z)^2 + (1 - x)^2} + \frac{1 + x}{f_\pm(x,y,z)^2 + (1 + x)^2},
+\]
+\[
+    G_\pm(x,y,z) = \frac{1 - y}{g_\pm(x,y,z)^2 + (1 - y)^2} + \frac{1 + y}{g_\pm(x,y,z)^2 + (1 + y)^2}.
+\]
+and the unit vector fields
+\[
+    \hat{\phi}_{12}(x,y,z) = \frac{(y + 1)\hat{e}_z - z\hat{e}_y}{f_+(x,y,z)^2}, \quad \hat{\phi}_{34}(x,y,z) = -\frac{(y - 1)\hat{e}_z - z\hat{e}_y}{f_-(x,y,z)^2},
+\]
+\[
+    \hat{\phi}_{23}(x,y,z) = \frac{(x - 1)\hat{e}_z + z\hat{e}_x}{g_-(x,y,z)^2}, \quad \hat{\phi}_{41}(x,y,z) = -\frac{(x + 1)\hat{e}_z + z\hat{e}_x}{g_+(x,y,z)^2}.
+\]
+Then, we have (after a long computation)
+\[
+    B = \frac{\mu_0}{4 \pi} \left( \frac{F_+}{f_+}\hat{\phi}_{12} + \frac{G_-}{g_-}\hat{\phi}_{23} + \frac{F_-}{f_-}\hat{\phi}_{34} + \frac{G_+}{g_+}\hat{\phi}_{41} \right).
+\]

@@ -1,0 +1,325 @@
+\section{Microstates and ensembles}
+How do the macroscopic properties come from the microscopic properties of each particle?
+We now consider a collective behavior of many($\sim 10^{23}$) particles.
+Let us denote the set of microstates as $\Omega$,
+and a Hamiltonian function $H : \Omega \to \R$.
+
+\begin{example}
+    For the classical particles, we have
+    \[
+        \Omega = T^*C \cong \R^{3N} \times \R^{3N} = \qty{(q_1, \ldots, q_N, p_1, \ldots, p_N) | q_i, p_i \in \R^3},
+    \]
+\end{example}
+\begin{example}
+    For the quantum two-level lattice system, we have
+    \[
+        \Omega = \{+1, -1\}^N.
+    \]
+\end{example}
+
+Let us consider a situation we know some macroscopic quantities. 
+Then, we don't know the exact microstate, but we can consider all the possible microstates that satisfy the macroscopic constraints and the distribution of these microstates. 
+However, we need to restrict the microstates to a reasonable subset to define a probability measure.
+We may restrict our interest to the bounded subset of the configuration space as $\Lambda$. 
+For example, for the classical particles, we may consider the box $\Lambda = [0, L]^3 \subset \R^3$, or we may consider the finite lattice $\Lambda = \{1, \ldots, L\}^d \subset \Z^d$ for the quantum lattice system.
+Then, we consider the restriction of $\Omega$ to $\Lambda$ with $N$ particles, denoted by $\Omega_{\Lambda; N}$.
+
+\begin{definition}
+    Assume $\Lambda$, $N$, $U$ are fixed. The \uline{microcanonical ensemble} is the probability space $(\Omega_{\Lambda; N}, \mathcal{F}, \mu^{\mathrm{mic}}_{U})$, where
+    the probability measure $\mu^{\mathrm{mic}}_{U}$ is defined as
+    \[
+        \mu^{\mathrm{mic}}_{U}(A) := \frac{\mathrm{Vol}(A \cap \Omega_{\Lambda; U, N})}{\mathrm{Vol}(\Omega_{\Lambda; U, N})}
+    \]
+    and the energy shell $\Omega_{\Lambda; U, N} = (H_{\Lambda; N})\inv(U)$
+\end{definition}
+\begin{definition}
+    Let $\mu$ be a probability measure on the measurable set $\Omega$. The \uline{differential entropy} of $\mu$ is defined as
+    \[
+        S(\mu) := - \int_\Omega \nu(\omega) \log \nu(\omega) \, d\omega.
+    \]
+    for $d\mu = \nu(\omega) d\omega$, with the natural measure $\omega$ on $\Omega$.
+\end{definition}
+
+But, what is entropy?
+To answer this question, let us introduce the information theoretic viewpoint.
+Shannon said that information is contained in random variables.
+To follow his idea, let us consider the finite microstates set $I = \{x_1, \ldots, x_n\}$.
+\begin{definition}
+    Let $\mu$ be a probability measure on the finite set $I = \{x_1, \ldots, x_n\}$.
+    The \uline{Shannon entropy} of $\mu$ is defined as
+    \[
+        S(\mu) := - \sum_{i=1}^n \mu(x_i) \log \mu(x_i).
+    \]
+\end{definition}
+
+\begin{remark}
+    If the discrete topology is given on $\Omega$, then the differential entropy coincides with the Shannon entropy.
+\end{remark}
+
+\begin{definition}
+    A \uline{code} is a function 
+    \[
+        C : I = \{x_1, \ldots, x_n\} \to \{0, 1\}^*
+    \]
+    where $\{0, 1\}^*$ is the set of finite binary strings.
+    If the code is bijective, it is called \uline{lossless}.
+    The code is \uline{decipherable} if any string from $\{0, 1\}^*$ is the image(codeword) of at most one element in $I$.
+\end{definition}
+
+\begin{definition}
+    A function $X : \Omega \to I = \{x_1, \ldots, x_n\}$ is called a \uline{discrete random variable}. And the function
+    \[
+        \mu : I \to [0, 1], \quad \mu(x_i) := \mathbb{P}(X = x_i)
+    \]
+    is called the \uline{probability distribution of $X$}.
+\end{definition}
+
+\begin{remark}
+    We will write $0 \log 0 := 0$. Then, the Shannon entropy of the determined distribution
+    \[
+        \mu(x_i) = \begin{cases}
+            1, & i = i_0 \\
+            0, & i \neq i_0
+        \end{cases}
+    \]
+    is zero. 
+    We call $-\log \mu(x_i)$ the \uline{information content} of the event $X = x_i$. 
+    Then, the high probability is less surprising, so it contains less information.
+    Therefore, the Shannon entropy can be interpreted as the expected information content.
+\end{remark}
+
+\begin{theorem}
+    For any probability measure $\mu$ on $I = \{x_1, \ldots, x_n\}$, the Shannon entropy satisfies
+    \[
+        0 \leq S(\mu) \leq \log n,
+    \]
+    with the upper bound attained if and only if $\mu$ is the uniform distribution.
+\end{theorem}
+\begin{proof}
+    Use Lagrange multipliers to maximize $S(\mu)$ under the constraint $\sum_{i=1}^n \mu_i = 1$.
+    We have
+    \[
+        \pdv{}{ \mu_i} \qty(- \sum_{i=1}^n \mu_i \log \mu_i - \lambda (\sum_{i=1}^n \mu_i - 1)) = - \log \mu_i - 1 - \lambda = 0.
+    \]
+    Using the constraint, we have $\mu_i = 1/n$ for all $i$, which gives $S(\mu) = \log n$.
+\end{proof}
+\begin{definition}
+    Let $X : \Omega \to I = \{x_1, \ldots, x_n\}$ and $Y : \Omega \to J = \{y_1, \ldots, y_m\}$ be discrete random variables.
+    The joint distribution of $(X, Y)$ is defined as
+    \[
+        \mu_{X, Y} : I \times J \to [0, 1], \quad \mu_{X, Y}(x_i, y_j) := \mathbb{P}(X = x_i, Y = y_j).
+    \]
+    We say that $X$ and $Y$ are \uline{independent} if
+    \[
+        \mu_{X, Y}(x_i, y_j) = \mu_X(x_i) \mu_Y(y_j) \quad \forall i, j.
+    \]
+\end{definition}
+
+\begin{proposition}
+    If $X$ and $Y$ are independent, then
+    \[
+        S(\mu_{X, Y}) = S(\mu_X) + S(\mu_Y).
+    \]
+\end{proposition}
+\begin{proof}
+    We have
+    \begin{align*}
+        S(\mu_{X, Y}) = S(\mu_X \otimes \mu_Y)
+        &= - \sum_{i=1}^n \sum_{j=1}^m \mu_X(x_i) \mu_Y(y_j) \log (\mu_X(x_i) \mu_Y(y_j)) = S(\mu_X) + S(\mu_Y).
+    \end{align*}
+\end{proof}
+
+\begin{theorem}
+    [Shannon's noiseless coding theorem I]
+    Let $X : \Omega \to I = \{x_1, \ldots, x_n\}$ be a discrete random variable with probability distribution $\mu$. Then,
+    \begin{enumerate}
+        \item There is a decipherable code $f : I \to \{0, 1\}^*$ such that the expected length of the codewords satisfies
+        \[
+            \mathbb{E}[L(f)] := \sum_{i=1}^n \mu(x_i) \abs{f(x_i)} < S(\mu) + 1.
+        \]
+        \item For any decipherable code $g : I \to \{0, 1\}^*$, the expected length of the codewords satisfies
+        \[
+            \mathbb{E}[L(g)] \geq S(\mu).
+        \]
+    \end{enumerate}
+\end{theorem}
+\begin{remark}
+    If we choose $f$ as in (1) (for example, Huffman coding), then the expected length of codewords is approximately the Shannon entropy.
+\end{remark}
+
+\begin{definition}
+    Let $X : \Omega \to I = \{x_1, \ldots, x_n\}$ be a random variable. 
+    The \uline{independent, identically distributed; i.i.d.} sequence of random variables $(X_1, \ldots, X_N)$ is defined as
+    \[
+        X_k(\omega_1, \ldots, \omega_N) := X(\omega_k), \quad k = 1, \ldots, N,
+    \]
+    where $(\omega_1, \ldots, \omega_N) \in \Omega^N$.
+\end{definition}
+
+\begin{theorem}
+    [Shannon's noiseless coding theorem II]
+    Let $X : \Omega \to I = \{x_1, \ldots, x_n\}$ be a discrete random variable with probability distribution $\mu$, and $L^{(d)}$ be a length of codeword for length $d$ i.i.d. sequence of random variables $(X_1, \ldots, X_d)$.
+    Then, there exists a decipherable code $f : I \to \{0, 1\}^*$ such that
+    \[
+        S(X) \leq \mathbb{E}\qty[\frac{L^{(d)}}{d}] < S(X) + \frac{1}{d}.
+    \]
+\end{theorem}
+\begin{proof}
+    By applying Shannon's noiseless coding theorem I to the i.i.d. copy of $X$, we have a decipherable code $f : I^d \to \{0, 1\}^*$ such that
+    \[
+        S(X_1, \ldots, X_d) \leq \mathbb{E}[L(f)] < S(X_1, \ldots, X_d) + 1.
+    \]
+    But, by the independence, we have
+    \[
+        S(X_1, \ldots, X_d) = d S(X).
+    \]
+    Dividing by $d$ gives the desired result.
+\end{proof}
+Therefore, the Shannon entropy is the optimal compression rate for the i.i.d. sequence of random variables. 
+That is, the Shannon entropy measures the amount of information contained in the random variable.
+
+\begin{remark}
+    We cannot interprete the differential entropy as the amount of information directly.
+    However, it gives the equivalent maximization principle as the Shannon entropy, that is, uniform distribution maximizes the differential entropy among all the probability measures on the bounded set.
+\end{remark}
+
+\begin{theorem} \label{thm:microcanonical_max_entropy}
+    The microcanonical ensemble maximizes the differential entropy among all the probability measures on $\Omega_{\Lambda; N}$ with the constraint $H= U$.
+\end{theorem}
+
+\begin{proof}
+    One can easily check that
+    \[
+        a \log a - b\log b \leq (a - b)(1 + \log a), \quad a, b > 0.
+    \]
+    The constraint $H = U$ implies that the support of any probability measure $\mu$ on $\Omega_{\Lambda; N}$ with the constraint $H = U$ is contained in $\Omega_{\Lambda; U, N}$.
+    Then, we have
+    \begin{align*}
+        S(\mu) - S(\mu^{\mathrm{mic}}_{U}) &= - \int_{\Omega_{\Lambda; U, N}} \nu(\omega) \log \nu(\omega) d\omega + \int_{\Omega_{\Lambda; U, N}} \nu^{\mathrm{mic}}_{U}(\omega) \log \nu^{\mathrm{mic}}_{U}(\omega) d\omega \\
+        &\leq - \int_{\Omega_{\Lambda; U, N}} (\nu(\omega) - \nu^{\mathrm{mic}}_{U}(\omega)) (1 + \log \nu^{\mathrm{mic}}_{U}(\omega)) d\omega \\
+        &= - \int_{\Omega_{\Lambda; U, N}} (\nu(\omega) - \nu^{\mathrm{mic}}_{U}(\omega)) \qty(1 + \log \frac{1}{\mathrm{Vol}(\Omega_{\Lambda; U, N})}) d\omega \\
+        &= - \qty(1 + \log \frac{1}{\mathrm{Vol}(\Omega_{\Lambda; U, N})}) \qty[\int_{\Omega_{\Lambda; U, N}} \nu(\omega) d\omega - \int_{\Omega_{\Lambda; U, N}} \nu^{\mathrm{mic}}_{U}(\omega) d\omega]
+        \\
+        &= 0.
+    \end{align*}
+    for any probability measure $\mu$ on $\Omega_{\Lambda; N}$ with the constraint $H = U$.
+\end{proof}
+
+Theorem \ref{thm:microcanonical_max_entropy} tells that the microcanonical ensemble maximizes the \textit{entropy} under the energy constraint, which is consistent to the thermodynamics.
+Microcanonical ensemble is suitable when we consider the isolated system with fixed energy.
+However, in reality, it is hard to isolate the system perfectly.
+Then, the system in equilibrium has small \uline{fluctuations} of energy around the fixed energy.
+We now consider the new constraint $\mathbb{E}[H] = U$ instead of $H = U$.
+
+\begin{definition}
+    Assume $\Lambda$, $N$, $U$ are fixed, with 
+    \[
+        \inf_{\omega \in \Omega_{\Lambda; N}} [H(\omega)] \leq U \leq \sup_{\omega \in \Omega_{\Lambda; N}} [H(\omega)].
+    \]
+    The \uline{canonical ensemble} is the probability space $(\Omega_{\Lambda; N}, \mathcal{F}, \mu^{\mathrm{can}}_{\beta})$, where
+    the probability measure $\mu^{\mathrm{can}}_{\beta}$ is defined as
+    \[
+        \mu^{\mathrm{can}}_{\beta}(A) := \frac{\int_A e^{-\beta H(\omega)} d\omega}{\int_{\Omega_{\Lambda; N}} e^{-\beta H(\omega)} d\omega},
+    \]
+    for the \uline{inverse temperature} $\beta$ satisfying
+    \[
+        \mathbb{E}[H] = \int_{\Omega_{\Lambda; N}} H(\omega) \dd\mu^{\mathrm{can}}_{\beta}(\omega) = U.
+    \]
+    And the \uline{canonical partition function} is defined as
+    \[
+        Z_{\beta} := \int_{\Omega_{\Lambda; N}} e^{-\beta H(\omega)} d\omega.
+    \]
+\end{definition}
+
+\begin{theorem}
+    The canonical ensemble maximizes the differential entropy among all the probability measures on $\Omega_{\Lambda; N}$ with the constraint $\mathbb{E}[H] = U$.
+\end{theorem}
+
+\begin{proof}
+    For any probability measure $\mu$ on $\Omega_{\Lambda; N}$ with the constraint $\mathbb{E}[H] = U$, we have
+    \begin{align*}
+        S(\mu) - S(\mu^{\mathrm{can}}_{\beta}) &= - \int_{\Omega_{\Lambda; N}} \nu(\omega) \log \nu(\omega) d\omega + \int_{\Omega_{\Lambda; N}} \nu^{\mathrm{can}}_{\beta}(\omega) \log \nu^{\mathrm{can}}_{\beta}(\omega) d\omega \\
+        &\leq - \int_{\Omega_{\Lambda; N}} (\nu(\omega) - \nu^{\mathrm{can}}_{\beta}(\omega)) (1 + \log \nu^{\mathrm{can}}_{\beta}(\omega)) d\omega \\
+        &= - \int_{\Omega_{\Lambda; N}} (\nu(\omega) - \nu^{\mathrm{can}}_{\beta}(\omega)) (1 - \log Z_{\beta} - \beta H(\omega)) d\omega \\
+        &= \beta \qty(\int_{\Omega_{\Lambda; N}} H(\omega) \nu^{\mathrm{can}}_{\beta}(\omega) d\omega - \int_{\Omega_{\Lambda; N}} H(\omega) \nu(\omega) d\omega) = 0.
+    \end{align*}
+\end{proof}
+
+\begin{remark}
+    The mapping $\beta \mapsto \mathbb{E}[H]$ is monotonically decreasing and $C^1$, so the parameter $\beta$ is uniquely determined from $U$ for 
+    \[
+        \inf_{\omega \in \Omega_{\Lambda; N}} [H(\omega)] < U < \sup_{\omega \in \Omega_{\Lambda; N}} [H(\omega)].
+    \]
+\end{remark}
+
+\begin{definition}
+    Assume $\Lambda$, $U$ and $\mathcal{N}$ are fixed. The \uline{grand canonical ensemble} is the probability space $(\Omega_{\Lambda}, \mathcal{F}, \mu^{\mathrm{grd}}_{\beta, \mu})$, where
+    the probability measure $\mu^{\mathrm{grd}}_{\beta, \mu}$ is defined as
+    \[
+        \mu^{\mathrm{grd}}_{\beta, \mu}(A) := \frac{\sum_{N} \int_{A \cap \Omega_{\Lambda; N}} e^{-\beta (H(\omega) - \mu N)} d\omega}{\sum_{N} \int_{\Omega_{\Lambda; N}} e^{-\beta (H(\omega) - \mu N)} d\omega},
+    \]
+    for the system with $N$ particles $\Omega_{\Lambda, N}$ and $\beta, \mu$ satisfying
+    \[
+        \mathbb{E}[H] = U, \quad \mathbb{E}[N] = \mathcal{N}.   
+    \]
+    And the \uline{grand canonical partition function} is defined as
+    \[
+        \mathcal{Z}_{\beta, \mu} := \sum_{N} \int_{\Omega_{\Lambda; N}} e^{-\beta (H(\omega) - \mu N)} d\omega = \sum_{N} e^{\beta \mu N} Z_{\beta, N}.
+    \]
+\end{definition}
+
+\begin{theorem}
+    The grand canonical ensemble maximizes the differential entropy among all the probability measures on $\Omega_{\Lambda}$ with the constraints $\mathbb{E}[H] = U$ and $\mathbb{E}[N] = \mathcal{N}$.
+\end{theorem}
+
+\begin{proof}
+    We can prove it in the same way as the canonical ensemble.
+\end{proof}
+
+\begin{example}
+    [central force interaction of classical particles]
+    Let $\Lambda \subset \R^3$ be a bounded domain. If there are $N$ particles, the microstate space is
+    \[
+        \Omega_{\Lambda; N} = \qty{(q_1, \ldots, q_N, p_1, \ldots, p_N) | q_i \in \Lambda, p_i \in \R^3}.
+    \]
+    The Hamiltonian is given as
+    \[
+        H_{\Lambda; N}(q_1, \ldots, q_N, p_1, \ldots, p_N) = \sum_{i=1}^N \frac{\abs{p_i}^2}{2m} + \underbrace{\sum_{1 \leq i < j \leq N} \phi(\abs{q_i - q_j})}_{H^{\mathrm{int}}(q)},
+    \]
+    where $\phi$ is the interaction potential.
+    Then, the canonical partition function is given as
+    \begin{align*}
+        Z_{\beta, N} &= \int_{\Omega_{\Lambda; N}} e^{-\beta H_{\Lambda; N}(q, p)} \, d^N q \, d^N p \\ 
+        &= \qty(\int_\R e^{-\beta \frac{\abs{p}^2}{2m}} dp)^N \underbrace{\int_{\Lambda^N} e^{-\beta H^{\mathrm{int}}(q)} \, d^N q}_{Z^{\mathrm{int}}_{\beta, N}}.
+    \end{align*}
+    Therefore, the momentum part is just the constant factor $(2 \pi m / \beta)^{3N/2}$, which can be erased, so we can consider only the configuration part to study the equilibrium properties:
+    \[
+        \mathbb{P}(q \in A) = \frac{\int_A e^{-\beta H^{\mathrm{int}}(q)} \, d^N q}{Z^{\mathrm{int}}_{\beta, N}}.
+    \]
+\end{example}
+
+\begin{example}
+    [lattice gas model]
+    From the example above, we can ignore the momentum part.
+    Then, we can discretize the configuration space $\Lambda$ into the finite lattice $\Lambda \subset \Z^d$. 
+    The microstate of each site is either occupied or empty, so the microstate space is
+    \[
+        \Omega_{\Lambda; N} = \{0, 1\}^{\abs{\Lambda}},
+    \]
+    Let us define the interaction Hamiltonian as
+    \[
+        H(\eta) = \sum_{\{i,j\} \subset \Lambda} J(j, i) \eta_i \eta_j.
+    \]
+    Then, the canonical partition function is given as
+    \[
+        Z_{\beta} = \sum_{\eta \in \Omega_{\Lambda; N}} e^{-\beta H(\eta)}.
+    \]
+    And the grand canonical partition function is given as
+    \[
+        \mathcal{Z}_{\beta, \mu} = \sum_N \sum_{\eta \in \Omega_{\Lambda, N}} e^{-\beta (H(\eta) - \mu N(\eta))},
+    \]
+    where $N(\eta) = \sum_{i \in \Lambda} \eta_i$ is the number of occupied sites.
+    If we set $J \equiv 0$, it can describe very-short range repulsive interaction.
+\end{example}
+
+Since we have discretized the system, we can interpret the differential entropy as the Shannon entropy directly. In the following section, we will see the various models of statistical mechanics based on these ensembles.

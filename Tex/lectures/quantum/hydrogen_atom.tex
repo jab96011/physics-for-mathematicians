@@ -1,0 +1,418 @@
+\section{Hydrogen Atom}
+Recall the centeral force problem in classical mechanics. 
+Hydrogen atom is a two-body system consisting of a proton and an electron interacting via the Coulomb force.
+The Hamiltonian of the system is given by
+\[
+H = -\frac{\hbar^2}{2\mu} \triangle - \frac{q^2}{|x|} \quad (\text{CGS})
+\]
+with the reduced mass $\mu$ and the elementary charge \(q\).
+It is self-adjoint with $\mathcal{D}(H) = \mathcal{D}(\triangle) \subset L^2(\mathbb{R}^3)$.
+
+\begin{definition} \label{def:spectrum}
+    The \underline{spectrum} of the operator \(H\), $\sigma(H)$ is defined as the completement of the resolvent set \(\rho(H)\) in \(\mathbb{C}\):
+    \[
+    \rho(H) = \{ \lambda \in \mathbb{C} : (H - \lambda I) \text{ is invertible and } (H - \lambda I)^{-1} \text{ is bounded on } L^2(\mathbb{R}^3) \}.
+    \]
+\end{definition}
+
+\begin{theorem}
+    The spectrum of the hydrogen atom Hamiltonian is decomposed as
+    \[
+    \sigma(H) \cong \{E_n < 0\}_{n=1}^{\infty} \cup [0, \infty).
+    \]
+    The discrete spectrum \(\{E_n\}_{n=1}^{\infty}\) is called the \underbar{bound states} of the electron, and the continuous spectrum \([0, \infty)\) is called the \underbar{scattering states}. Also, $E_n$ is given by
+    \[
+    E_n = -\frac{\mu q^4}{2\hbar^2}\frac{1}{n^2}, \quad n = 1, 2, 3, \ldots
+    \]
+    with the corresponding eigenfunctions
+    \[
+    \psi_{n, l, m}(r, \theta, \phi) = Y_{l,m}(\theta, \phi)(\rho_n e^{- \rho_n/2} L_{n-l-1}^{2l+1}(\rho_n)) \quad \text{where } \rho_n = \frac{\sqrt{8\mu |E_n|}}{\hbar} r.
+    \]
+    Here, \(Y_{l,m}\) are the spherical harmonics and \(L_{n-l-1}^{2l+1}\) are the associated Laguerre polynomials.
+\end{theorem}
+
+\begin{theorem}
+    The set
+    \[
+    \{\psi_{n,l,m} : n = 1, 2, \ldots; l = 0, 1, \ldots, n-1; m = -l, -l+1, \ldots, l\}
+    \]
+    is an orthonormal basis of the subspace of bound states in \(L^2(\mathbb{R}^3)\).
+\end{theorem}
+
+Let us check that $\psi_{n, l, m}$ are indeed eigenfunctions of \(H\) with eigenvalue \(E_n\).
+The eigenfunction $\psi$ can be written as 
+\[
+    \psi(x) = p(x) f(r), \quad r = |x|,
+\]
+with a certain harmonic polynomial \(p\), which is homogenous of order $l$ and a smooth function $f \in C^{\infty}((0, \infty))$.
+The conditions on $p$ implies that
+\[
+    \triangle \psi = p(x) \qty(f'' + \frac{2(l+1)}{r} f').
+\]
+Thus, the eigenvalue equation \(H \psi = E \psi\) reduces to
+\[
+    -\frac{\hbar^2}{2\mu} \qty(f'' + \frac{2(l+1)}{r} f') - \frac{q^2}{r} f = E f.
+\]
+Setting
+\[
+    \rho = \frac{\sqrt{-8\mu E}}{\hbar} r, \quad g(r) = f(r) e^{(\sqrt{2\mu |E|}/ \hbar) r}, \quad \lambda = \frac{q^2}{\hbar} \sqrt{\frac{\mu}{2|E|}},
+\]
+the equation becomes
+\[
+    \rho \dv[2]{g}{\rho} + (2(l+1) - \rho) \dv{g}{\rho} + \qty(\lambda - (l + 1)) g = 0.
+\]
+Applying the series expansion method, we get
+\[
+    g(\rho) = \sum_{k=0}^{\infty} a_k \rho^k, \quad a_{k+1} = \frac{k + l + 1 - \lambda}{k((k + 1) - 2(l + 1))} a_k.
+\]
+If we choose $\lambda = n \in \mathbb{N}$ with $n \geq l + 1$, then we have $a_k = 0$ for all $k \geq n - l$, and thus $g$ becomes a polynomial of degree $n - l - 1$.
+The polynomial $g$ is called the associated Laguerre polynomial \(L_{n-l-1}^{2l+1}\). 
+Then, the eigenvalue \(E\) is given by
+\[
+    E = -\frac{\mu q^4}{2\hbar^2} \frac{1}{n^2}.
+\]
+Let us check the angular part of $\psi_{n, l, m}$.
+The Laplacian in the spherical coordinates is given by
+\[
+    \triangle = \frac{1}{r^2} \pdv{}{r} \qty(r^2 \pdv{}{r}) + \frac{1}{r^2} \qty[\frac{1}{\sin \phi} \pdv{}{\phi} \qty(\sin \phi \pdv{}{\phi}) + \frac{1}{\sin^2 \phi} \pdv[2]{}{\theta}].
+\]
+\begin{definition}
+    The \underbar{spherical Laplacian} $\triangle_{S^2}$ on $L^2(S^2)$ is defined as
+    \[
+    \triangle_{S^2} := \frac{1}{\sin \phi} \pdv{}{\phi} \qty(\sin \phi \pdv{}{\phi}) + \frac{1}{\sin^2 \phi} \pdv[2]{}{\theta}.
+    \]
+\end{definition}
+The spherical Laplacian is the Laplacian on the unit sphere $S^2$ with the standard metric induced from $\mathbb{R}^3$. Then, we may consider the harmonic functions on $S^2$.
+But, $S^2$ has no proper group structure unlike $S^1$. So, if we want to consider the Fourier-type expansion on $S^2$, we need to find another way.
+Recall the special orthogonal group.
+\[
+    \SO(3) = \{g \in M_{3}(\mathbb{R}) : g^T g = I, \det g = 1\}
+\]
+One can easily find that the matrix group $K \subset \SO(3)$
+\[
+    K = \qty{k_\theta = \begin{pmatrix}
+        \cos \theta & -\sin \theta & 0 \\
+        \sin \theta & \cos \theta & 0 \\
+        0 & 0 & 1
+    \end{pmatrix}
+     : \theta \in [0, 2\pi)}.
+\]
+is homeomorphic to the $S^1$, 1-torus with the mapping $\theta \mapsto k_{\theta}$.
+Since $k_\theta n = n$ for $n = (0,0,1)$, 
+\[
+    \SO(3) / K = \{gK : g \in \SO(3) \} \cong \{gn : g \in \SO(3)\} = S^2 \cong [0, 2\pi] \times [0, \pi]
+\]
+Also, we can see that
+\[
+    [0, \pi] \cong K\backslash \SO(3)/K = \{KgK : g \in \SO(3)\}
+\]
+by the mapping
+\[
+    g \mapsto \phi 
+\]
+for $(\theta, \phi) = gn$ with $n = (0, 0, 1)^T \in S^2$.
+\begin{remark}
+    $KgK = Kg\inv K$.
+\end{remark}
+Consider a map 
+\[
+    f : [0,\pi] \cong K \backslash \SO(3) / K \to \mathbb{C}.
+\]
+We can lift $f$ to a function $\tilde{F} : \SO(3) \to \mathbb{C}$ by
+\begin{align*}
+    f \quad\longrightarrow\quad  F : S^2 \to \mathbb{C},\, (\theta, \phi) \mapsto f(\phi) \quad\longrightarrow\quad \tilde{F} : \SO(3) \to \mathbb{C}, g \mapsto F(gn)
+\end{align*}
+
+\begin{definition}
+    A function $f \in C^{\infty}(K \backslash \SO(3) / K)$ is \underbar{spherical} if it satisfies
+    \begin{itemize}
+        \item $|\tilde{F}(g)| \leq \tilde{F}(I) = 1$
+        \item $\displaystyle\tilde{F}(g_1)\tilde{F}(g_2) = \int_{K} \tilde{F}(g_1 k g_2) dk$
+    \end{itemize}
+    For the integration defined as
+    \[
+        \int_K f(k) dk := \frac{1}{2\pi} \int_0^{2\pi} f(k_{\theta}) d\theta
+    \]
+\end{definition}
+
+But, why such functions are called spherical?
+We now show that spherical functions are eigenfunctions of the spherical Laplacian.
+
+\begin{lemma}
+    For $F \in C^\infty(S^2)$, let us define $F^g(x) = F(gx)$ for $g \in \SO(3)$.
+    Then, the spherical Laplacian satisfies
+    \[
+        \triangle_{S^2} F^g = (\triangle_{S^2} F)^g.
+    \]
+\end{lemma}
+\begin{proof}
+    For $F \in C^{\infty}(S^2)$, let us define the lifted function $\hat{F} : \mathbb{R}^3 \setminus \{0\} \to \mathbb{C}$ by
+    \[
+        \hat{F}(x) = F\qty(\frac{x}{|x|}).
+    \]
+    Note that $\hat{F}$ is constant along the radial direction.
+    Therefore, we have
+    \[
+        \triangle \hat{F} = \frac{1}{|x|^2} \triangle_{S^2} F.
+    \]
+    Also, we have
+    \[
+        \hat{F}^g(x) = \hat{F}(gx) = F\qty(\frac{gx}{|gx|}) = F(gx) = F^g(x).
+    \]
+    Therefore, it is enough to show that $\triangle \hat{F}^g = (\triangle \hat{F})^g$. Note that
+    \[
+        \pdv{\hat{F}^g}{x_i}  = \sum_{j=1}^3 g_{ji} \qty(\pdv{\hat{F}}{x_j})^g.
+    \]
+    Thus, we have
+    \[
+        \triangle \hat{F}^g = \sum_{i, j, k = 1}^3 g_{ji} g_{ki} \qty(\pdv[2]{\hat{F}}{x_j}{x_k})^g = \sum_{j=1}^3 \qty(\pdv[2]{\hat{F}}{x_j})^g = (\triangle \hat{F})^g.
+    \]
+\end{proof}
+
+\begin{theorem}
+    If $f$ is spherical, $\triangle_{S^2} F = \lambda F$ for some $\lambda \leq 0$.
+\end{theorem}
+\begin{proof}
+    Since $f$ is spherical, lifted function $\tilde{F}$ satisfies
+    \[
+        \tilde{F}(g_1) \tilde{F}(g_2) = \int_K \tilde{F}(g_1 k g_2) dk = \int_K F(g_1 k x) dk = \int_K F^{g_1k}(x) dk.
+    \]
+    for any $g_1, g_2 \in \SO(3)$ and $x = g_2 n$.
+    Then, for any $g \in \SO(3)$, $x \in S^2$, we have
+    \begin{align*}
+        \tilde{F}(g) \triangle_{S^2} F(x) 
+        &= \triangle_{S^2} ( \tilde{F}(g) F(x)) \\
+        &= \int_K \triangle_{S^2} (F^{gk}(x)) dk \\
+        &= \int_K (\triangle_{S^2} F)(gkx) dk.
+    \end{align*}
+    Let $g'$ be the element in $\SO(3)$ such that $x = g' n$.
+    Then, we have
+    \begin{align*}
+        \tilde{F}(g)\widetilde{(\triangle_{S^2} F)}(g') &= \int_K (\triangle_{S^2} F)(g k g' n) dk \\
+        &=  \int_K \widetilde{(\triangle_{S^2} F)}(g k g') dk 
+    \end{align*}
+    In other hands, from the remark, we have
+    \begin{align*}
+        \tilde{F}(g)\widetilde{(\triangle_{S^2} F)}(g') &= \tilde{F}(g\inv)\widetilde{(\triangle_{S^2} F)}({g'}\inv)  \\
+        &= \int_K \widetilde{(\triangle_{S^2} F)}(g\inv k {g'}\inv) dk \\
+        &= \int_K \widetilde{(\triangle_{S^2} F)}(g' k g) dk 
+        = \tilde{F}(g') \widetilde{(\triangle_{S^2} F)}(g)
+    \end{align*}
+    by changing variable $k$ to $k\inv$.
+    Putting $g = I$, we get
+    \[
+        \widetilde{(\triangle_{S^2} F)}(g') = \tilde{F}(g') \widetilde{(\triangle_{S^2} F)}(I) \implies \triangle_{S^2} F = \lambda F
+    \]
+    with \(\lambda = (\triangle_{S^2} F)(n)\). 
+    Finally, consider an inner product on \(L^2(S^2)\):
+    \[
+        \langle \triangle_{S^2} F, F \rangle = \int_{S^2}  (\triangle_{S^2} F(x))  \overline{F(x)} d\Omega(x) = \lambda \int_{S^2} |F(x)|^2 d\Omega(x).
+    \]
+    Recall that $F = \hat {F}$ and $\triangle_{S^2}F = \triangle \hat{F}$ on $S^2$. Integral by parts yields
+    \[
+        \langle \triangle_{S^2} F, F \rangle = - \int_{S^2} |\nabla \hat{F}(x)|^2 d\Omega(x) \leq 0.
+    \]
+\end{proof}
+
+\begin{definition}
+    The following polynomials are called \underline{Legendre polynomials}:
+    \[
+        P_n(x) = \frac{1}{2^n n!} \dv[n]{}{x}()(x^2 - 1)^n = \frac{(2n)!}{2^n (n!)^2} x^n + \ldots, \quad n = 0, 1, 2, \ldots
+    \]
+    with $\mathrm{deg} P_n = n$.
+\end{definition}
+
+\begin{theorem}
+    $\{P_n\}_{n=0}^{\infty}$ forms an orthogonal basis of $L^2([-1, 1])$ with respect to the inner product
+    \[
+        \langle f, g \rangle = \int_{-1}^1 f(x) \overline{g(x)} dx.
+    \]
+    and $\norm{P_n}^2 = \frac{2}{2n + 1}$.
+\end{theorem}
+
+\begin{proof}
+    For $f \in C^n([-1, 1])$, we have
+    \[
+        2^n n! \langle f, P_n \rangle = \int_{-1}^1 f(x) \dv[n]{}{x}()(x^2 - 1)^n dx = (-1)^n \int_{-1}^1 f^{(n)}(x) (x^2 - 1)^n dx
+    \]
+    by $n$-times integration by parts.
+    Thus, if $f$ is a polynomial of degree less than $n$, then $\langle f, P_n \rangle = 0$.
+    Therefore, $\{P_n\}_{n=0}^{\infty}$ is an orthogonal set.
+    Also, we have
+    \[
+        \norm{P_n}^2 = \frac{(2n)!}{(2^n n!)^2} \int_{-1}^1 (1-x^2)^n dx = \frac{(2n)!}{(2^n n!)^2} \cdot \frac{\sqrt{\pi} \Gamma(n+1)}{\Gamma(n + 3/2)} = \frac{2}{2n + 1}.
+    \]
+\end{proof}
+
+\begin{theorem}
+    $P_n$ is a solution of the Legendre differential equation
+    \[
+        [(1 - x^2) y']' + n(n+1) y = 0.
+    \]
+\end{theorem}
+\begin{proof}
+    Let us define
+    \[
+        g(x) = ((1 - x^2) P_n'(x))'.
+    \]
+    One can easily check that
+    \[
+        \deg(g + n(n+1) P_n) \leq n - 1.
+    \]
+    Thus, we have
+    \[
+        g(x) + n(n+1) P_n(x) = \sum_{k=0}^{n-1} c_k P_k(x).
+    \]
+    But, from the orthogonality of $\{P_n\}$, we have
+    \[
+        0 = \langle g + n(n+1) P_n, P_m \rangle = c_m \norm{P_m}^2
+    \]
+\end{proof}
+
+\begin{corollary}
+    $\triangle_{S^2} (P_n(\cos \phi)) = -n(n+1) P_n(\cos \phi)$.
+\end{corollary}
+\begin{proof}
+    Direct from the theorem above.
+\end{proof}
+
+\begin{theorem}
+    [Fourier-Legendre expansion]
+    For any $f \in C([-1, 1])$, we have
+    \[
+        f = \sum_{n\geq 0} \frac{\langle f, P_n \rangle}{\norm{P_n}^2} P_n.
+    \]
+    of convergence in $L^2([-1, 1])$, i.e., $\{P_n / \norm{P_n}\}_{n=0}^{\infty}$ is an orthonormal basis of $L^2([-1, 1])$.
+\end{theorem}
+
+\begin{proof}
+    Basically the same as $e_n = e^{inx}$ being an orthonormal basis of $L^2(S^1)$.
+
+    Sketch: Let $f \in C(S^1)$ and define a Fourier coefficient
+    \[
+        \hat{f}_n = \langle f, e_n \rangle
+    \]
+    And consider
+    \[
+        S_N(f) = \sum_{n=-N}^N \hat{f}_n e_n.
+    \]
+    Then, we have
+    \[
+        \norm{f - S_N(f)}^2 = \norm{f}^2 - \sum_{n=-N}^N |\hat{f}_n|^2 \to 0
+    \]
+    as $N \to \infty$ by Parseval's identity.
+\end{proof}
+\begin{corollary}
+    Let $f \in C(K \backslash \SO(3) / K)$. Then, we have
+    \[
+        f(\phi) = \sum_{n=0}^{\infty} \hat{f}_L(n) P_n(\cos \phi)
+    \]
+    with
+    \[
+        \hat{f}_L(n) = \frac{\langle f, P_n(\cos \cdot) \rangle}{\norm{P_n}^2}
+    \]
+\end{corollary}
+
+\begin{proposition}
+    Let $f \in C^2(K \backslash \SO(3) / K)$. Then, we have
+    \[
+        \widehat{(\triangle_{S^2} f)}_L(n) = -n(n+1) \hat{f}_L(n).
+    \]
+    for all $n \geq 0$.
+\end{proposition}
+\begin{proof}
+    $\langle \triangle_{S^2} f, P_n(\cos \cdot) \rangle = \langle f, \triangle_{S^2} P_n(\cos \cdot) \rangle = -n(n+1) \langle f, P_n(\cos \cdot) \rangle$.
+\end{proof}
+
+\begin{proposition}
+    Let $f \in C^2(K \backslash \SO(3) / K)$ be spherical. Then, we have
+    \[
+        f = cP_n \circ \cos
+    \]
+    for some $c \in \mathbb{C}$ and $n \geq 0$.
+\end{proposition}
+
+\begin{theorem}
+    $\{P_n \circ \cos\}_{\n \geq 0}$ is a sequence of spherical functions.
+\end{theorem}
+\begin{proof}
+    Omit.
+\end{proof}
+
+\begin{definition}
+    The polynomials $P_n^l$ for $0 \leq l \leq n$ defined by
+    \[
+        P_n^l(x) = (1 - x^2)^{l/2} \dv[l]{}{x} P_n(x)
+    \]
+    are called \underbar{(associated) Legendre functions}.
+\end{definition}
+
+\begin{proposition}
+    y = $P_n^l$ is a solution of the associated Legendre differential equation
+    \[
+        [(1 - x^2) y']' + \qty(n(n+1) - \frac{l^2}{1 - x^2}) y = 0.
+    \]
+    with $y(\pm 1) = 0$.
+\end{proposition}
+
+\begin{theorem}
+    $\{P_n^l : n = l, l+1, \ldots\}$ are orhtogonal with respect to the inner product
+    \[
+        \langle f, g \rangle = \int_{-1}^1 f(x) \overline{g(x)} dx.
+    \]
+    Moreover, we have
+    \[
+        \norm{P_n^l}^2 = \frac{2}{2n + 1} \frac{(n + l)!}{(n - l)!}.
+    \]
+    and the above family is complete in $L^2([-1, 1])$.
+\end{theorem}
+\begin{proof}
+    Consider the operator $L$ defined by
+    \[
+        L(y) = -[(1 - x^2) y']' + \frac{l^2}{1 - x^2} y.
+    \]
+    We can easily check that (integration by parts)
+    \[
+        \langle L(f), g \rangle = \langle f, L(g) \rangle
+    \]
+    for $f, g \in C^2([-1, 1])$ with $f(\pm 1) = g(\pm 1) = 0$.
+    Since $L(P_n^l) = -n(n+1) P_n^l$, the orthogonality follows.
+
+    Note that
+    \[
+        P^l_{l + k}(x) = (1 - x^2)^{l/2} q_k(x)
+    \]
+    for some polynomial $q_k$ of degree $k$.
+    Suppose 
+    \[
+        0 = \int_{-1}^1 f(x) P_{l+k}^l(x) dx = \int_{-1}^1 f(x) (1 - x^2)^{l/2} q_k(x) dx, \quad \forall k \geq 0.
+    \]
+    By Weirestrass approximation theorem, we have $f(x) (1 - x^2)^{l/2} = 0$ for all $x \in [-1, 1]$, and thus $f = 0$ almost everywhere.
+\end{proof}
+
+\begin{definition}
+    For $n \geq 0$ and $-n \leq l \leq n$, the \underbar{spherical harmonics} of weight $n$ are defined by
+    \[
+        Y_{n, l}(\theta, \phi) = P_n^{|l|}(\cos\phi) e^{i l \theta}.
+    \]
+\end{definition}
+\begin{theorem}
+    $\{Y_{n, l} / \norm{Y_{n, l}} : n \geq 0, -n \leq l \leq n\}$ is an orthonormal basis of $L^2(S^2)$ with respect to the inner product
+    \[
+        \ipsph{f}{g} = \frac{1}{2}\int_0^{2\pi} \int_0^{\pi} f(\theta, \phi) \overline{g(\theta, \phi)} \sin \phi d\phi d\theta.
+    \]
+\end{theorem}
+\begin{proof}
+    ({\sffamily Completeness}) Suppose
+    \begin{align*}
+        0 = 
+        2\ipsph{f}{Y_{n, l}} 
+        &= \int_0^{2\pi} \int_0^{\pi} f(\theta, \phi) P_n^{|l|}(\cos\phi) e^{i l \theta} \sin \phi d\phi d\theta  \\
+        &= \int_0^{\pi} \qty(\int_0^{2\pi} f(\theta, \phi) e^{i l \theta} d\theta) P_n^{|l|}(\cos\phi) \sin \phi d\phi.
+    \end{align*}
+    From the completeness of $e^{il\theta}$ and $P_n^{|l|}$, we have $f = 0$ almost everywhere.
+\end{proof}
+
+\begin{remark}
+    $\triangle_{S^2} Y_{n, l} = -n(n+1) Y_{n, l}.$
+\end{remark}

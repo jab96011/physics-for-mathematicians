@@ -1,0 +1,229 @@
+\section{Electromagnetic Waves}
+
+If there is no source terms, so $\rho=0$ and $J=0$, 
+Maxwell's equations are
+\begin{align*}
+\nabla \cdot E &= 0, \\
+\nabla \cdot B &= 0, \\
+\nabla \times E &= -\frac{\partial B}{\partial t}, \\
+\nabla \times B &= \mu_0 \epsilon_0 \frac{\partial E}{\partial t}.
+\end{align*}
+
+Taking the curl of the third equation, we have
+\[
+\nabla \times (\nabla \times E) = -\frac{\partial}{\partial t} (\nabla \times B) = -\mu_0 \epsilon_0 \frac{\partial^2 E}{\partial t^2}.
+\]
+Using the vector identity $\nabla \times (\nabla \times E) = \nabla(\nabla \cdot E) - \triangle E$ and the first equation, we get
+\[
+-\triangle E = -\mu_0 \epsilon_0 \frac{\partial^2 E}{\partial t^2}.
+\]
+It is the form of wave equation with wave speed $1/\sqrt{\mu_0 \epsilon_0}$.
+
+\begin{definition}
+    The \underbar{speed of light} in vacuum is defined as
+    \[c = \frac{1}{\sqrt{\mu_0 \epsilon_0}}.\]
+    It corresponds numerically to speed of light already measured in experiments.
+\end{definition}
+
+Thus, we have the wave equation for the electric field:
+\[\triangle E = \frac{1}{c^2} \frac{\partial^2 E}{\partial t^2}.\]
+Similarly, we can derive the wave equation for the magnetic field:
+\[\triangle B = \frac{1}{c^2} \frac{\partial^2 B}{\partial t^2}.\]
+
+\newpage
+\begin{claim}
+    1 dimensional wave equation
+    \[\frac{\partial^2 u}{\partial x^2} = \frac{1}{c^2} \frac{\partial^2 u}{\partial t^2}\]
+    has general solution
+    \[u(t,x) = f(x-ct) + g(x+ct),\]
+    for $f,g \in C^2$. 
+    These are called classical solutions.
+\end{claim}
+\begin{proof}
+    Obvious.
+\end{proof}
+
+We can take an alternative approach mostly used in physics.
+Consider an initial value problem
+\begin{align*}
+    \frac{1}{c^2}\pdv[2]{u}{t} &= \triangle u, \\
+    u(t=0, x) &= u_0(x), \\
+    \pdv{u}{t}()(t=0, x) &= v_0(x).
+\end{align*}
+Assume that $u_0$ and $v_0$ are in \underbar{Schwartz space} $\zeta(\R^3)$, which is defined as
+\[
+\zeta(\R^3) = \{f : \R^3 \to \C \ |\  \sup_{\R^n} |x^\alpha \partial^\beta f| < \infty \text{ for all multi-indices } \alpha, \beta\} 
+\]
+
+\begin{fact}
+    We have a function $\hat{u}_0 \in \zeta(\R^3)$ such that
+    \begin{align*}
+        u_0(x) &= \int_{\R^3} \hat{u}_0(k) e^{2\pi i k \cdot x} dk, \\
+        \hat{u}_0(k) &= \int_{\R^3} u_0(x) e^{-2\pi i k \cdot x} dx,
+    \end{align*}
+    for $u_0 \in \zeta(\R^3)$. It is called \underbar{Fourier transform}.
+\end{fact}
+
+Make an ansatz
+\[
+u(t,x) = \int_{\R^3} a(t,k) e^{2\pi i k\cdot x} dk.
+\]
+so, $a(0,k) = \hat{u}_0(k)$.
+Then, we have
+\[
+\frac{\partial^2 u}{\partial t^2} = \int_{\R^3} \frac{\partial^2 a}{\partial t^2} e^{2\pi i k\cdot x} dk,
+\]
+and \[\triangle u = \int_{\R^3} a(t,k) \triangle e^{2\pi i k\cdot x} dk = \int_{\R^3} a(t,k) (-4\pi^2 |k|^2) e^{2\pi i k\cdot x} dk.\]
+Thus, the wave equation is equivalent to
+\[
+\ddot{a}(t,k) = -4\pi^2 c^2 |k|^2 a(t,k), \quad
+a(0,k) = \hat{u}_0(k), \quad
+\dot{a}(0,k) = \hat{v}_0(k).
+\]
+It is a simple harmonic oscillator equation.
+Thus we have a general solution
+\[
+u(t,x) = \int_{\R^3} \left(\hat{u}_0(k) \cos(2\pi c |k| t) + \frac{\hat{v}_0(k)}{2\pi c |k|}\sin(2\pi c |k| t)\right) e^{2\pi i k\cdot x} dk.
+\]
+
+\begin{observation}
+    All terms have the form
+    \[C(k) e^{2\pi i (k\cdot x \pm c|k| t)}.\]
+    We call it a \underbar{plane wave} with speed $c$ and wave vector $k$.
+\end{observation}
+
+\begin{proposition}
+    It is really a solution of the wave equation.
+\end{proposition}
+\begin{proof}
+    We are working on Schwartz space, all the operations are allowed.
+\end{proof}
+
+\begin{theorem}
+    There is a unique solution $u \in \zeta(\R \times \R^3)$ of the initial value problem.
+\end{theorem}
+
+\begin{proof}
+    Let $u$ and $\tilde{u}$ be two solutions, and set $w = u - \tilde{u}$.
+    Define an energy functional
+    \[
+    E(w(t, \cdot)) = \frac{1}{2} \int_{\R^3} \qty(\qty|\pdv{w}{t}|^2 + \frac{1}{c^2}|\nabla w|^2) dx.
+    \]
+    Observe that $E(w(0, \cdot)) = 0$.
+    Then,
+    \begin{align*}
+        \dv{E}{t} &= \int_{\R^3} \pdv{w}{t} \pdv[2]{w}{t} + \frac{1}{c^2}\nabla w \cdot \nabla \qty(\pdv{w}{t}) dx \\
+        &= \int_{\R^3} \pdv{w}{t} \qty(\pdv[2]{w}{t} - \frac{1}{c^2} \triangle w) dx \\
+        &= 0.
+    \end{align*}
+    Second equality is by integration by parts, and the last equality is by the wave equation.
+    Thus, $E(w(t, \cdot)) = 0$ for all $t$, which implies $w = 0$.
+\end{proof}
+
+\begin{remark}
+    Let us discretize the spatial part in one dimension.
+    Let $x_j = j \Delta x$ for $j \in \Z$ and $u_j(t) = u(t, x_j)$.
+    Then, we can approximate the wave equation as
+    \begin{align*}
+    \frac{1}{c^2} \ddot{u}_j(t) &= \frac{u_{j+1}(t) - 2u_j(t) + u_{j-1}(t)}{(\Delta x)^2} \\
+    &= \frac{u_{j+1}(t) - u_j(t) - (u_j(t) - u_{j-1}(t))}{(\Delta x)^2}
+    \end{align*}
+    This is an equation of the particles on a lattice connected by springs.
+    Energy of the proof corresponds to the total mechanical energy of the particles.
+\end{remark}
+
+From now on, we just consider single plane wave solution, which is a nice solution. Let $E$ be a plane wave solution of the form
+\[
+E = E_0 \sin(kx - \omega t) = \Re(-i E_0 e^{i(kx - \omega t)}),
+\]
+or just
+\[
+E = E_0 e^{i(kx - \omega t)}.
+\]
+Call $E_0$ the \underbar{amplitude}, $k$ the \underbar{wave number(vector)}, $\omega$ the \underbar{angular frequency}, and $\lambda = 2\pi/k$ the \underbar{wavelength}.
+Wave equation gives a \underbar{dispersion relation}, 
+\[
+\omega^2 = c^2 k^2.
+\]
+dispersion relation is a relation between frequency and wave number.
+
+\begin{observation}
+    From the Maxwell's equations, we have
+    \begin{align*}
+        \nabla \cdot E = 0 \implies ik\cdot E_0 &= 0, \\
+        \nabla \cdot B = 0 \implies ik\cdot B_0 &= 0.
+    \end{align*}
+    Therefore, $E$ field and $B$ field are orthogonal to the direction of propagation $k$. And from
+    \begin{align*}
+        \nabla \times E = -\frac{\partial B}{\partial t} \implies ik \times E_0 &= i\omega B_0,
+    \end{align*}
+    $E$, $B$, and $k$ are mutually orthogonal.
+\end{observation}
+
+\begin{remark}
+    We need to take real part of the complex solution to get a physical solution.
+\end{remark}
+\begin{definition}
+    For purely real $E_0$, $B_0$, $k$ and $E_0$, $B_0$ form an orthogonal frame in $\R^3$. It is called \underbar{linear polarization}. If we allow complex $E_0$ and $B_0$, then the real part of $E$ and $B$ can rotate. It is called \underbar{elliptical polarization}.
+\end{definition}
+
+\begin{definition}
+    A \underbar{conductor} is a material (which corresponds to a domain $D \subset \R^3$) in which charges move freely.
+\end{definition}
+
+\begin{remark}
+    Metals are often good conductors.
+\end{remark}
+
+\begin{fact}
+    Within a conductor, $E = 0$.
+    If $E \neq 0$, then charges move quickly to another position, making $E$ field vanished. It is still true for slowly varying $E$ field.
+\end{fact}
+
+\begin{corollary}
+    Let $D \subset \R^3$ be a conductor. Then,
+
+    \begin{itemize}
+        \item The potential $\phi$ is constant within a conductor.
+        \item $\rho = 0$ within a conductor.
+        \item There can be a surface charge satisfying
+        \[E = -\nabla \phi,\quad E \perp \partial D.\]
+    \end{itemize}
+\end{corollary}
+\begin{proof}
+    ({\sffamily First one}) Integrate $E$.
+
+    \noindent
+    ({\sffamily Second one}) From Gauss's law, $\rho = \epsilon_0 \nabla \cdot E = 0$.
+\end{proof}
+
+Consider incoming EM wave with wavevector $k = k e_x$
+Then, we can set $E_0 = E_0 e_y$ and $B_0 = B_0 e_z$.
+Assume that the conductor is a half space $D = \{x \geq 0\}$.
+We know that $E = 0$ in $D$.
+To get this, we have to add an outgoing wave
+\[E_{out} = -E_0 e^{i(-k\cdot x - \omega t)} e_y.\]
+Then, the total field is
+\[
+E = \begin{cases}
+    E_{in} + E_{out} = E_0 (e^{ik\cdot x} - e^{-ik\cdot x}) e^{-i\omega t} e_y, & x \notin D, \\
+    0, & x \in D.
+\end{cases}
+\]
+Magnetic field is more interesting. From Maxwell's equations, we have
+\[  
+    \nabla \times E = -\frac{\partial B}{\partial t}
+    \implies B = \begin{cases}
+    \displaystyle \frac{E_0}{c} (e^{ik\cdot x} + e^{-ik\cdot x}) e^{-i\omega t} e_z, & x \notin D, \\
+    0, & x \in D.
+    \end{cases} 
+\]
+Note that $B$ is not zero at the boundary, unlike $E$.
+This corresponds to surface current
+\[ J = \frac{2E_0}{c\mu_0} e^{-i\omega t} e_z \]
+at $x = 0$.
+
+\begin{remark}
+    By similar analysis for general incoming wave, one can get the law of reflection.
+\end{remark}
+

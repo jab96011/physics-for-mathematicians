@@ -1,0 +1,212 @@
+\section{1D free particle}
+\begin{example}
+    [particle in a box]
+    Consider a particle confined in an interval $[0,2\pi]$ with infinite potential walls:
+    \[
+        V(x) = \begin{cases}
+            0, & 0 < x < 2\pi, \\
+            +\infty, & \text{otherwise}.
+        \end{cases}
+    \]
+    It can be modeled by the Hillbert space $\mathcal{H} = L^2([0,2\pi])$ and the Hamiltonian
+    \[
+        H\psi = -\frac{\hbar^2}{2m} \dv[2]{\psi}{x},\quad \psi \in C^\infty([0,2\pi]) \subset \mathcal{H}.
+    \]
+    Let us set $e_n(x) = e^{inx}$ for $n \in \mathbb{Z}$. Then,
+    \[
+        He_n = \frac{\hbar^2 n^2}{2m} e_n.
+    \]
+    Therefore, $\{e_n\}_{n \in \mathbb{Z}}$ is a set of eigenvectors of $H$, moreover, it is an orthonormal basis of $\mathcal{H}$ by Fourier analysis.
+\end{example}
+
+\begin{remark}
+    [Fej\'er's theorem]
+    Let there be a function $f \in C[0,2\pi]$.
+    Then, for any $\epsilon > 0$, there exists a trigonometric polynomial
+    \[
+        p \in \mathrm{span}\{e_n : n \in \mathbb{Z}\}
+    \]
+    such that
+    \(
+        \norm{f - p} < \epsilon.
+    \)
+\end{remark}
+
+Note that $\hbar^2 n^2 / 2m \geq 0$ for all $n \in \mathbb{Z}$. Thus, $H$ is a positive operator. And the solution of the Schr\"odinger equation with the initial state $e_n \in L^2([0,2\pi])$ is given by
+\[
+    \psi(t) = e^{-i \frac{H}{\hbar}t} e_n = e^{-i \frac{\hbar n^2}{2m} t} e_n.
+\]
+Since $e_n$ is an ONB of $L^2([0,2\pi])$, any initial state $\psi \in L^2([0,2\pi])$ can be expanded as
+\[
+    \psi = \sum_{n \in \mathbb{Z}} \hat{\psi}_n e_n, \quad \hat{\psi}_n = \langle\psi,e_n\rangle = \frac{1}{2\pi} \int_0^{2\pi} \psi(x) e^{-i n x} \dd{x},
+\]
+and the solution with the initial state $\psi$ is
+\begin{align*}
+    \psi(x, t) &= \sum_{n \in \mathbb{Z}} \hat{\psi}_n e^{-i \frac{\hbar n^2}{2m}t} e_n(x) \\
+    &= \sum_{n \in \Z} \hat{\psi}_n e^{-i \frac{\hbar n^2}{2m}t } e^{i n x}.
+\end{align*}
+
+\begin{example}
+    [Free particle in 1D]
+    Consider a free particle in $\R$, that is, $V(x) = 0$ for all $x \in \R$. The Hilbert space is $\mathcal{H} = L^2(\R)$ and the Hamiltonian is
+    \[
+        H = -\frac{\hbar^2}{2m} \dv[2]{}{x},\quad \psi \in C^\infty_c(\R).
+    \]
+    But, unlike the previous example, $H$ has no proper ONB consisting of eigenvectors. 
+\end{example}
+
+\begin{remark}
+    Hermite functions
+    \[
+        h_n(x) = \frac{(-1)^n}{\sqrt{2^n n! \sqrt{\pi}}} e^{x^2/2} \dv[n]{}{x} e^{-x^2}
+    \]
+    forms an ONB of $L^2(\R)$, but they are not the eigenvectors of $H$.
+\end{remark}
+
+\begin{remark}
+    There is a theory of generalized eigenvalues, called spectral theory, which deals with this kind of situation. From this theory, the spectrum set of $H$ is $[0, \infty)$.
+\end{remark}
+
+To avoid this problem, we may use the Fourier-like method.
+Motivated by the \textit{plane wave solution} (can be checked easily by direct calculation)
+\[
+    \psi(x,t) = e^{i(kx - \omega t)}, \quad \omega = \frac{\hbar k^2}{2m},\quad (\psi \notin L^2(\R)).
+\]
+We may try the ansatz
+\[
+    \psi(x,0) = \frac{1}{\sqrt{2\pi}} \int_\R f(k) e^{ikx} \dd{k} = (\mathcal{F}\inv f) (x).
+\]
+Then, the solution of the Schr\"odinger equation with the initial state $\psi(x,0)$ is
+\begin{align*}
+    \psi(x,t) &= \frac{1}{\sqrt{2\pi}} \int_\R f(k) e^{i(kx - \omega t)} \dd{k} \\
+    &= \frac{1}{\sqrt{2\pi}} \int_\R f(k) e^{i \left( kx - \frac{\hbar k^2}{2m} t \right)} \dd{k}.
+\end{align*}
+However, for $\psi$ to be really a solution, differention under the integral sign should be justified.
+
+\begin{definition}
+    A set of functions
+    \[
+        \mathcal{S}(\R) = \{f \in C^\infty(\R) : \sup_{x \in \R,\, n, k \geq 0} (1+x^2)^n |f^{(k)}(x)| < \infty\}
+    \]
+    is called the \underbar{Schwartz class} of $\R$. That is , $f^{(k)}$ has super-polynomial decay for all $k \geq 0$. 
+\end{definition}
+
+Unlike $C_c^\infty(\R)$, example of the function in $\mathcal{S}(\R)$ is well-known: the Gaussian function
+\[
+    f(x) = e^{-x^2} \in \mathcal{S}(\R).
+\]
+The differentiation under the integral sign is justified if $f \in \mathcal{S}(\R)$, hence the solution $\psi(x,t)$ is really a solution if $f \in \mathcal{S}(\R)$.
+
+\begin{proposition}
+    If $f \in \mathcal{S}(\R)$, then $\psi(x,t)$ defined as above is a unique solution of the Schr\"odinger equation for the free particles with the initial state $\psi(x,0) =( \mathcal{F}\inv f) (x)$.
+\end{proposition}
+
+\begin{proof}
+    Let us define an energy functional
+    \[
+        E(t) = \int_\R |\psi(x,t)|^2 \dd{x}.
+    \]
+    Then, its time derivative is
+    \begin{align*}
+        \dv{E}{t} &= \int_\R \pdv{t} |\psi(x,t)|^2 \dd{x} = \int_\R \pdv{t} (\overline{\psi(x,t)} \psi(x,t)) \dd{x} \\
+        &= \int_\R \left( \overline{\pdv{\psi}{t}} \psi + \overline{\psi} \pdv{\psi}{t} \right) \dd{x} \\
+        &= \int_\R \left( \overline{\frac{1}{i\hbar} H \psi} \psi + \overline{\psi} \frac{1}{i\hbar} H \psi \right) \dd{x} \\
+        &= \frac{1}{i\hbar} (\inner{H \psi}{\psi} - \inner{\psi}{H \psi}) = 0.
+    \end{align*}
+    Suppose there are two solutions $\psi_1, \psi_2$ with the same initial state. Then, $\phi = \psi_1 - \psi_2$ is also a solution with the initial state $\phi(x,0) = 0$. Thus,
+    \[
+        \dv{E}{t} = 0, \quad E(0) = 0 \implies E(t) = 0 \implies \phi(x,t) = 0.
+    \]
+    Therefore, the solution is unique.
+\end{proof}
+
+\begin{example}
+    [Gaussian wave packet]
+    Consider the case
+    \[
+        f(k) = \hat{\psi}(k) = \exp[-\qty(\frac{k-k_0}{2\sigma})^2 + \frac{k_0^2}{2\sigma^2}]
+    \]
+    Note that the term $\exp[k_0^2 / 2\sigma^2]$ is for normalization. Let us define two parameters
+    \[
+        a(t) = \frac{1}{\sigma} + \frac{i\hbar t}{m}, \quad b(x) = \frac{k_0}{\sigma} + ix.
+    \]
+    Then, the solution is (don't lose consciousness while calculating!)
+    \begin{align*}
+        \psi(x, t) &= \frac{1}{\sqrt{2\pi}} \int f(k) e^{i(kx - \frac{\hbar k^2}{2m} t)} \dd{k} \\
+        &= \frac{1}{\sqrt{2\pi}} \int \exp[-\frac{a}{2} \qty(k - \frac{b}{a})^2 + \frac{b^2}{2a}] \dd{k} \\
+        &= \frac{1}{\sqrt{a}} \exp[-\frac{1}{2a} \qty(x - \frac{ik_0}{\sigma})^2]
+    \end{align*}
+    where we used the complex Gaussian integral below.
+\end{example}
+\begin{proposition}
+    [complex Gaussian integral]
+    For any $c \in \C$ and $\Re(a) > 0$,
+    \[
+        G(a) = \int_\R e^{-a (k - c)^2 /2} \dd{k} = \sqrt{\frac{2\pi}{a}}
+    \]
+    under an appropriate choice of the branch of the square root.
+\end{proposition}
+
+\begin{proof}
+    For $a > 0$, it is a well-known Gaussian integral. 
+    We will see that $G(a)$ is holomorphic for $\Re(a) > 0$.
+    Starting from the derivative of the integrand,
+    \[
+        \pdv{}{a} e^{-a (k - c)^2 /2} = -\frac{(k - c)^2}{2} e^{-a (k - c)^2 /2} \implies \qty|\pdv{}{a} e^{-a (k - c)^2 /2}| = \frac{|k - c|^2}{2} e^{-\Re(a (k - c)^2) /2}.
+    \]
+    If we expand the real part, we have
+    \begin{align*}
+        \Re(a (k - c)^2) &= \Re(a) (k - \Re(c))^2 - \Im(a) 2 (k - \Re(c)) \Im(c) - \Re(a) (\Im(c))^2 \\
+        &\geq \frac{\Re(a)}{2}(k - \Re(c))^2 - \frac{2 (\Im(a))^2}{\Re(a)} (\Im(c))^2 - \Re(a) (\Im(c))^2 \\
+        &:= \frac{\Re(a)}{2}(k - \Re(c))^2 - C.
+    \end{align*}
+    Therefore, the integrand of the derivative is bounded as
+    \[
+        \int_\R \qty|\pdv{}{a} e^{-a (k - c)^2 /2}| \dd{k} \leq \int_\R \frac{|k - c|^2}{2} e^{C} e^{-\frac{\Re(a)}{2}(k - \Re(c))^2} \dd{k} \leq \infty.
+    \]
+    Thus, by the differentiation under the integral sign, $G(a)$ is holomorphic for $\Re(a) > 0$.
+    Since both sides are holomorphic and they are equal on the real axis $\{a \in \R : a > 0\}$, they are equal on the whole domain $\{a \in \C : \Re(a) > 0\}$ by the identity theorem.
+\end{proof}
+
+To analysis the resulting wave function, we may calculate its probability density:
+\[
+    |\psi(x, t)|^2 = \frac{2\pi C}{|\alpha|} \exp[-\frac{1}{\sigma|\alpha|^2}\qty(x - \frac{\hbar k_0}{m} t)^2], \quad C = \exp[\frac{k_0^2}{\sigma^2}].
+\]
+Note that it is really a Gaussian function. 
+If we take the position of the particle as the center of the wave packet, we can see that the center moves with the velocity $\hbar k_0 / m$, which is consistent with the classical velocity $p/m$ where $p = \hbar k_0$ is the momentum.
+
+\begin{example}
+    [particle in a box revisited]
+    Consider a free particle Hamiltonian
+    \[
+        H_p = -\frac{\hbar^2}{2m} \dv[2]{}{x}\quad \text{on } L^2([0, 2\pi])
+    \]
+    with the domain, called the \underline{periodic boundary condition},
+    \[
+        \mathcal{D}(H_p) = \{\psi \in C^1([0, 2\pi]) : \psi' \in H^1_2, \psi(0) = \psi(2\pi), \psi'(0) = \psi'(2\pi)\}.
+    \]
+    We have seen that the eigenvalues and eigenvectors of $H_p$ are
+    \[
+        E_n = \frac{\hbar^2 n^2}{2m}, \quad e_n(x) = e^{i n x}, \quad n \in \Z.
+    \]
+    One can find that $e_n$ are in the domain $\mathcal{D}(H_p)$ themselves.
+    We now see that $\{e_n\}_{n \in \Z}$ is a basis for the model slightly different from the true particle in a box model, we may call this the \underbar{free particle in 1D lattice} model. The true particle in a box model can be described by the Hamiltonian
+    \[
+        H_b = -\frac{\hbar^2}{2m} \dv[2]{}{x}\quad \text{on } L^2([0, 2\pi])
+    \]
+    with the domain, called the \underline{Dirichlet boundary condition},
+    \[
+        \mathcal{D}(H_b) = \{\psi \in C^1([0, 2\pi]) : \psi' \in H^1_2, \psi(0) = \psi(2\pi) = 0\}.
+    \]
+    But, in this case, we can see that $e_n$ are not in the domain $\mathcal{D}(H_b)$ themselves. Instead, we can use a new family
+    \[
+        \varphi_n(x) = \frac{1}{\sqrt{\pi}} \sin\left(\frac{n x}{2}\right), \quad n = 1, 2, 3, \ldots
+    \]
+    It is left as an exercise to check that $\{\varphi_n\}_{n=1}^\infty$ is an ONB of $L^2([0, 2\pi])$ consisting of eigenvectors of $H_b$.
+    Then, the eigenvalues are
+    \[
+        E_n = \frac{\hbar^2 n^2}{8m}, \quad n = 1, 2, 3, \ldots
+    \]
+    which is totally different from the 1D lattice model.
+\end{example}
+

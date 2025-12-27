@@ -1,0 +1,93 @@
+\section{Informal introduction to quantum mechanics}
+In classical mechanics, the system is described by position and speed(or momentum) of particles. 
+However, in quantum mechanics, the particle obeying \textit{interesting quantum rules} is described by a complex-valued \underbar{wave function} $\psi(q,t)$ for $q \in \R^3$. 
+There is some physical interpretation of wave function.
+
+\begin{principle}
+    [Born's rule]
+    The probability density of finding a particle at position $q$ at fixed time $t$ is given by
+    \[
+        \rho(q,t) = |\psi(q,t)|^2.
+    \]
+    Thus, wave function should be normalized such that
+    \[
+        \int_{\R^3} |\psi(q,t)|^2 \,dq = 1.
+    \]
+\end{principle}
+
+\begin{definition}
+    Let there be a function $\psi: \R^3 \to \C$.
+    The \underbar{2-norm} of $\psi$ is defined by
+    \[
+        \|\psi\|_2 = \qty(\int_{\R^3} |\psi(q)|^2 \,dq)^{1/2}.
+    \]
+    The set of functions with finite 2-norm is denoted by $L^2(\R^3)$.
+\end{definition}
+
+\paragraph{Position operator, $Q$ in 1D}
+To simplify the setting, let us consider 1-dimensional case.
+If then, we will work on $L^2(\R)$ instead of $L^2(\R^3)$.
+Let us consider an expectation value of position.
+\[
+    \int_{\R} q |\psi(q,t)|^2 \,dq = \mathbb{E}(q) = \langle Q\psi, \psi \rangle
+\]
+where $Q$ is a multiplication operator defined by
+\[
+    (Q\psi)(q) = q \psi(q).
+\]
+Physicists use the bra-ket notation invented by Dirac:
+\[
+    \langle Q \psi, \psi \rangle = \langle \psi | Q | \psi \rangle.
+\]
+It seems that $Q$ is a well-defined operator on $L^2(\R)$. But we don't even know what $L^2(\R)$ is yet.
+
+\paragraph{Momentum operator, $P$ in 1D}
+Let us consider a function $\R \to \C$ defined by
+\[
+    f_k(q) = e^{i k q}
+\]
+for $k \in \R$.
+In math, it is used to define the Fourier transform of $\psi \in L^2(\R)$:
+\[
+    \psi(q) = \frac{1}{\sqrt{2\pi}} \int_{\R} \hat{\psi}(k) e^{i k q} \,dk.
+\]
+But physicists interpret $f_k$ as a wave function (even though $f_k \notin L^2(\R)$) with wave number $k$.
+Motivated by light wave, they define the momentum of the wave function $f_k$.
+\begin{principle}
+    [de Broglie hypothesis]
+    A particle with its wave function $f_k$ has momentum $p = \hbar k$, where $\hbar$ is the reduced Planck constant.
+\end{principle}
+
+Then, the expectation value of momentum is
+\[
+    \mathbb{E}(p) = \int_{\R} \hbar k |\hat{\psi}(k,t)|^2 \,dk = \langle P \psi, \psi \rangle
+\]
+where $P$ is a differential operator defined by
+\[
+    (P \psi)(q) = -i \hbar \frac{d}{dq} \psi(q).
+\]
+
+\begin{theorem}
+    [Plancherel theorem (Informal statement)]
+    For any $\psi \in L^2(\R)$, we have
+    \[
+        \langle \psi, \psi \rangle= \int_{\R} |\psi(q)|^2 \,dq = \int_{\R} |\hat{\psi}(k)|^2 \,dk = \langle \hat{\psi}, \hat{\psi} \rangle.
+    \]
+\end{theorem}
+
+Then, we can think $|\hat{\psi}(k)|^2$ is the probability density of finding a particle with momentum $p = \hbar k$.
+
+\begin{principle}
+    [Postulates of quantum mechanics]
+    Postulate is like axiom, but it is less rigorous.
+    \begin{itemize}
+        \item {\sf (P1)} \underbar{The state} is a unit vector $\psi \in \mathcal{H}$, where $\mathcal{H}$ is a Hilbert space.
+        \item {\sf (P2)} An \underbar{observable} is a self-adjoint operator on $\mathcal{H}$. 
+        \item {\sf (P3)} $\psi$ satisfies the \underbar{Schrödinger equation}:
+        \[
+            \pdv{t} \psi(t) =\frac{1}{i \hbar} H \psi(t),
+        \]
+        where $H$ is the Hamiltonian operator, which is a self-adjoint operator corresponding to the total energy observable.
+    \end{itemize}
+\end{principle}
+We don't yet know what a Hilbert space is and what self-adjoint operator is.

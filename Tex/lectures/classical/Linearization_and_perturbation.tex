@@ -1,0 +1,128 @@
+\section{Linearization and Perturbation}
+
+\begin{example}
+    Consider $\ddot{x} = -\sin x$, which is the equation of motion of a pendulum.
+    This equation can be linearized as $\ddot{x} = -x$ near $x = 0$.
+\end{example}
+
+Let us consider a mechanical system with $C = \R^n$ and 
+\[ m\ddot{x} = -\pdv{U}{x}. \]
+If $x_0 \in \text{Crit}(U)$, then $t \mapsto x_0$ is a trivial solution, and we can linearize the equation near $x_0$.
+
+\begin{remark}
+    One can obtain the linearization by looking at Hessian of $U$ at $x_0$, which gives a quadratic approximation of $U$ near $x_0$.
+\end{remark}
+
+\begin{definition}
+    Consider two Banach spaces $A, B$, say $C^k(I, C)$ and $C^{k-1}(I, C)$ respectively. And a map
+    \begin{align*}
+        F : A &\to B \\
+        x &\mapsto \dot{x} - f(x),
+    \end{align*}
+    where $f \in C^{k-1}(C, C)$.
+    Note that $F(x) = 0$ if and only if $x$ is a solution of $\dot{x} = f(x)$.
+    Assume $x \in F\inv(0)$. The \underbar{linearized operator} of $F$ at $x$ is the following linear map:
+    \begin{align*}
+        D_x F : T_x A &\to T_x B \\
+        \xi &\mapsto \dot{\xi} - J_x(f) \xi.
+    \end{align*}
+    Here, $J_x(f)$ is the Jacobian matrix of $f$ at $x$. It is a 1st order approximation of $F$ near $x$:
+    \[ \dv{t}({x + \epsilon \xi}) - f(x + \epsilon \xi) = F(x) + \epsilon D_x F(\xi) + O(\epsilon^2). \]
+\end{definition}
+
+\begin{remark}
+    We can use inverse and implicit function theorem for Banach spaces to upgrade solutions to the linearized equation into solutions to the original equation.
+\end{remark}
+
+Let us consider a linear ODE
+\[ \dot{y}(t) = A(t)y(t) \]
+Our goal is that show solution to linearized equation close to an actual solution.
+
+\begin{claim}
+    There is an operator function $S(t,s)$ s.t. $y(t) = S(t,s)y(s)$ for any solution $y$.
+    In physics, $S(t,s)$ can be written as a time-ordered exponential
+    \[ S(t,s) = \mathcal{T} \exp\left(\int_s^t A(\tau) d\tau\right). \]
+    which is called a \underbar{propagator}.
+\end{claim}
+\begin{remark}
+    If $A$ is time-independent, then $S(t,s) = \exp((t-s)A)$.
+\end{remark}
+\begin{proposition}
+    [Duhamel's Principle]
+    For $\dot{y}(t) = A(t)y(t) + b(t)$ with a linear operator $A(t)$, the unique solution with $y(t_0) = y_0$ is given by
+    \[ y(t) = S(t, t_0) y_0 + \int_{t_0}^t S(t, s) b(s) ds. \]
+    Here, $S(t,s)$ is the function such that $y(t) = S(t,s)y(s)$ for any solution $y$ of $\dot{y}(t) = A(t)y(t)$.
+\end{proposition}
+
+Now consider $y$ be a solution to the $\dot{x} = f(x)$ with $x(0) = x_0$, and $y_1$ be a solution to the same equation with $y_1(0) = x_0 + \xi_0$.
+Set $z(t) = y_1(t) - y(t)$.
+
+\begin{claim} 
+    $z$ satisfies the following IVP:
+    \[\dot{z} = \Phi(y_1, y) z, \quad z(0) = \xi_0\]
+    with
+    \[ \Phi(y_1, y) = \int_0^1 J_{sy_1 + (1-s)y}(f) ds. \]
+    Intuitively, it is the same as $f(1) - f(0) = \int_0^1 f'(s) ds$.
+\end{claim}
+
+Assume $||J_x f|| \leq M$ for all $x$ in a neighborhood of $y([0, T])$.
+Then, the propagator relation leads to
+\[||S(t, 0)|| \leq e^{|t|M}||\xi_0||\] for $t \in [0, T]$.
+Get a priori estimation for $z$.
+\[||y_1(t) - y(t)|| \leq e^{|t|M}||\xi_0||\]
+Note $\Phi(y, y) = J_y(f)$. 
+Then, $z$ approximately satisfies the linearized equation,
+\[\dot{z} = \Phi(y + z, y)z = J_y(f)z + R(y,z)\]
+for some $R(y,z)$ with $||R(y,z)|| = O(||z||^2)$.
+Now compare actual solution with linearized solution. 
+Let $\xi$ be a solution $\dot{\xi} = J_y(f) \xi$ with $\xi(0) = \xi_0$.
+Then, $w = z - \xi$ satisfies
+\[\dot{w} = J_y(f) w + R(y, z), \quad w(0) = 0.\]
+By Duhamel's principle,
+\[ w(t) = \int_0^t S(t,s) R(y(s), z(s)) ds. \]
+Earlier bounds give
+\[ ||w(t)|| \leq \int_0^t e^{|t-s|M} O(|z(s)|^2) ds = O(||z||^2).\]
+
+Then, can we find a better approximation than linearization? In physics, it is known as perturbation theory. Consider an ODE of the form
+\[\dot{x}(t) = f(t, x(t), \epsilon), \quad x(0) = x_0\]
+with a known solution for $\epsilon = 0$. 
+
+\begin{example} [anharmonic oscillator]
+    Consider the following system of equations:
+    \begin{align*}
+        \dot{q} &= p \\
+        \dot{p} &= -q - \epsilon q^3 \\
+        q(0) &= 1, \quad p(0) = 0.
+    \end{align*}
+    It is easily to solved for $\epsilon = 0$ as
+    \begin{align*}
+        q_0(t) &= \cos(t)\\
+        p_0(t) &= -\sin(t).
+    \end{align*}
+    Assume a solution for $\epsilon \neq 0$ is given by
+    \begin{align*}
+        q(t) &= q_0(t) + \sum_{n=1}^\infty \epsilon^n q_n(t) \\
+        p(t) &= p_0(t) + \sum_{n=1}^\infty \epsilon^n p_n(t).
+    \end{align*}
+    Can recursively for $q_n, p_n$ by comparing coefficients of $\epsilon^n$.
+    For $n = 1$,
+    \begin{align*}
+        \dot{q_1} &= p_1 \\
+        \dot{p_1} &= -q_1 - q_0^3 = -q_1 - \cos^3(t).
+    \end{align*}
+    Duhamel principle gives
+    \begin{align*}
+        S(t,s) &= \exp((t-s) \mqty(0 & 1 \\ -1 & 0)) =  \mqty(\cos(t-s) & \sin(t-s) \\ -\sin(t-s) & \cos(t-s)) \\
+        \mqty(q_1(t) \\ p_1(t)) &= S(t,0)\mqty(q_1(0) \\ p_1(0)) + \int_0^t S(t,s) \mqty(0 \\ -\cos^3(s)) ds \\
+        q_1(t) &= \frac{\cos(t)}{32} - \frac{\cos(3t)}{32} - \frac{3t \sin(t)}{8} \\
+        p_1(t) &= -\frac{\sin(t)}{32} + \frac{3 \sin(3t)}{32} - \frac{3t \cos(t)}{8}.
+    \end{align*}
+\end{example}
+
+\begin{theorem}
+    [Poincar\'e]
+    Consider a system of ODEs
+    \[\dot{x}(t) = f(t, x(t), \epsilon), \quad x(0) = x_0\]
+    with $f$ is real analytic. Then the solution $y$ can be expanded into a convergent power series with respect to $\epsilon$ near $\epsilon = 0$ for sufficiently small $t$.
+\end{theorem}
+

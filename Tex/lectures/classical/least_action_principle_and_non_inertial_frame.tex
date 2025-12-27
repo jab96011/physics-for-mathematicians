@@ -1,0 +1,177 @@
+\section{Principle of Least Action}
+\begin{definition}
+    Consider a $C^\infty$ map\footnote{Strictly speaking, since the set of $C^\infty$ maps is not a Banach space, we will take Sobolev space $W^{1,2}$ instead. And therefore we will take weak derivatives defined by integration by parts.} 
+    \[ \gamma : [t_0, t_1] \to C\]
+    which will be called \underbar{path} in the configuration space $C$, 
+    and the set of all such paths is denoted by $\text{Map}([t_0, t_1], C)$.
+\end{definition}
+\begin{definition}
+    The \underbar{functional} is defined as
+    \begin{align*}
+       S : \text{Map}([t_0, t_1], C) \to \R 
+    \end{align*}
+\end{definition}
+\begin{example}
+    In $C = \R^3$, an energy functional is given by
+    \begin{align*}
+        \gamma \mapsto \int_{t_0}^{t_1} |\dot{\gamma}(t)|^2 dt
+    \end{align*}
+\end{example}
+
+To define the analog of the directional derivative, take a path $h \in \text{Map}([t_0, t_1], C)$.
+
+\begin{definition}
+    The \underbar{Gateaux derivative} or \underbar{functional derivative} of $S$ at $\gamma$ in the direction $h$ is defined by 
+    \begin{align*}
+        F(h) := \frac{\delta S}{\delta h} := \lim_{\epsilon \to 0} \frac{S(\gamma + \epsilon h) - S(\gamma)}{\epsilon}
+    \end{align*}
+\end{definition}
+
+\begin{definition}
+    A \underbar{$k$-th order Lagrangian (density)} is a function
+    \[ L : \R \times C \times \underbrace{V \times \cdots \times V}_{k \text{ times}} \to \R \]
+    where $V$ is a vector space whose dimension is the same as $C$.
+\end{definition}
+
+For a notation, we will use a \underbar{local component splitting}:
+\begin{align*}
+    \Gamma : \text{Map}([t_0, t_1], C) &\to \text{Map}([t_0, t_1], \R) \times \text{Map}([t_0, t_1], C) \times \text{Map}([t_0, t_1], V) \times \cdots \\
+    q &\mapsto (t, q, \dot{q}, \ddot{q}, \ldots, q^{(k)})
+\end{align*}
+
+\begin{definition}
+    \underline{(Lagrangian) action} is a functional associated to a $k$-th order Lagrangian density $L$ defined by 
+    \[ S(q) = \int_{t_0}^{t_1} L \circ \Gamma(q)(t) dt = \int_{t_0}^{t_1} L(t, q(t), \dot{q}(t), \ddot{q}(t), \ldots, q^{(k)}(t)) dt \]
+\end{definition}
+
+At the most case, we will only consider the case $k=1$\footnote{Physically, if $k \ge 2$, then the system is unstable.}.
+
+\begin{proposition}
+    Suppose there is a first order Lagrangian action on $\text{Map}([t_0, t_1], C) $ with a Lagrangian density $L(t,q,v)$. The derivative of $S$ at $q$ in the direction of $h$ is given by
+    \[ F(h) = \int_{t_0}^{t_1} \left( \pdv{L}{q}(t, q(t), \dot{q}(t)) - \frac{d}{dt} \pdv{L}{v}(t, q(t), \dot{q}(t)) \right) h(t) dt + \left[ \pdv{L}{v}(t, q(t), \dot{q}(t)) h(t) \right]_{t_0}^{t_1}. \]
+\end{proposition}
+\begin{proof}
+    \begin{align*}
+        S(q + \epsilon h) &= \int_{t_0}^{t_1} L(t, q(t) + \epsilon h(t), \dot{q}(t) + \epsilon \dot{h}(t)) dt \\
+        &= \int_{t_0}^{t_1} \left( L(t, q(t), \dot{q}(t)) + \epsilon \pdv{L}{q}(t, q(t), \dot{q}(t)) h(t) + \epsilon \pdv{L}{v}(t, q(t), \dot{q}(t)) \dot{h}(t) + O(\epsilon^2) \right) dt \\
+        &= S(q) + \epsilon \underbrace{\int_{t_0}^{t_1} \left( \pdv{L}{q}(t, q(t), \dot{q}(t)) h(t) + \pdv{L}{v}(t, q(t), \dot{q}(t)) \dot{h}(t) \right) dt}_{=F(h)} + O(\epsilon^2).
+    \end{align*}
+    Integrating by parts, we get the desired formula.
+\end{proof}
+
+\begin{lemma}
+    [Fundamental lemma of calculus of variations]
+    Suppose $f \in C^0([t_0, t_1], \R)$ satisfies
+    \[ \int_{t_0}^{t_1} f(t) h(t) dt = 0 \]
+    for all $h \in C^0([t_0, t_1], \R)$ such that $h(t_0) = h(t_1) = 0$.
+    Then, $f \equiv 0$.
+\end{lemma}
+\begin{proof}
+    Without loss of generality, let there be an open set $U \subset [t_0, t_1]$ such that $f(U) > 0$.
+    Consider $h$ be a bump function supported in $U$. For such $h$, we have
+    \[ \int_{t_0}^{t_1} f(t) h(t) dt = \int_U f(t) h(t) dt > 0. \]
+    It is a contradiction. By similar argument, we can show that $f(U) < 0$ is impossible.
+\end{proof}
+
+\begin{corollary}
+    Assume $S$ is an action of a first order Lagrangian density $L$. 
+    Then, restricting to paths starting at $q(t_0) = q_0$ and ending at $q(t_1) = q_1$, we have the followings are equivalent:
+    \begin{itemize}
+        \item $F(h) = 0$ for all $h$ such that $h(t_0) = h(t_1) = 0$. That is, $q$ is an \underbar{extremal} of $S$.
+        \item $q$ satisfies the \underbar{Euler-Lagrange equation}
+        \[ \pdv{L}{q}(t, q(t), \dot{q}(t)) - \frac{d}{dt} \pdv{L}{v}(t, q(t), \dot{q}(t)) = 0. \]
+    \end{itemize}
+\end{corollary}
+
+\begin{definition}
+    A \underbar{mechanical system} is a system of $C = \R^3$ that $i$-th particle has mass $m_i > 0$ and moves in a potential $U : \R^3 \to \R$. That is, the following equation of motion holds:
+    \[ \dv{t}(m_i \dot{r_i}(t)) = -\pdv{U}{r_i}(r(t)). \]
+\end{definition}
+
+\begin{proposition}
+    The solutions of the equation of motion of a mechanical system coincide with the extremals of the action
+    \[ S(r) = \int_{t_0}^{t_1} L \circ \Gamma(r)(t) dt. \]
+    with the Lagrangian density
+    \[ L(t, r, v) = T(v) - U(r) = \frac{1}{2} \sum_i m_i |v_i|^2 - U(r). \]
+    Call this principle as the \underbar{principle of least action}.
+    Note that it is not a minimizer! It is just an extremal.
+\end{proposition}
+
+The Lagrangian formulation was invented to solve constrained systems. Let there be a function $F : \R^n \to \R$ with constraint $G\inv(0)$ where $G : \R^n \to \R^c$.
+Our goal is to find the extremals of $F$ on $G\inv(0)$.
+Let us assume that $D_xG$ is full rank for all $x \in G\inv(0)$.
+Then, if $x$ is an extremal of $F$ on $G\inv(0)$, we have $D_x F = z^T D_x G$ for some $z \in \R^c$.
+
+\begin{proposition}
+    The extremals of $F$ on $G\inv(0)$ coincide with the extremals of
+    \[ \bar{F}(x, z) = F(x) + z^T G(x) \]
+    on $\R^n \times \R^c$. $z$ is called as the \underbar{Lagrange multiplier}.
+\end{proposition}
+
+\newpage
+\section{Non-inertial Frame}
+Let there is a inertial frame $\mathcal{F}_0$ and a non-inertial frame $\mathcal{F}$.
+If a motion of a particle in $\mathcal{F}_0$ is given by $r_0(t)$ satisfying the least action principle with a Lagrangian $L_0 = T(v_0) - U(r_0)$, then the motion in $\mathcal{F}$ is given by $r(t) = A(t) r_0(t) + b(t)$ for some $A(t) \in \SO(3)$ and $b(t) \in \R^3$.
+Then, our goal is to find a Lagrangian $L$ such that $r(t)$ satisfies the least action principle with $L$.
+
+Firstly, let us think about translation motion only. If we denote translated inertial frame as $\mathcal{F}'$, with the particle moving in this frame with $(r', v')$ satisfying $v_0 = v' + V(t)$, then
+\begin{align*}
+    r_0 = r' + \int_{0}^{t} V(s) ds
+\end{align*}
+Inputting this into $L_0$, we get
+\begin{align*}
+    L'(t, r', v') &= L_0\qty(t, r' + \int_{0}^{t} V(s) ds, v' + V(t)) \\
+    &= \frac{1}{2} m |v' + V(t)|^2 - U \\
+    &= \frac{1}{2} m |v'|^2 + m v' \cdot V(t) + \frac{1}{2} m |V(t)|^2 - U.
+\end{align*}
+Note that the term $\frac{1}{2} m |V(t)|^2$ does not depend on $r'$ and $v'$, so it does not affect the equation of motion.
+Also, the term $m v' \cdot V(t)$ can be written as $\dv{t}(m r' \cdot V(t)) - m r' \cdot \dot{V}(t)$. The term $\dv{t}(m r' \cdot V(t))$ only shifts the action, then does not affect the equation of motion, so we can ignore it.
+Thus, the reduced Lagrangian is given by
+\begin{align*}
+    L''(t, r', v') = \frac{1}{2} m |v'|^2 - m r' \cdot \dot{V}(t) - U.
+\end{align*}
+The Euler-Lagrange equation for $L''$ is given by
+\begin{align*}
+    m \dot{v'} = -\pdv{U}{r'} - m\dot{V}.
+\end{align*}
+If observers in an accelerating frame and they think they are in an inertial frame, they would introduce a fictitious force to account for the acceleration by the term $-m\dot{V}$. This is called as the \underbar{inertial force}.
+
+Next, let us consider rotational motion. Let us denote the rotated frame of $\mathcal{F}'$ as $\mathcal{F}$ with angular velocity $\Omega(t)$ with fixed origin.
+\begin{lemma}
+    The ODE for $r \in \R^3$:
+    \[\dv{r}{t} = \Omega \times r\]
+    generates a rotation about the axis $\omega = {\Omega}/{|\Omega|}$ with angular velocity $|\Omega|$.
+\end{lemma}
+\begin{proof}
+    Let us construct an right-handed orthonormal basis $\{e_1, e_2, e_3\}$ such that $e_3 = \omega$.
+    Then, we can write $r = x e_1 + y e_2 + z e_3$.
+    Left side is given by
+    \begin{align*}
+        \dv{r}{t} = \dot{x} e_1 + \dot{y} e_2 + \dot{z} e_3
+    \end{align*}
+    and right side is given by
+    \begin{align*}
+        \Omega \times r = |\Omega| \omega \times (x e_1 + y e_2 + z e_3) = |\Omega| (-y e_1 + x e_2).
+    \end{align*}
+    Thus, the ODE is equivalent to
+    \begin{align*}
+        \dot{x} = -|\Omega| y, \quad \dot{y} = |\Omega| x, \quad \dot{z} = 0.
+    \end{align*}
+\end{proof}
+
+From this lemma, $(r,v)$ in $\mathcal{F}$ and $(r',v')$ in $\mathcal{F}'$ are related by
+\begin{align*}
+    v' = v + \Omega \times r.
+\end{align*}
+Then, the Lagrangian in $\mathcal{F}$ is given by
+\begin{align*}
+    L(t, r, v) &= L''(t, r'(r), v + \Omega \times r) \\
+    &= \frac{1}{2} m |v + \Omega \times r|^2 - m r \cdot \dot{V} - U \\
+    &= \frac{1}{2} m |v|^2 + m v \cdot (\Omega \times r) + \frac{1}{2} m |\Omega \times r|^2 - m r \cdot \dot{V} - U.
+\end{align*}
+The Euler-Lagrange equation for $L$ is given by
+\begin{align*}
+    m \dot{v} = -\pdv{U}{r} - m \dot{V} + 2m v \times \Omega + m \Omega \times (r \times \Omega) - m \dot{\Omega} \times r.
+\end{align*}
+The term $m\Omega \times (r \times \Omega)$ is a fictitious force that observer in $\mathcal{F}$ always feels pushing outward from the axis of rotation, called as the \underbar{centrifugal force}.
+The term $2m v \times \Omega$ is a fictitious force that observer in $\mathcal{F}$ feels when moving in the rotating frame, called as the \underbar{Coriolis force}.

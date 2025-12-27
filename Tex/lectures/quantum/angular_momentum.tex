@@ -1,0 +1,166 @@
+\section{Angular momentum operator and spin}
+\begin{definition}
+    The \underline{orbital angular momentum} is defined as
+    \[
+        J = Q \times P.
+    \]
+    on $\mathcal{H} = L^2(\mathbb{R}^3)$ or $\mathcal{S}(\mathbb{R}^3)$.
+    Each component is given by
+    \[
+        J_1 = Q_2 P_3 - Q_3 P_2, \quad J_2 = Q_3 P_1 - Q_1 P_3, \quad J_3 = Q_1 P_2 - Q_2 P_1.
+    \]
+\end{definition}
+For $\psi \in \mathcal{S}(\mathbb{R}^3)$, we have
+\[ 
+    (J_1 \psi)(x) = -i\hbar \left( x_2 \frac{\partial}{\partial x_3} - x_3 \frac{\partial}{\partial x_2} \right) \psi(x),
+\]
+and similarly for $J_2, J_3$. Recall that $[Q, P] = i\hbar I$ with the domain $\mathcal{S}(\mathbb{R})$.  
+
+\begin{proposition}
+    [Canonical commutation relations in 3D]
+    Let $Q, P$ be the position and momentum operators on $\mathcal{H} = \mathcal{S}(\mathbb{R}^3)$. 
+    Then, for the components of the position and momentum operators, we have
+    \[
+        [Q_j, P_k] = i\hbar \delta_{jk} I, \quad [Q_j, Q_k] = 0, \quad [P_j, P_k] = 0,
+    \]
+    and for the components of the angular momentum operator $J = Q \times P$, we have
+    \[
+        [J_j, J_k] = i\hbar \sum_{l=1}^3 \epsilon_{jkl} J_l,
+    \]
+    where $\epsilon_{jkl}$ is the Levi-Civita symbol.
+\end{proposition}
+
+\begin{proposition}
+    Let $u$ be a unit vector in $\mathbb{R}^3$. Then, for the operator $J$ satisfying the canonical commutation relations, the operator $J_u = u \cdot J$ satisfies
+    \[
+        u\cdot J := u_1 J_1 + u_2 J_2 + u_3 J_3 = i\hbar d\rho(u),
+    \]
+    where, $\rho : \SO(3) \to \mathcal{U}(\mathcal{H})$ is the regular representation defined by
+    \[
+        (\rho(R) \psi)(x) = \psi(R^{-1} x),
+    \]
+    and 
+    \[
+        d\rho(u) = \left. \frac{d}{dt} \rho(R_{t, u}) \right|_{t=0},
+    \]
+    for the rotation $R_{t, u} \in \SO(3)$ by angle $t$ around the axis $u$.
+\end{proposition}
+
+Spin is a purely quantum phenomenon with no classical analogue. 
+There was an experimental evidence for the existence of 'rotational' degree of freedom in electrons from the Stern-Gerlach experiment in 1922. 
+But, we cannot explain it with orbital angular momentum since the electron is a point particle.
+Hence, phycisists introduced fininte dimensional representation of $\SO(3)$ to describe this intrinsic angular momentum, called \textit{spin}.
+By observing the Lie algebra of $\SO(3)$, we can find that
+\[
+    \mathrm{Lie}(\SO(3)) \cong \so(3) \cong \su(2) \cong \mathrm{Lie}(\SU(2)). 
+\]
+where
+\[
+    \mathrm{Lie}(\SO(3)) := \{X \in M_3(\R) : e^{tX} \in \SO(3), \forall t \in \R \},
+\]
+\[
+    \so(3) := \{X \in M_3(\R) : X^T = -X \},
+\]
+and
+\[
+    \su(2) := \{X \in M_2(\C) : X^* = -X, \mathrm{tr}(X) = 0 \}.
+\]
+\begin{definition}
+    The \underline{Pauli matrices} are defined as
+    \[
+        \sigma_1 = \begin{pmatrix}
+            0 & 1 \\
+            1 & 0
+        \end{pmatrix}, \quad
+        \sigma_2 = \begin{pmatrix}
+            0 & -i \\
+            i & 0
+        \end{pmatrix}, \quad
+        \sigma_3 = \begin{pmatrix}
+            1 & 0 \\
+            0 & -1
+        \end{pmatrix}.
+    \]
+    They form a basis of $\su(2)$.
+\end{definition}
+\begin{definition}
+    Let $\mathfrak{g}$ and $\mathfrak{h}$ be Lie algebras.
+    A \underline{Lie algebra isomorphism} is a linear isomorphism $K : \mathfrak{g} \to \mathfrak{h}$ such that
+    \[
+        K([X, Y]) = [K(X), K(Y)], \quad \forall X, Y \in \mathfrak{g}.
+    \]
+\end{definition}
+\begin{proposition}
+    The map $\su(2) \to \so(3)$ defined by
+    \[
+        \frac{1}{2i} \sigma_j \mapsto Y_j := \rho_{kl} - \rho_{lk} \text{ for } (j, k, l) \text{ is a cyclic permutation of } (1, 2, 3)
+    \]
+    defines a Lie algebra isomorphism between $\su(2)$ and $\so(3)$.
+    That is, the following commutation relations hold:
+    \[
+        \left[ \frac{1}{2i} \sigma_j, \frac{1}{2i} \sigma_k \right] = \sum_{l=1}^3 \epsilon_{jkl} \frac{1}{2i} \sigma_l,
+    \]
+\end{proposition}
+
+\begin{theorem}
+    For each $l = 0, 1/2, 1, 3/2, \ldots$, there exists a unique (up to unitary equivalence) irreducible unitary representation $\pi_l : \SO(3) \to V_l$ with $\dim V_l = 2l + 1$.
+    Moreover, every irreducible unitary representation of $\SO(3)$ is unitarily equivalent to some $\pi_l$.
+\end{theorem}
+
+\begin{theorem}
+    For $l \in \N_0$, the following statements hold:
+    \begin{itemize}
+        \item There exists an irreducible representation
+        \[
+            \Pi_l : \mathcal{U}(\SO(3)) \to V_l,
+        \]
+        such that $\pi_l = d\Pi_l$.
+        \item $V_l = \mathrm{span} \{Y_{l,m} : 0 \leq |m| \leq l \}$, where $Y_{l,m}$ are the spherical harmonics.
+        \item For $\rho_{S^2} : \SO(3) \to \mathcal{U}(L^2(S^2))$ defined by
+        \[
+            (\rho_{S^2}(R) f)(x) = f(R^{-1} x),
+        \]
+        we have
+        \[
+            \rho_{S^2} = \bigoplus_{l\in \Z} \Pi_l.
+        \]
+    \end{itemize}
+\end{theorem}
+\begin{remark}
+    For $l \in \frac{1}{2} + \N_0$, there exists no representation $\Pi_l : \mathcal{U}(\SO(3)) \to V_l$. Instead, there exists an associated $SU(2)$ representation, or an associated projective representation of $\SO(3)$, such that
+    \[
+        \Pi_l(R_1 R_2) = e^{i\theta(R_1, R_2)} \Pi_l(R_1) \Pi_l(R_2),
+    \]
+\end{remark}
+
+\begin{definition}
+    A wave function with spin $l$ is a function associated to $\pi_l$, 
+    \[
+        \psi \in \mathcal{H} = L^2(\R^3) \otimes V_l.
+    \]
+    Also, if $l \in \N_0$, the wave function is called a wave function for \underbar{bosons}, and if $l \in \frac{1}{2} + \N_0$, it is called a wave function for \underbar{fermions}.
+\end{definition}
+\begin{remark}
+    Let $\mathcal{H}_1$, $\mathcal{H}_2$ be Hilbert spaces.
+    Then the inner product of their tensor product $\mathcal{H}_1 \otimes \mathcal{H}_2$ is defined as
+    \[
+        \inner{\psi_1 \otimes \phi_1}{\psi_2 \otimes \phi_2}_{\mathcal{H}_1 \otimes \mathcal{H}_2} = \inner{\psi_1}{\psi_2}_{\mathcal{H}_1} \cdot \inner{\phi_1}{\phi_2}_{\mathcal{H}_2}.
+    \]
+    And, we can define a tensor producted Hillbert space as the completion of the algebraic tensor product with respect to this inner product. We may denote such space as $\mathcal{H}_1 \hat{\otimes} \mathcal{H}_2$. (If, one of the Hilbert spaces is finite dimensional, the algebraic tensor product is already complete.)
+\end{remark}
+
+\begin{principle}
+    [Quantum postulates (revisited)]
+    The quantum system is described by the following postulates:
+    \begin{enumerate}[(P1)]
+        \item The state is a unit vector in some Hilbert space $\mathcal{H}$. The dimension of $\mathcal{H}$ may be finite or infinite.
+        \item The observables are represented by self-adjoint operators on $\mathcal{H}$.
+        \item Evolution of states is through a unitary operator on $\mathcal{H}$. 
+        Continuous time evolution is given by a one-parameter unitary group $e^{-iHt/\hbar}$, where $H$ is the Hamiltonian operator, and there may be a discrete time evolution through some unitary operator $U$.
+        \item Composite systems with $\mathcal{H}_A$ and $\mathcal{H}_B$ are described by the tensor producted Hilbert space $\mathcal{H}_A \hat{\otimes} \mathcal{H}_B$.
+    \end{enumerate}
+\end{principle}
+
+\begin{example}
+    A qubit system is described by the Hilbert space $\mathcal{H} = V_{1/2}$.
+\end{example}

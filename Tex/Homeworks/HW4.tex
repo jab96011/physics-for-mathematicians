@@ -1,0 +1,207 @@
+\section{Homework 4}
+
+\begin{problembox}{1}
+    Show that the following Gaussian integral formula
+    \[
+        \int_\R e^{-a(k - c)^2 / 2} \,dk = \sqrt{\frac{2 \pi}{a}}
+    \]
+    holds for all $a \in \{z \in \C : \Re z > 0\}$ and $c \in \C$.
+    (The argument in the class was sketchy, so fill in the details!)
+\end{problembox}
+
+For $a > 0$, it is a well-known Gaussian integral. 
+We will see that $G(a)$ is holomorphic for $\Re(a) > 0$.
+Starting from the derivative of the integrand,
+\[
+    \pdv{}{a} e^{-a (k - c)^2 /2} = -\frac{(k - c)^2}{2} e^{-a (k - c)^2 /2} \implies \qty|\pdv{}{a} e^{-a (k - c)^2 /2}| = \frac{|k - c|^2}{2} e^{-\Re(a (k - c)^2) /2}.
+\]
+If we expand the real part, we have
+\begin{align*}
+    \Re(a (k - c)^2) &= \Re(a) (k - \Re(c))^2 - \Im(a) 2 (k - \Re(c)) \Im(c) - \Re(a) (\Im(c))^2 \\
+    &\geq \frac{\Re(a)}{2}(k - \Re(c))^2 - \frac{2 (\Im(a))^2}{\Re(a)} (\Im(c))^2 - \Re(a) (\Im(c))^2 \\
+    &:= \frac{\Re(a)}{2}(k - \Re(c))^2 - C.
+\end{align*}
+Therefore, the integrand of the derivative is bounded as
+\[
+    \int_\R \qty|\pdv{}{a} e^{-a (k - c)^2 /2}| \dd{k} \leq \int_\R \frac{|k - c|^2}{2} e^{C} e^{-\frac{\Re(a)}{2}(k - \Re(c))^2} \dd{k} \leq \infty.
+\]
+Thus, by the differentiation under the integral sign, $G(a)$ is holomorphic for $\Re(a) > 0$.
+Since both sides are holomorphic and they are equal on the real axis $\{a \in \R : a > 0\}$, they are equal on the whole domain $\{a \in \C : \Re(a) > 0\}$ by the identity theorem.
+(Note that the lecture note is already filled with these details. In lecture, we skipped the proof of holomorphy of $G(a)$.)
+
+\newpage
+
+\begin{problembox}{2}
+    Show the following ``additive'' version of the uncertainty principle for any $\alpha > 0$ :
+    \[
+        \alpha \Delta_\psi(Q) + \frac{1}{\alpha} \Delta_\psi(P) \geq \sqrt{2\hbar}.
+    \]
+    for all unit vectors $\psi \in \mathcal{D}(Q) \cap \mathcal{D}(P)$.
+\end{problembox}
+
+From the result of HUP, we have
+\[
+    \Delta_\psi(Q) \Delta_\psi(P) \geq \frac{\hbar}{2}.
+\]
+for all unit vectors $\psi \in \mathcal{D}(Q) \cap \mathcal{D}(P)$.
+AM-GM inequality gives
+\[
+    \alpha \Delta_\psi(Q) + \frac{1}{\alpha} \Delta_\psi(P) \geq 2 \sqrt{\Delta_\psi(Q) \Delta_\psi(P)} \geq 2 \sqrt{\frac{\hbar}{2}} = \sqrt{2\hbar}
+\]
+for all $\alpha > 0$.
+
+\newpage
+
+\begin{problembox}{3}
+    Let $\{\psi_n / n! = \phi_n : n \geq 0\}$ be the ONB for $L^2(\R)$ in Theorem \ref{thm:QHO_ortho_complete} of the lecture note with the assumption $\hbar = m = \omega = 1$.
+    \begin{enumerate}[(a)]
+        \item Compute the expected value
+        \[
+            \ev{Q^2}_{\phi_n}, \quad n \geq 0.
+        \]
+        \item Compute the standard deviation of the position value $\Delta_{\phi_n}(Q)$.
+        \item Consider for $z \in \C$ the \textbf{exponential vector} $e(z) \in L^2(\R)$ given by
+        \[
+            e(z) := \sum_{n \geq 0} \frac{z^n}{\sqrt{n!}} \phi_n.
+        \]
+        Show that
+        \[
+            \inner{e(z)}{e(w)} = \exp(z \overline{w}) \quad \forall z, w \in \C.
+        \]
+        \item Show that the set $\{e(z) : z \in \C\}$ is linearly independent and $\mathrm{span}\{e(z) : z \in \C\}$ is dense in $L^2(\R)$.
+        \item Consider the operator $W(u)$, $u \in \C$ defined by
+        \[
+            W(u) e(z) := \exp(-\frac{|u|^2}{2} - \overline{u} z) e(z + u).
+        \]
+        Show that $W(u)$ is unitary on $L^2(\R)$ for any $u \in \C$ using the above exponential vectors.
+        \item Show that
+        \[
+            \dv{t} \inner{W(tu)e(z)}{e(w)}\eval_{t = 0} = (u\overline{w} - \overline{u} z) \exp(z \overline{w}) \quad \forall u, z, w \in \C.
+        \]
+        \item Suppose $W(tu) = \exp(-itH(u))$, $t \in \R$, $u \in \C$ for some self-adjoint operator $H(u)$ on $L^2(\R)$. Consider
+        \[
+            A:= \frac{1}{2}[-H(i) + i H(1)]
+        \]
+        Show that $e(z) \in \mathcal{D}(A)$ and
+        \[
+            A e(z) = ze(z) \quad \forall z \in \C.
+        \]
+        How do you compare the operator $A$ with the annihilation operator $a$ from the lecture?
+    \end{enumerate}
+\end{problembox}
+
+\newpage
+\paragraph{(a)}
+Note that
+\[
+    Q = \frac{1}{\sqrt{2}} (a + a^*)
+\]
+for $\phi_n = \psi_n / \sqrt{n!} \in \mathcal{S}(\R)$. 
+Thus, we have
+\begin{align*}
+    Q^2 &= \frac{1}{2} (a + a^*)^2 = \frac{1}{2} (a^2 + a a^* + a^* a + (a^*)^2) \\
+    &= \frac{1}{2} (a^2 + 2 a^* a + I + (a^*)^2).
+\end{align*}
+Let us assume $n \geq 2$.
+Then, the expected value is
+\begin{align*}
+    \ev{Q^2}_{\phi_n} &= \inner{\phi_n}{Q^2 \phi_n} = \frac{1}{2} \inner{\phi_n}{(a^2 + 2 a^* a + I + (a^*)^2) \phi_n} \\
+    &= \frac{1}{2} \left( \inner{\phi_n}{a^2 \phi_n} + 2 \inner{\phi_n}{a^* a \phi_n} + \inner{\phi_n}{\phi_n} + \inner{\phi_n}{(a^*)^2 \phi_n} \right) \\
+    &= \frac{1}{2} (0 + 2n + 1 + 0) = n + \frac{1}{2}.
+\end{align*}
+For $n = 0, 1$, we can check directly that $\ev{Q^2}_{\phi_0} = 1/2$ and $\ev{Q^2}_{\phi_1} = 3/2$. Therefore, we can conclude that
+\[
+    \ev{Q^2}_{\phi_n} = n + \frac{1}{2} \quad \forall n \geq 0.
+\]
+
+\paragraph{(b)}
+To compute the standard deviation, we need to compute $\ev{Q}_{\phi_n}$ first.
+Note that
+\[
+    \ev{Q}_{\phi_n} = \inner{\phi_n}{Q \phi_n} = \frac{1}{\sqrt{2}} \inner{\phi_n}{(a + a^*) \phi_n} = 0.
+\]
+Then, we have
+\[
+    \Delta_{\phi_n}(Q) = \sqrt{\ev{Q^2}_{\phi_n} - (\ev{Q}_{\phi_n})^2} = \sqrt{n + \frac{1}{2}}.
+\]
+
+\paragraph{(c)}
+\begin{align*}
+    \inner{e(z)}{e(w)} &= \inner{\sum_{n \geq 0} \frac{z^n}{\sqrt{n!}} \phi_n}{\sum_{m \geq 0} \frac{w^m}{\sqrt{m!}} \phi_m} = \sum_{n, m \geq 0} \frac{z^n \overline{w}^m}{\sqrt{n! m!}} \inner{\phi_n}{\phi_m} \\
+    &= \sum_{n \geq 0} \frac{(z \overline{w})^n}{n!} = \exp(z \overline{w}).
+\end{align*}
+
+\paragraph{(d)}
+Suppose there are $z_1, z_2, \ldots, z_N \in \C$ and $c_1, c_2, \ldots, c_N \in \C$ such that
+\[
+    \sum_{j=1}^N c_j e(z_j) = 0.
+\]
+Then, for any $x \in \R$, we have
+\[
+    0 = \inner{\sum_{j=1}^N c_j e(z_j)}{e(x)} = \sum_{j=1}^N c_j \inner{e(z_j)}{e(x)} = \sum_{j=1}^N c_j \exp(z_j x).
+\]
+Since the set $\{\exp(z_j x) : j = 1, 2, \ldots, N\}$ is linearly independent on $\R$, we have $c_j = 0$ for all $j = 1, 2, \ldots, N$.
+Thus, the set $\{e(z) : z \in \C\}$ is linearly independent.
+
+Next, we show that $V = \mathrm{span}\{e(z) : z \in \C\}$ is dense in $L^2(\R)$.
+Since $V \subset \bar{V}$, if $\psi \in \bar{V}^\perp$, then $\inner{\psi}{e(z)} = 0$ for all $z \in \C$. Assume that $\psi \in L^2(\R)$ satisfies this condition.
+Then, for any $z \in \C$,
+\[
+    0 = \inner{\psi}{e(z)} = \sum_{n \geq 0} \frac{z^n}{\sqrt{n!}} \inner{\psi}{\phi_n}.
+\]
+Since $\phi_n$'s form an orthonormal basis of $L^2(\R)$, we have $\inner{\psi}{\phi_n} = 0$ for all $n \geq 0$, which implies that $\psi = 0$.
+Therefore, we have $\bar{V}^\perp = \{0\}$, which means that $\bar{V} = L^2(\R)$.
+
+\paragraph{(e)}
+Note that
+\begin{align*}
+    \inner{W(u) e(z)}{W(u) e(w)} &= \inner{\exp(-\frac{|u|^2}{2} - \overline{u} z) e(z + u)}{\exp(-\frac{|u|^2}{2} - \overline{u} w) e(w + u)} \\
+    &= \exp(-|u|^2 - \overline{u} z - u \overline{w}) \inner{e(z + u)}{e(w + u)} \\
+    &= \exp(-|u|^2 - \overline{u} z - u \overline{w}) \exp((z + u)(\overline{w} + \overline{u})) \\
+    &= \exp(z \overline{w}) = \inner{e(z)}{e(w)}.
+\end{align*}
+Thus, $W(u)$ preserves the inner product on the dense subspace $\mathrm{span}\{e(z) : z \in \C\}$ of $L^2(\R)$, and it can be extended to a unitary operator on $L^2(\R)$.
+
+\newpage
+\paragraph{(f)}
+First, compute $\inner{W(tu)e(z)}{e(w)}$:
+\begin{align*}
+    \inner{W(tu)e(z)}{e(w)} &= \exp(-\frac{|tu|^2}{2} - \overline{tu} z) \inner{e(z + tu)}{e(w)} \\
+    &= \exp(-\frac{t^2 |u|^2}{2} + t (u\overline{w} - \overline{u} z) + z \overline{w}).
+\end{align*}
+Differentiating both sides with respect to $t$ and evaluating at $t = 0$, we get
+\[
+    \dv{t} \inner{W(tu)e(z)}{e(w)}\eval_{t = 0} = (u\overline{w} - \overline{u} z) \exp(z \overline{w}).
+\]
+
+\paragraph{(g)}
+Since $W(tu) = \exp(-itH(u))$, we have
+\[
+    \dv{t} W(tu) e(z) \eval_{t = 0} = -i H(u) e(z).
+\]
+Using the result in (f), we have
+\begin{align*}
+    \inner{-i H(u) e(z)}{e(w)} &= \dv{t} \inner{W(tu)e(z)}{e(w)}\eval_{t = 0} = (u\overline{w} - \overline{u} z) \exp(z \overline{w}).
+\end{align*}
+Putting $u = 1$ and $u = i$, we have
+\[
+    \inner{-i H(1) e(z)}{e(w)} = ( \overline{w} - z) \exp(z \overline{w}), \quad \inner{-H(i) e(z)}{e(w)} = (\overline{w} + z) \exp(z \overline{w}).
+\]
+Then, we have a weak condition for $A$:
+\begin{align*}
+    \inner{A e(z)}{e(w)} &= \frac{1}{2} \left( \inner{-H(i) e(z)}{e(w)} + i \inner{H(1) e(z)}{e(w)} \right) \\
+    &= \frac{1}{2} \left( (\overline{w} + z) \exp(z \overline{w}) + i (-i)(\overline{w} - z) \exp(z \overline{w}) \right) \\
+    &= z \exp(z \overline{w}) = \inner{z e(z)}{e(w)}.
+\end{align*}
+Since $\{e(w) : w \in \C\}$ is dense in $L^2(\R)$, we have $A e(z) = z e(z)$ for all $z \in \C$.
+
+Let us compare $A$ with the annihilation operator $a$.
+Note that
+\[
+    a \phi_n = \sqrt{n} \phi_{n-1} \quad \forall n \geq 1, \quad a \phi_0 = 0.
+\]
+Thus, we have
+\begin{align*}
+    \tilde{e}(z) &= \sum_{n \geq 0} \frac{z^n}{\sqrt{n!}} a\phi_n = \sum_{n \geq 1} \frac{z^n}{\sqrt{n!}} \sqrt{n} \phi_{n-1} = \sum_{m \geq 0} \frac{z^{m+1}}{\sqrt{m!}} \phi_m = z e(z).
+\end{align*}
+Therefore, applying $A$ on $e(z)$ is equivalent to applying $a$ on each basis element $\phi_n$ and summing them up.

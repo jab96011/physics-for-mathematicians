@@ -1,0 +1,183 @@
+\section{Special Relativity}
+Recall that Maxwell equations implies there is a constant speed $c$ in vacuum
+with Galilean transformations 
+\[(t, x_0 + vt) \mapsto (t + t_1, Rx_0 + x_1 + t(Rv + w)).\]
+One can check that the Galilean transformation does not preserve the velocity in general.
+There were two proposed solutions to this problem.
+First one is $c$ is not constant, it depends on \textsf{aether}. But, it is unlikely due to the Michelson-Morley experiment.
+Second one is to change the Galilean transformation itself.
+
+\begin{principle}
+    [Principle of relativity]
+    All laws of nature are identical in frames of references. In particular the speed $c$ is constant in all frames of references. We now consider space-time : affine 4-dimensional space $C$. (Think $\R^4$ without origin.)
+\end{principle}
+
+\begin{definition}
+    An \underbar{event} is a point $(t,x) \in C \cong \R \times \R^3$.
+\end{definition}
+
+Let $(t_1, x_1)$ send a signal with speed $c$, then it reaches $(t_2, x_2)$.
+Then, we have
+\[|c(t_2 - t_1)|_{\R} = ||x_2 - x_1 || _{\R^3}.\]
+Consider a quadratic form
+\begin{align*}
+    S : \R^4 &\to \R \\
+    (\mathsf{v}^0,\mathsf{v}^1,\mathsf{v}^2,\mathsf{v}^3) &\mapsto c^2 \mathsf{v}^0 - \sum_{i=1}^3 (\mathsf{v}^i)^2.
+\end{align*}
+and define a bilinear form
+\begin{align*}
+    \eta(\sfv, \sfv) = \sfv^t \eta \sfv, \quad
+    \eta = \begin{pmatrix}
+        1 & 0 & 0 & 0 \\
+        0 & -1 & 0 & 0 \\
+        0 & 0 & -1 & 0 \\
+        0 & 0 & 0 & -1
+    \end{pmatrix}.
+\end{align*}
+
+\begin{remark}
+    $S$ and $\eta$ are defined on tangent space of $C$, not on $C$ itself.
+\end{remark}
+
+\begin{definition}
+    Let $\gamma : [-\eps, \eps] \to C$. Then,
+    if $\eta(\dot{\gamma}(s), \dot{\gamma}(s)) > 0$ for all $s$, then $\gamma$ is \underbar{time-like}, which is slower than the speed of light.
+    If $\eta(\dot{\gamma}(s), \dot{\gamma}(s)) < 0$ for all $s$, then $\gamma$ is \underbar{space-like}, which is faster than the speed of light.
+    If $\eta(\dot{\gamma}(s), \dot{\gamma}(s)) = 0$ for all $s$, then $\gamma$ is \underbar{light-like}, which is moving with the speed of light.
+\end{definition}
+
+We have a polarization of $S$ :
+\[
+\eta(\sfv, \sfw) = \frac{1}{4}(S(\sfv + \sfw) - S(\sfv - \sfw)).
+\]
+we need to find a group action on space-time $C$ such that the following assumptions hold :
+\begin{itemize}
+    \item It is an affine transformation.
+    \item $c$ is unchanged by changes of frame.
+\end{itemize}
+Consider a change of frame of form
+\begin{align*}
+    C &\to C \\
+    \sfx &\mapsto A \sfx + \sfa
+\end{align*}
+then we get induced bilinear form
+\[
+\eta_A = A^t \eta A.
+\]
+and quadratic form $S_A$.
+
+\begin{claim}
+    $S_A$ and $\eta_A$ are diagonal.
+\end{claim}
+\begin{proof}
+    Choose $\sfe = \sfe_0$, which is the time direction.
+    Also choose a space-like vector $\sfv$ (that is, $\sfv \in \{0\} \times \R^3$) such that $S(\sfe + \sfv) = S(\sfe - \sfv) = 0$.
+    $S=0$ means that vector is light-like, so it is moving with speed $c$.
+    However, speed $c$ is invariant under change of frame,
+    so light-like vector must be sent to light-like vector.
+    Therefore, we have $S_A(\sfe + \sfv) = S_A(\sfe - \sfv) = 0$. Then, the polarization implies $\eta_A(\sfe, \sfv) = 0$.
+\end{proof}
+
+So, $\eta_A = \diag(\alpha(A)_0, -\alpha(A)_1, -\alpha(A)_2, -\alpha(A)_3)$.
+
+\newpage
+\begin{claim}
+    $\alpha(A)_0 = \alpha(A)_1 = \alpha(A)_2 = \alpha(A)_3$.
+\end{claim}
+\begin{proof}
+    choose standard basis $\sfe_0, \sfe_1, \sfe_2, \sfe_3$ of $\R^4$.
+    Then we have $S_A(\sfe_0 + \sfe_1) = S_A(\sfe_0 - \sfe_1) = 0$, so $\alpha(A)_0 - \alpha(A)_1 = 0$.
+    Similarly, we have $\alpha(A)_0 - \alpha(A)_2 = 0$ and $\alpha(A)_0 - \alpha(A)_3 = 0$.
+\end{proof}
+
+We now assume $A$ depends continuously on a parameter $v$, which is the velocity of frame, and space should be \underbar{homogenous} and \underbar{isotropic}.
+The system is homogenous if the system is invariant under translation of space and time.
+The system is isotropic if the system is invariant under rotation of space.
+Consider three frames $F_0, F_1, F_2$ such that $F_1$ is moving with velocity $v_{01}$ with respect to $F_0$ and $F_2$ is moving with velocity $v_{12}$ with respect to $F_1$, then $F_2$ is moving with velocity $v_{02}$ with respect to $F_0$. Then, standard quadratic forms are
+\[
+S_{F_0} = \alpha(v_{01}) S_{F_1}, \quad S_{F_1} = \alpha(v_{12}) S_{F_2}, \quad S_{F_0} = \alpha(v_{02}) S_{F_2}.
+\] 
+So, we have
+\[\frac{\alpha(v_{02})}{\alpha(v_{01})} = \alpha(v_{12}).\]
+Note that $v_{01}$ and $v_{02}$ are $F_0$-centered velocities, isotropicity implies that there is no angular dependence on the LHS, and therefore the RHS also has no angular dependence.
+So, $\alpha(v)$ depends only on $|v|$.
+If we apply this on $F_2 = F_0$, then we have
+\[\alpha(v_{01}) \alpha(v_{10}) = 1 \implies \alpha(v_{01})^2 = 1.\]
+However, $\alpha$ is continuous and $\alpha(0) = 1$, so we have $\alpha(v) = 1$ for all $v$. 
+\begin{principle}
+    If $A$ is a proper affine transformation that preserves the speed of light, then it preserves $S$ and $\eta$. We say $A \in \mathrm{SO}(1, 3)$.
+\end{principle}
+
+\begin{definition}
+    $\mathrm{SO}(1,3)$ is generated by
+    \begin{itemize}
+        \item \underbar{Rotations in space} : $\begin{pmatrix}
+                1 & 0 \\
+                0 & R
+            \end{pmatrix}$ for $R \in \mathrm{SO}(3)$.
+        \item \underbar{Boosts}, which is defined as \[\mqty(ct\\ x\\ y\\ z) \mapsto
+            \begin{pmatrix}
+                \cosh{\psi} & \sinh{\psi} & 0 & 0 \\
+                \sinh{\psi} & \cosh{\psi} & 0 & 0 \\
+                0 & 0 & 1 & 0 \\
+                0 & 0 & 0 & 1
+            \end{pmatrix}
+            \mqty(ct \\ x \\ y \\ z)\]
+            for $x$-boosts.
+    \end{itemize}
+    Note that $\psi \mapsto (\cosh{\psi}, \sinh{\psi})$ is a parametrization of hyperbolas.
+\end{definition}
+We may write 
+\begin{align*}
+    \sinh \psi = \frac{v/c}{\sqrt{1 - v^2/c^2}}, \quad
+    \cosh \psi = \frac{1}{\sqrt{1 - v^2/c^2}}.
+\end{align*}
+Then, we get coordinate transformation of $x$-boosts
+\begin{align*}
+    t' &= \frac{t - vx/c^2}{\sqrt{1 - v^2/c^2}}, \\
+    x' &= \frac{x - vt}{\sqrt{1 - v^2/c^2}}, \\
+    y' &= y, \\
+    z' &= z.
+\end{align*}
+$\mathrm{SO}(1,3)$ is called \underbar{Lorentz group}, and its related affine group $\R_{1,3} \rtimes \mathrm{SO}(1,3)$ is called \underbar{Poincar\'e group}.
+
+\begin{example}
+    [Lorentz contraction]
+    Consider a yard stick, say fixed point $x_1, x_L$. 
+    Then, its length in $F_0$ is $\Delta x = x_L - x_1$.
+    In $F'$, a frame moving with velocity $v e_x$ relative to $F_0$, the length is
+    \begin{align*}
+        \Delta x' &= x_L' - x_1' \\
+        &= \frac{x_L - vt}{\sqrt{1 - v^2/c^2}} - \frac{x_1 - vt}{\sqrt{1 - v^2/c^2}} \\
+        &= \frac{\Delta x}{\sqrt{1 - v^2/c^2}}.
+    \end{align*}
+    So, $\Delta x' < \Delta x$.
+\end{example}
+
+$S$ is invariant under Lorentz transformation. Then, we can write it with:
+\[ds^2 = c^2 dt^2 - dx^2 - dy^2 - dz^2.\]
+for standard dual basis $dt, dx, dy, dz$ of $T^*C$, and $dt^2 = dt \otimes dt$. 
+
+\begin{definition}
+    Consider a time-like curve
+    \begin{align*}
+        \gamma : [a,b] &\to \mathbb{R}^4 \\
+        \tau &\mapsto \gamma(\tau) = (t(\tau), x(\tau), y(\tau), z(\tau)).
+    \end{align*}
+    Then, \underbar{proper time} is defined as
+    \[
+    \int_a^b \frac{ds}{c} = \int_{\tau_0}^{\tau_1} \sqrt{\qty(\dv{t}{\tau})^2 - \frac{1}{c^2}\qty(\qty(\dv{x}{\tau})^2 + \qty(\dv{y}{\tau})^2 + \qty(\dv{z}{\tau})^2)} d\tau.
+    \]
+    If we assume $\pdv*{t}{\tau} > 0$, then we can write
+    \[
+    \int_a^b \frac{ds}{c} = \int_{t(a)}^{t(b)} \sqrt{1 - \frac{1}{c^2}\qty(\qty(\dv{x}{t})^2 + \qty(\dv{y}{t})^2 + \qty(\dv{z}{t})^2)} dt 
+    = \int_{t(a)}^{t(b)} \sqrt{1 - \frac{v^2}{c^2}} dt.
+    \]
+\end{definition}
+\begin{remark}
+    Proper time is the time that a clock on a moving object measures.
+    This time is always shortier than time in another frame. This is called \underbar{time dilation}.
+\end{remark}
+\begin{example}
+    Observer on earth sees moving muon whose lifetime is $2.2 \times 10^{-6}$ seconds. It is possible due to time dilation, which makes measured lifetime longer. In the muon's frame, atmosphere is much thinner due to Lorentz contraction, so it can reach the ground before decaying.
+\end{example}

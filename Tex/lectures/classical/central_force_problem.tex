@@ -1,0 +1,110 @@
+\section{Central Force Problem}
+
+\begin{definition}
+    A \underbar{central force} at $O$ acting on a particle at $r$ is a force such that
+    \[ F(r) = f(|r|) \frac{r}{|r|} \]
+    for some function $f : (0, \infty) \to \R$.
+\end{definition}
+
+\begin{proposition}
+    Suppose that a central force acts on particle of $r$ with mass $m > 0$.
+    Then, the \underbar{angular momentum} defined by
+    \[ L = r \times p \]
+    is preserved along the motion.
+\end{proposition}
+
+\begin{proof}
+    \[ \dot{L} = \dot{r} \times r + r \times \dot{p} = \frac{p}{m} \times p + r \times F(r) = 0 + f(|r|) r \times \frac{r}{|r|} = 0. \]
+\end{proof}
+
+$L$ is normal vector to plane in which $r$ is moving.
+Using the constant of motion $L$, we can restrict the motion to a plane:
+\[ \qty{r : L \cdot r  = 0}. \]
+Sometimes, we can determine the orbit of $r$ in the plane using another constant of motion. Kepler problem is a good example.
+
+Let there be two point particles with masses $m_1, m_2 > 0$ at $r_1, r_2 \in \R^3$.
+They interact with each other by Newtonian gravitational force:
+\[ F_{1 \to 2} = -G \frac{m_1 m_2}{|r_1 - r_2|^3} (r_1 - r_2), \quad F_{2 \to 1} = -G \frac{m_1 m_2}{|r_2 - r_1|^3} (r_2 - r_1). \]
+Here, $G > 0$ is the gravitational constant.
+
+\begin{claim}
+    In the center of mass frame,
+    \[ R = \frac{m_1 r_1 + m_2 r_2}{m_1 + m_2}, \quad r = r_1 - r_2, \]
+    we can reduce the problem to a single particle problem.
+\end{claim}
+
+\begin{proof}
+    Since $\ddot{R} \equiv 0$, we can choose an inertial frame $R \equiv 0$.
+    Let $\mu := m_1 m_2 / (m_1 + m_2)$ be the \underbar{reduced mass}.
+    \begin{align*}
+        \mu \ddot{r} = \frac{m_1 m_2}{m_1 + m_2} (\ddot{r_1} - \ddot{r_2}) = \frac{1}{m_1 + m_2} \left( m_2 {F_{2 \to 1}} - m_1 {F_{1 \to 2}} \right) = -G\mu M \frac{r}{|r|^3}.
+    \end{align*} 
+    where $M = m_1 + m_2$.   
+\end{proof}
+
+In suitable units, we will set $G = M = \mu = 1$.
+Then, the equation of motion is
+\[
+\ddot{r} = -\frac{r}{|r|^3}\quad (r \in \R^3).
+\]
+And the dimension of the phase space is $6$.
+Since the force is curl-free, it is conservative.
+So, the total energy
+\[ E = \frac{1}{2} |p|^2 - \frac{1}{|r|} \]
+is preserved, and the angular momentum $L = r \times p$ is also preserved.
+Therefore, the reduced particle moves in
+\[ E\inv(E(r_0, p_0)) \cap L\inv(L(r_0, p_0)). \]
+Intuitively, restriction by $E$ reduces the dimension by $1$, and restriction by $L$ reduces the dimension by $3$. Thus, the reduced particle moves in a $2$-dimensional submanifold of the phase space.
+
+\begin{proposition}
+    [Laplace-Runge-Lenz vector]
+    For the Kepler problem, the vector
+    \[ A = p \times L - \frac{r}{|r|} \]
+    is also a constant of motion.
+\end{proposition}
+
+\begin{proof}
+    \begin{align*}
+        \dot{A} &= \dot{p} \times L + \frac{d}{dt} \left( \frac{r}{|r|} \right) = -\frac{1}{|r|^3} r \times (r \times p) - \frac{|r|^2 \dot{r} - (r \cdot \dot{r}) r}{|r|^3} \\
+        &= -\frac{1}{|r|^3} \left( r (r \cdot p) - |r|^2 p + |r|^2 p - (r \cdot p) r \right) = 0.
+    \end{align*}
+    The second equality follows from the vector triple product formula
+    \[ a \times (b \times c) = b (a \cdot c) - c (a \cdot b). \]
+\end{proof}
+
+\begin{lemma}
+    $|A|^2 = 1 + 2|L|^2 E$.
+\end{lemma}
+\begin{proof}
+    Using $p \cdot L = 0$, we have
+    \begin{align*}
+        r \cdot (p \times L) &= L \cdot (r \times p)  = |L|^2. \\
+        |p \times L|^2 &= |p|^2 |L|^2 - (p \cdot L)^2 = |p|^2 |L|^2.
+    \end{align*}
+    Thus,
+    \begin{align*}
+        |A|^2 &= |p \times L|^2 - 2 \frac{r}{|r|} \cdot (p \times L) + 1 \\
+        &= 1 + |p|^2 |L|^2 - \frac{2}{|r|}|L|^2 = 1 + 2E|L|^2.
+    \end{align*}
+\end{proof}
+
+\begin{lemma}
+    Let the plane normal to $L$ be $ P_L = \{r : L \cdot r = 0\}$. Then, $A \in P_L$.
+\end{lemma}
+\begin{proof} 
+    It is obvious.
+    % \begin{align*}
+    %     A \cdot L = (p \times L) \cdot L - \frac{r}{|r|} \cdot L = 0.
+    % \end{align*}
+\end{proof}
+
+Using those lemmas, we can determine the orbit of the reduced particle.
+Without loss of generality, we may assume that $L = (0, 0, |L|)$, $r = (|r| \cos \phi, |r| \sin \phi, 0)$ and $A = (|A| \cos g, |A| \sin g, 0)$. Then,
+\begin{align*}
+    |r| + A \cdot r = \frac{r}{|r|}\cdot r + A \cdot r = (p \times L) \cdot r = L \cdot (r \times p) = |L|^2.
+\end{align*}
+So, the orbit is given by
+\begin{align*}
+    |r| = \frac{|L|^2}{1 + |A| \cos(\phi - g)}.
+\end{align*}
+This is a conic section with one focus at the origin, whose eccentricity is determined by energy and angular momentum.

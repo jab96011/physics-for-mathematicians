@@ -1,0 +1,174 @@
+\section{Thermodynamics}
+We want to describe gas, liquid, solid (which are in equilibrium) in macroscopic scale.
+What is the macroscopic value?
+There are fundamental quantities:
+\begin{itemize}
+    \item Total energy $U$ 
+    \item Volume of the vessel $V$ 
+    \item Number of particles $N$ 
+\end{itemize}
+From now on, we may denote a system in equalibrium as $\Sigma : (U, V, N)$, that is, the system is determined by these three quantities.
+These quantities change via cooling/heating, squeezing/expanding, injecting/extracting, respectively. 
+
+A system $\Sigma : (U, V, N)$ can be divided into two subsystems $\Sigma_1 : (U_1, V_1, N_1)$ and $\Sigma_2 : (U_2, V_2, N_2)$ such that
+\[
+    U = U_1 + U_2, \quad V = V_1 + V_2, \quad N = N_1 + N_2.
+\]
+with some interaction between them.
+If the interaction configuration is changed, the macroscopic values $U_i, V_i, N_i$ may change as
+\[
+    (X_1, X_2) \mapsto (\bar{X}_1, \bar{X}_2), \quad X = (U, V, N),
+\]
+under the constraint $X = X_1 + X_2 = \bar{X}_1 + \bar{X}_2$.
+We only treat the equilibrium states, so we will consider the initial and final states are in equilibrium.
+\begin{principle}
+    [Thermostatistical postulate]
+    The system in equilibrium $\Sigma : X$ with the subsystems $\Sigma_1 : X_1$ and $\Sigma_2 : X_2$ follows the following properties:
+    \begin{enumerate}[(P1)]
+        \item There is a differentiable function $S^\Sigma(X)$ called \uline{thermodynamic entropy} such that \[S^\Sigma(X) = S^{\Sigma_1}(X_1) + S^{\Sigma_2}(X_2).\]
+        \item If the interaction configuration is changed, the new pair of variables $(\bar{X}_1, \bar{X}_2)$ is realized such that
+        \[
+            S^{\Sigma_1}(\bar{X}_1) + S^{\Sigma_2}(\bar{X}_2) \geq S^{\Sigma_1}(X_1) + S^{\Sigma_2}(X_2).
+        \]
+        for any other possible $(X_1, X_2)$ under the new constraint.
+        It is called the \uline{maximum entropy principle}.
+    \end{enumerate}
+\end{principle}
+
+\begin{example} [thermal equilibrium]
+    Let us consider two systems $\Sigma_1 : X_1$ and $\Sigma_2 : X_2$ with $X_i = (U_i, V_i, N_i)$.
+    The systems are initially isolated, which means $X_1, X_2$ are fixed.
+    Then, we connect the two systems and allow energy exchange between them. 
+    That is, we remove the restriction on $U_1, U_2$ while keeping $V_i, N_i$ fixed. 
+    The new energy distribution $(\bar{U}_1, \bar{U}_2)$ is determined by maximizing the total entropy
+    \[
+        S(x) = S^{\Sigma_1}(x, V_1, N_1) + S^{\Sigma_2}(U - x, V_2, N_2)
+    \]
+    with respect to $x \in [0, U]$.
+    Therefore, the new energy distribution $(\bar{U}_1, \bar{U}_2)$ satisfies
+    \[
+        \dv{S}{x}\eval_{x = \bar{U}_1} = \pdv{S^{\Sigma_1}}{U_1}\eval_{U_1 = \bar{U}_1} - \pdv{S^{\Sigma_2}}{U_2}\eval_{U_2 = U - \bar{U}_1} = 0
+    \]
+\end{example}
+\begin{definition}
+    Motivated by the above example, we define the \uline{inverse temperature} $\beta$ as
+    \[
+        \beta(X) := \pdv{S}{U},
+    \]
+    and the \uline{temperature} $T$ as $1/\beta$ for $X = (U, V, N)$.
+\end{definition}
+
+\begin{example}
+    [mechanical equilibrium]
+    We now consider isolated two systems $\Sigma_1 : X_1$ and $\Sigma_2 : X_2$ with $X_i = (U_i, V_i, N_i)$.
+    If we connect two systems with a movable plate, the volumes $V_1, V_2$ can change. 
+    Note that if the plate is movable, the energies $U_1, U_2$ may also change due to the work done by the plate. 
+    Then, the the new distribution $(\bar{V}_1, \bar{V}_2)$ is determined by maximizing the total entropy
+    \[
+        S(x, y) = S^{\Sigma_1}(x, y, N_1) + S^{\Sigma_2}(U - x, V - y, N_2).
+    \]
+    Then, the new distribution $(\bar{U}_1, \bar{U}_2, \bar{V}_1, \bar{V}_2)$ satisfies
+    \begin{align*}
+        0 &= \pdv{S}{x}\eval_{(\bar{U}_1, \bar{V}_1)} = \pdv{S^{\Sigma_1}}{U_1}\eval_{(\bar{U}_1, \bar{V}_1)} - \pdv{S^{\Sigma_2}}{U_2}\eval_{(\bar{U}_2, \bar{V}_2)}, \\
+        0 &= \pdv{S}{y}\eval_{(\bar{U}_1, \bar{V}_1)} = \pdv{S^{\Sigma_1}}{V_1}\eval_{(\bar{U}_1, \bar{V}_1)} - \pdv{S^{\Sigma_2}}{V_2}\eval_{(\bar{U}_2, \bar{V}_2)}.
+    \end{align*}
+\end{example}
+
+\begin{definition}
+    Motivated by the above example, we define the \uline{pressure} $p$ as
+    \[
+        p(X) := T(X) \pdv{S}{V},
+    \]
+    for $X = (U, V, N)$.
+\end{definition}
+
+\begin{example}
+    [particle equilibrium]
+    We now consider isolated two systems $\Sigma_1 : X_1$ and $\Sigma_2 : X_2$ with $X_i = (U_i, V_i, N_i)$.
+    If we connect two systems with a hole, the particle numbers $N_1, N_2$ can change. 
+    Note that if there is a hole, the energies $U_1, U_2$ may also change due to the particles moving through the hole. 
+    Then, the the new distribution $(\bar{N}_1, \bar{N}_2)$ is determined by maximizing the total entropy
+    \[
+        S(x, y) = S^{\Sigma_1}(x, V_1, y) + S^{\Sigma_2}(U - x, V_2, N - y).
+    \]
+    Then, the new distribution $(\bar{U}_1, \bar{U}_2, \bar{N}_1, \bar{N}_2)$ satisfies
+    \begin{align*}
+        0 &= \pdv{S}{x}\eval_{(\bar{U}_1, \bar{N}_1)} = \pdv{S^{\Sigma_1}}{U_1}\eval_{(\bar{U}_1, \bar{N}_1)} - \pdv{S^{\Sigma_2}}{U_2}\eval_{(\bar{U}_2, \bar{N}_2)}, \\
+        0 &= \pdv{S}{y}\eval_{(\bar{U}_1, \bar{N}_1)} = \pdv{S^{\Sigma_1}}{N_1}\eval_{(\bar{U}_1, \bar{N}_1)} - \pdv{S^{\Sigma_2}}{N_2}\eval_{(\bar{U}_2, \bar{N}_2)}.
+    \end{align*}
+\end{example}
+\begin{definition}
+    Motivated by the above example, we define the \uline{chemical potential} $\mu$ as
+    \[
+        \mu(X) := - T(X) \pdv{S}{N}.
+    \]
+    for $X = (U, V, N)$.
+\end{definition}
+
+\begin{proposition}
+    $S$ is $1$st order homogeneous, i.e., for any $\lambda > 0$,
+    \[
+        S(\lambda X) = \lambda S(X).
+    \]
+    Also, we have
+    \[
+        S(\lambda X_1 + (1 - \lambda) X_2) \geq \lambda S(X_1) + (1 - \lambda) S(X_2) \quad \forall \lambda \in [0, 1].
+    \]
+\end{proposition}
+
+\begin{proposition}
+    $T$, $p$, and $\mu$ are $0$th order homogeneous, i.e., for any $\lambda > 0$,
+    \[
+        T(\lambda X) = T(X), \quad p(\lambda X) = p(X), \quad \mu(\lambda X) = \mu(X).
+    \]
+\end{proposition}
+
+\begin{proposition}
+    [Euler relation]
+    For any system $\Sigma : (U, V, N)$, we have
+    \[
+        S^\Sigma(U, V, N) = \beta(U, V, N) [U + p(U, V, N)V - \mu(U, V, N)N].
+    \]
+\end{proposition}
+\begin{proof}
+    Start from the homogeneity of $S$, $S(\lambda X) = \lambda S(X)$.
+    Differentiate both sides with respect to $\lambda$ and set $\lambda = 1$:
+    \[
+        S(U, V, N) = U \pdv{S}{U} + V \pdv{S}{V} + N \pdv{S}{N}.
+    \]
+\end{proof}
+\begin{remark}
+    It seems that we are using circular reasoning, that is, we used the definitions of $T, p, \mu$ which are defined via $S$ to prove the Euler relation of $S$.
+    However, in reality, we can measure $T, p, \mu$, not $S$.
+    Our aim is to find a consistent way to define $S$ from measurable quantities $T, p, \mu$.
+\end{remark}
+$e = U/N$ is called \uline{energy per particle}, $v = V/N$ is called \uline{volume per particle}, and $s = S/N$ is called \uline{entropy per particle}.
+Then, the Euler relation can be rewritten as
+\[
+    s(e, v) = \beta(e, v) [e + p(e, v)v - \mu(e, v)].
+\]
+Under these variables, the differential of $s$ is given by
+\[
+    \dd s = \beta \dd e + \beta p \dd v.
+\]
+Let us see how these relations are useful.
+\begin{example}
+    [ideal gas]
+    From the measurements, we know that for ideal gas,
+    \[
+        p v = RT, \quad e = cRT,
+    \]
+    where $R$ is the gas constant and $c$ is called the specific heat capacity.
+    From these relations, we can derive the entropy per particle $s(e, v)$ as follows:
+    \begin{align*}
+        \dd s &= \beta \dd e + \beta p \dd v \\
+        &= \frac{1}{T} \dd e + \frac{1}{T} (RT) \dd v \\
+        &= cR \frac{\dd e}{e} + R \frac{\dd v}{v} \\
+        &= cR \dd(\log e) + R \dd(\log v).
+    \end{align*}
+    Therefore, integrating both sides, we have
+    \[
+        s(e, v) - s(e_0, v_0) = cR \log \frac{e}{e_0} + R \log \frac{v}{v_0},
+    \]
+    where $(e_0, v_0)$ is some reference state.
+\end{example}

@@ -1,0 +1,258 @@
+\section{Homework 3}
+\begin{problembox}{1}
+    Suppose $A$ and $B$ are $n \times n$ matrices with complex entries satisfying the relation
+    \[
+        AB - BA = cI.
+    \]
+    for some constant $c \in \C$. Show that $c = 0$.
+\end{problembox}
+
+Let there be $A, B \in M_n(\C)$ such that $AB - BA = cI$ for some $c \in \C$. Taking the trace on both sides, we have
+\begin{align*}
+    (\mathrm{LHS}) &= \mathrm{tr}(AB - BA) = \mathrm{tr}(AB) - \mathrm{tr}(BA) = 0, \\
+    (\mathrm{RHS}) &= \mathrm{tr}(cI) = c \cdot \mathrm{tr}(I) = c \cdot n.
+\end{align*}
+Therefore, we have $0 = c \cdot n$, which implies $c = 0$ since $n \neq 0$.
+
+\newpage
+\begin{problembox}{2}
+    Consider the ``free particle in a 1D lattice'' model with the assumption $m = \hbar = 1$.
+    \begin{enumerate}[(a)]
+        \item Compute the expected value of the energy at time $t$ for a general initial state.
+        \item Write the formula for the associated momentum operator (with justification) and compute the expected value of the momentum at time $t$ for a general initial state.
+    \end{enumerate}
+\end{problembox}
+
+\paragraph{(a)} Consider a Hamiltonian and its domain
+\[
+    H_p = -\frac{d^2}{dx^2}, \quad \mathcal{H} = L^2([0, L])
+\]
+with its domain
+\[
+    \mathcal{D}(H_p) = \{\psi \in C^1[0, L] : \psi ' \in H^1_2, \psi(0) = \psi(L), \psi'(0) = \psi'(L)\}.
+\]
+We may define
+\[
+    k_n := \frac{2\pi n}{L},\quad e_n := e^{i k_n x}.
+\]
+Then,
+\[
+    H_p e_n = \frac{k_n^2}{2} e_n =: E_n e_n
+\]
+and $\{e_n\}_{n \in \Z}$ forms an orthonormal basis of $\mathcal{H}$. Therefore, for any initial state $f \in \mathcal{D}(H_p)$, we may write
+\[
+    f = \sum_{n \in \Z} \inner{f}{e_n} e_n, \quad \inner{f}{g} := \frac{1}{L} \int_0^L f(x) \overline{g(x)} dx.
+\]
+It yields the solution of the time-dependent Schr\"odinger equation
+\[
+    \psi(x, t) = \sum_{n \in \Z} e^{-i E_n t} \inner{f}{e_n} e_n(x).
+\]
+Thus, the expected value of the energy at time $t$ is computed as
+\[
+    \mathbb{E}(H_p) = \inner{H_p \psi(t)}{\psi(t)} = \sum_{n, m \in \Z} \inner{f}{e_n}\overline{\inner{f}{e_m}} e^{-i(E_n - E_m)t} E_n \inner{e_n}{e_m} = \sum_{n \in \Z} E_n |\inner{f}{e_n}|^2.
+\]
+\newpage
+\paragraph{(b)} Consider a Fourier transformation:
+\[
+    \mathcal{F}_p : L^2([0, L]) \to \ell^2(\Z), \quad (\mathcal{F}_p f)(n) = \inner{f}{e_n},
+\]
+for the set
+\[
+    \ell^2(\Z) = \left\{\hat{f} : \Z \to \C \mid \sum_{n \in \Z} |\hat{f}(n)|^2 < \infty \right\}.
+\]
+Then, the operator $\mathcal{F}_p$ is unitary. And we may define the discrete position operator
+\[
+    Q_d : \mathcal{D}(Q_d) \subseteq \ell^2(\Z) \to \ell^2(\Z), \quad (Q_d \hat{f})(n) = k_n \hat{f}(n),
+\]
+with its domain
+\[
+    \mathcal{D}(Q_d) = \left\{\hat{f} \in \ell^2(\Z) \mid \sum_{n \in \Z} |k_n|^2 |\hat{f}(n)|^2 < \infty \right\}.
+\]
+Then, the associated momentum operator is defined as
+\[
+    P_d := \mathcal{F}_p^{-1} Q_d \mathcal{F}_p : \mathcal{D}(P_d) \subseteq L^2([0, L]) \to L^2([0, L]),
+\]
+with its domain
+\[
+    \mathcal{D}(P_d) = \{f \in L^2([0, L]) \mid \mathcal{F}_p f \in \mathcal{D}(Q_d)\}.
+\]
+Remark That
+\[
+    \mathcal{F}_p(e_n)(m) = \inner{e_n}{e_m} = \delta_{nm} \implies \sum_{\m \in \Z} |k_m|^2 |\mathcal{F}_p(e_n)(m)|^2 = |k_n|^2 < \infty,
+\]
+and
+\[
+    P_d e_n = k_n e_n.
+\]
+Therefore, $e_n$ are eigenstates of $P_p$, not only of $H_p$. Thus, we can use the same method as in (a) to compute the expected value of the momentum at time $t$:
+\[
+    \mathbb{E}(P_d) = \inner{P_d \psi(t)}{\psi(t)} = \sum_{n \in \Z} k_n |\inner{f}{e_n}|^2.
+\]
+
+\newpage
+\begin{problembox}{3}
+    Determine the spectrum $\sigma(H)$ (defined by Definition \ref{def:spectrum}) of the 1D free Hamiltonian $H = -\frac{d^2}{dx^2}$ acting on $\mathcal{H} = L^2(\R)$. Show that $H$ has no eigenvalues. Note that you cannot use Dirac delta functions as eigenfunctions since they are not in $L^2(\R)$.
+
+    \textbf{Hint.} The Fourier transform on $\R$ could be useful.
+\end{problembox}
+
+For the Fourier transformation operator $\mathcal{F} : L^2(\R) \to L^2(\R)$, the given Hamiltonian has a form
+\[
+    H = \mathcal{F}^{-1} M_{x^2} \mathcal{F}, \quad (M_{x^2} f)(x) = x^2 f(x).
+\]
+with its domain
+\begin{align*}
+    \mathcal{D}(H) &= \{f \in L^2(\R) \mid \mathcal{F} (f) \in \mathcal{D}(M_{x^2})\} \\
+    \mathcal{D}(M_{x^2}) &= \left\{f \in L^2(\R) \mid \int_\R |x|^4 |f(x)|^2 dx < \infty\right\}.
+\end{align*}
+Then, the operator $H - \lambda I$ is unitarily equivalent to $M_{x^2 - \lambda}$ for any $\lambda \in \C$. Consider the inverse operator of $M_{x^2 - \lambda}$:
+\begin{align*}
+    M_{x^2 - \lambda}^{-1} : L^2(\R) &\to \mathcal{D}(M_{x^2 - \lambda}) \\
+    (x \mapsto f(x)) &\mapsto \left(x \mapsto \frac{f(x)}{x^2 - \lambda}\right).
+\end{align*}
+Assume $\lambda \geq 0$, we can choose $f$ which is supported on $\{\sqrt{\lambda}\}$ or $\{-\sqrt{\lambda}\}$ such that $f \in L^2(\R)$ but $M_{x^2 - \lambda}^{-1} f \notin L^2(\R)$. Therefore, $M_{x^2 - \lambda}^{-1}$ is not well-defined for $\lambda \geq 0$.
+Meanwhile, if $\lambda < 0$, then for any $f \in L^2(\R)$,
+\[
+    \int_\R \left|\frac{f(x)}{x^2 - \lambda}\right|^2 dx \leq \frac{1}{\lambda^2} \int_\R |f(x)|^2 dx = \frac{1}{\lambda^2} \norm{f}^2 < \infty.
+\]
+for any $f \in L^2(\R)$. Thus, $M_{x^2 - \lambda}^{-1}$ is not only a well-defined operator on $L^2(\R)$ but also a bounded operator with
+\[
+    \norm{M_{x^2 - \lambda}^{-1}} \leq \frac{1}{|\lambda|}.
+\]
+Finally, if $\lambda \in \C \setminus \R$, then $|x^2 - \lambda| \geq |\mathrm{Im}(\lambda)| > 0$ for any $x \in \R$. Therefore, by the same argument as above, $M_{x^2 - \lambda}^{-1}$ is a well-defined bounded operator on $L^2(\R)$.
+Hence , we conclude that
+\(
+    \sigma(H) = [0, \infty).
+\)
+\newpage
+Assume there is an eigenvalue $\lambda \in \sigma(H)$ with corresponding eigenfunction $f_\lambda \in \mathcal{D}(H)$. Then, it satisfies
+\[
+    -\frac{d^2}{dx^2} f_\lambda(x) = \lambda f_\lambda(x), \quad \lambda \geq 0.
+\]
+Then, $f_\lambda$ must be a solution of the ODE, and it should have a form
+\[
+    f_\lambda(x) = Ae^{i\sqrt{\lambda} x} + Be^{-i\sqrt{\lambda} x}
+\]
+for some constants $A, B \in \C$. However, $\int_\R |f_\lambda|^2$ diverges unless $A = B = 0$, which contradicts the assumption that $f_\lambda$ is an eigenfunction. Therefore, $H$ has no eigenvalues.
+
+\newpage
+\begin{problembox}{4}
+    Consider the initial state
+    \[
+        \psi(x) = Ce^{-|x|}
+    \]
+    in the 1D free particle model, i.e., in the Hillbert space $\mathcal{H} = L^2(\R)$.
+    \begin{enumerate}[(a)]
+        \item Determine the normalizing factor $C$.
+        \item Compute the expected position value $\mathbb{E}(Q)$ at time $0$.
+        \item We regard the position of the particle as a random variable. 
+        \\Compute the variance $\mathbb{V}(Q)$ at time $0$.
+        \item What is the probablity that the position value is bigger than the standard deviation $\sqrt{\mathbb{V}(Q)}$ at time $0$?
+        \item We regard the momentum of the particle as a random variable.
+        \\Compute the variance $\mathbb{V}(P)$ at time $0$.
+        \item Compute the expected position value $\mathbb{E}(Q)$ at time $t$.
+    \end{enumerate}
+\end{problembox}
+
+\paragraph{(a)} We may take $C > 0$ without loss of generality. Then, the normalizing factor $C$ is determined by
+\[
+    1 = \norm{\psi}^2 = \int_\R |C|^2 e^{-2|x|} dx = C^2 \cdot 2 \int_0^\infty e^{-2x} dx = C^2.
+\]
+Thus, we have $C = 1$.
+
+\paragraph{(b)}
+Note that $\mathbb{E}(Q) = \inner{Q \psi}{\psi}$. Then, we have
+\[
+    \mathbb{E}(Q) = \int_\R x |\psi(x)|^2 dx = \int_\R x e^{-2|x|} dx = 0.
+\]
+Since the integrand is an odd function, and the integral converges absolutely.
+
+\paragraph{(c)}
+If we regard position as a random variable, then the probablity density function is given by $|\psi(x)|^2 = e^{-2|x|}$. Therefore, the variance is computed as
+\[
+    \mathbb{V}(Q) = \int_\R (x - \mathbb{E}(Q))^2 |\psi(x)|^2 dx = \int_\R x^2 e^{-2|x|} dx = 2 \int_0^\infty x^2 e^{-2x} dx = \frac{\Gamma(3)}{4} = \frac{1}{2}.
+\]
+
+\paragraph{(d)}
+\[
+    \mathbb{P}\qty(|x| > \frac{1}{\sqrt{2}}) = 1 - \int_{-\frac{1}{\sqrt{2}}}^{\frac{1}{\sqrt{2}}} e^{-2|x|} dx = 1 - 2 \int_0^{\frac{1}{\sqrt{2}}} e^{-2x} dx = e^{-\sqrt{2}}.
+\]
+
+\paragraph{(e)}
+Consider a Fourier transformation:
+\[
+    \hat{\psi}(k) = \frac{1}{\sqrt{2\pi}} \int_\R e^{-i k x} e^{-|x|} dx = \frac{1}{2\pi}\qty(\frac{1}{1 - i k} + \frac{1}{1 + i k}) = \sqrt{\frac{2}{\pi}} \cdot \frac{1}{1 + k^2}.
+\]
+The probablity density for the momentum being $\hbar k$ is given by $|\hat{\psi}(k)|^2$. Therefore, the expected value of the momentum at time $0$ is computed as
+\[
+    \mathbb{E}(P) = \frac{2\hbar}{\pi} \int_\R k \cdot \frac{1}{(1 + k^2)^2} dk = 0,
+\]
+and the variance is computed as
+\[
+    \mathbb{V}(P) = \frac{2\hbar^2}{\pi} \int_\R k^2 \cdot \frac{1}{(1 + k^2)^2} dk = \frac{2\hbar^2}{\pi} \int_{-\pi/2}^{\pi / 2} \sin^2 \theta d\theta = \hbar^2.
+\]
+
+\paragraph{(f)}
+The weak solution of the time-dependent Schr\"odinger equation is given by
+\[
+    \psi(x, t) = \frac{1}{\sqrt{2\pi}} \int_\R e^{i k x} e^{-i \frac{\hbar k^2}{2m} t} \hat{\psi}(k) dk = \sqrt{\frac{1}{\pi}} \int_\R e^{i k x} e^{-i \frac{\hbar k^2}{2m} t} \cdot \frac{1}{1 + k^2} dk.
+\]
+But, since 
+\[
+    \int_\R \qty|\frac{k^2}{k^2 + 1}| dk 
+\]
+does not converge, we cannot use the dominant convergence theorem directly and thus we cannot justify the differentiation under the integral sign. 
+Therefore, we take another approach to compute the expected position value at time $t$ directly. Note that the solution at time $t$ is given by
+\[
+    \psi(t) = e^{-i H t / \hbar} \psi(0).
+\]
+Let us define a parity operator
+\[
+    \Pi : L^2(\R) \to L^2(\R), \quad (\Pi f)(x) = f(-x).
+\]
+Then, $\Pi$ is linear and preserves the norm:
+\[
+    \norm{\Pi f}^2 = \int_\R |f(-x)|^2 dx = \int_\R |f(y)|^2 dy = \norm{f}^2.
+\]
+That is, $\Pi$ is a unitary operator. Moreover, for any $f \in L^2(\R)$,
+\[
+    (\mathcal{F} \Pi f)(k) = \frac{1}{\sqrt{2\pi}} \int_\R e^{-i k x} f(-x) dx = \frac{1}{\sqrt{2\pi}} \int_\R e^{i k y} f(y) dy = (\mathcal{F} f)(-k) = (\Pi \mathcal{F} f)(k).
+\]
+Thus, we have $\mathcal{F} \Pi = \Pi \mathcal{F}$, similarly, $\mathcal{F}^{-1} \Pi = \Pi \mathcal{F}^{-1}$.
+On the other hand, for any $f \in \mathcal{D}(M_{x^2})$,
+\[
+    \int_\R |x^2 \cdot (\Pi f)(x)|^2 dx = \int_\R |x^2 f(-x)|^2 dx = \int_\R |y^2 f(y)|^2 dy < \infty.
+\]
+Therefore, $\Pi f \in \mathcal{D}(M_{x^2})$, and similarly, for any $f \in \mathcal{D}(H)$, $\Pi f \in \mathcal{D}(H)$. Also,
+\[
+    (M_{x^2} \Pi f)(x) = x^2 \cdot f(-x) = (-x)^2 \cdot f(-x) = (\Pi M_{x^2} f)(x).
+\]
+Since $H = \frac{\hbar^2}{2m}\mathcal{F}^{-1} M_{x^2} \mathcal{F}$, we have $H \Pi = \Pi H$ with the same domain $\mathcal{D}(H)$. 
+To use this property, we first check that $\psi(0)$ is a bounded vector of $H$:
+\[
+    \norm{H^n \psi(0)} = \int_\R \left(\frac{\hbar}{2m}\right)^{2n}\left|\frac{d^n}{dx^n} e^{-|x|}\right|^2 dx = \left(\frac{\hbar}{2m}\right)^{2n} \cdot 2 \int_0^\infty e^{-2x} dx = \left(\frac{\hbar}{2m}\right)^{2n}.
+\]
+Thus, we have
+\[
+    e^{-i H t / \hbar} \psi(0) = \sum_{n=0}^\infty \frac{1}{n!} \left(-\frac{i t}{\hbar}\right)^n H^n \psi(0).
+\]
+Therefore, we have
+\[
+    \Pi \psi(t) = \sum_{n=0}^\infty \frac{1}{n!} \left(-\frac{i t}{\hbar}\right)^n \Pi H^n \psi(0) = \sum_{n=0}^\infty \frac{1}{n!} \left(-\frac{i t}{\hbar}\right)^n H^n \Pi \psi(0) = e^{-i H t / \hbar} \Pi \psi(0) = \psi(t).
+\]
+That is, $\psi(t)$ is an even function for any $t$. Thus, we have
+\[
+    \int_{-L}^{L} x |\psi(x, t)|^2 dx = 0.
+\]
+Note that
+\[
+    |\psi(x, t)| = \qty|\qty(\sum_{n = 0}^\infty \frac{1}{n!} \left(-\frac{i t}{\hbar}\right)^n H^n \psi(0))(x)| \leq \sum_{n = 0}^\infty \frac{1}{n!} \left(\frac{\hbar t}{2m}\right)^n \qty|\dv[n]{x} e^{- |x|}| = e^{\frac{\hbar t}{2m}}e^{-|x|}.
+\]
+Therefore, 
+\[
+    \int_\R |x| |\psi(x, t)|^2 dx \leq e^{\frac{\hbar t}{m}} \int_\R |x| e^{-2|x|} dx = e^{\frac{\hbar t}{m}}.
+\]
+By the dominant convergence theorem, we have
+\[
+    \mathbb{E}(Q) = \lim_{L \to \infty} \int_{-L}^{L} x |\psi(x, t)|^2 dx = 0.
+\]

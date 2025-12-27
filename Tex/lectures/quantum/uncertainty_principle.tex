@@ -1,0 +1,128 @@
+\section{Uncertainty principle}
+From now on, we will discuss about statistical interpretation of quantum mechanics.
+\begin{definition}
+    Let $\psi \in \mathcal{H}$ be a state. The \underline{expectation value} of an observable $A$ in the state $\psi$ is defined as
+    \[
+        \ev{A}_\psi := \inner{A\psi}{\psi}.
+    \]
+\end{definition}
+\begin{definition}
+    Let $\psi \in \mathcal{H}$ be a state. The \underline{standard deviation} of an observable $A$ in the state $\psi$ is defined as
+    \[
+        \Delta_\psi A := \sqrt{\ev{A^2}_\psi - (\ev{A}_\psi)^2}.
+    \]
+\end{definition}
+
+\begin{proposition}
+    [Heisenberg's uncertainty principle; HUP]
+    Let $\psi \in \mathcal{D}(QP) \cap \mathcal{D}(PQ)$ be a state of $\mathcal{H} = L^2(\R)$. Then, we have
+    \[
+        \Delta_\psi Q \cdot \Delta_\psi P \geq \frac{\hbar}{2}.
+    \]
+\end{proposition}
+\begin{proof}
+    Let $\alpha, \beta \in \R$ be arbitrary real numbers. Then, we have
+    \begin{align*}
+        \inner{(Q - \alpha I)\psi}{(P - \beta I)\psi} &= \inner{(P - \beta I)\psi}{(Q - \alpha I)\psi} - \inner{[Q, P]\psi}{\psi} \\
+        &= \inner{(P - \beta I)\psi}{(Q - \alpha I)\psi} - i\hbar.
+    \end{align*}
+    Therefore, we have
+    \begin{align*}
+        1 &= -\frac{1}{i\hbar} \qty(\inner{(Q - \alpha I)\psi}{(P - \beta I)\psi} - \inner{(P - \beta I)\psi}{(Q - \alpha I)\psi}) \\
+        &= \frac{2}{\hbar} |\Im \inner{(Q - \alpha I)\psi}{(P - \beta I)\psi}| \\
+        &\leq \frac{2}{\hbar} \abs{\inner{(Q - \alpha I)\psi}{(P - \beta I)\psi}} \\
+        &\leq \frac{2}{\hbar} \norm{(Q - \alpha I)\psi} \cdot \norm{(P - \beta I)\psi} \\
+        &= \frac{2}{\hbar} \sqrt{\inner{(Q - \alpha I)^2 \psi}{\psi}} \cdot \sqrt{\inner{(P - \beta I)^2 \psi}{\psi}}.
+    \end{align*}
+    By choosing $\alpha = \ev{Q}_\psi$ and $\beta = \ev{P}_\psi$, we obtain the desired inequality.
+\end{proof}
+
+\newpage
+\begin{theorem}
+    {\sffamily HUP} holds for any $\psi \in \mathcal{D}(Q) \cap \mathcal{D}(P)$.
+\end{theorem}
+\begin{proof}
+    For the state not in $\mathcal{D}(QP) \cap \mathcal{D}(PQ)$, the problematic part in the proof of {\sffamily HUP} is
+    \[
+        \inner{Q\psi}{P\psi} = \inner{P\psi}{Q\psi} - i\hbar.
+    \]
+    Using Stone's theorem, we have (limit in norm)
+    \[
+        P\psi = -i\hbar\lim_{t \to 0} \frac{V(t)\psi - \psi}{t},
+    \]
+    where $V(t)\psi(x) = \psi(x + t)$. Note that $V(t) \psi \in \mathcal{D}(Q)$ for any $\psi \in \mathcal{D}(Q)$.
+    Therefore, 
+    \begin{align*}
+        \inner{Q\psi}{P\psi} &= \lim_{t \to 0} \inner{Q\psi}{-i\hbar \frac{V(t)\psi - \psi}{t}}\\
+        &= \lim_{t \to 0} \left(
+            \frac{1}{t}\inner{Q\psi}{-i\hbar V(t)\psi} - \frac{i\hbar}{t} \inner{Q\psi}{\psi}
+        \right) \\
+        &= \lim_{t \to 0} \left(
+            \frac{1}{t}\inner{i\hbar V(t)\psi}{Q\psi} - \frac{i\hbar}{t} \inner{Q\psi}{\psi}
+        \right) \\
+        &= \lim_{t \to 0} \frac{i\hbar}{t} \left(
+            \inner{QV(t)\psi}{\psi} - \inner{\psi}{Q\psi}
+        \right) \\
+        &= \lim_{t \to 0} \frac{i\hbar}{t} \left(
+            \inner{V(t)Q \psi - t V(t) \psi}{\psi} - \inner{\psi}{Q\psi}
+        \right) \\
+        &= \lim_{t \to 0} \qty(\frac{i\hbar}{t}\qty[ 
+            \inner{V(t)Q \psi}{\psi} - \inner{\psi}{Q\psi}
+        ] - i\hbar \inner{V(t)\psi}{\psi}) \\
+        &= \lim_{t \to 0} \qty(\frac{i\hbar}{t}\qty[ 
+            \inner{V(-t)\psi}{Q\psi} - \inner{\psi}{Q\psi}
+        ] - i\hbar \inner{V(t)\psi}{\psi}) \\
+        &= \inner{P\psi}{Q\psi} - i\hbar.
+    \end{align*}
+    We have used the fact that $V(t)$ is strongly continuous one-parameter unitary group, so, $V(t)\inv = V(-t)$, $V(0) = I$, and $\lim_{t \to 0} \inner{V(t)\psi}{\psi} = \inner{\psi}{\psi} = 1$.
+\end{proof}
+
+\begin{remark}
+    {\sffamily HUP} might not be true for $(A,B)$ satisfying 
+    \[ 
+        AB - BA = i\hbar I 
+    \]
+    on $\mathcal{D}(AB) \cap \mathcal{D}(BA)$.
+\end{remark}
+\newpage
+\begin{example}
+    Consider $\psi \in \mathcal{H} = L^2([0, 2\pi])$ and the operators
+    \[
+        A\psi(x) = x \psi(x), \quad B\psi(x) = -i\hbar \dv{\psi}{x}(x),
+    \]
+    where $A$ is bounded linear operator and $B$ is self-adjoint on
+    \[
+        \mathcal{D}(B) = \{\psi \in H^1_2 \mid \psi(0) = \psi(2\pi)\}.
+    \]
+    It can be easily checked that for $\psi \in \mathcal{D}(AB) \cap \mathcal{D}(BA) = \mathcal{D}(B) \cap \mathcal{D}(BA)$, 
+    \[
+        [A, B] \psi = i\hbar \psi.
+    \]
+    Note that $e_n = e^{inx}$ is an eigen-vector for $B$, and thus $\Delta_{e_n} B = 0$.
+    Therefore, $\Delta_{e_n} A \cdot \Delta_{e_n} B$ is $0$, so {\sffamily HUP} does not hold.
+\end{example}
+
+\begin{definition}
+    A pair $(A, B)$ of self-adjoint operators on $\mathcal{H}$ is said to satisfy \uline{exponentiated commutation relation ({\sffamily ECR})} if
+    \[
+        e^{i t A} e^{i s B} = e^{-i \hbar s t} e^{i s B} e^{i t A}, \quad \forall s, t \in \R.
+    \]
+\end{definition}
+
+\begin{example}
+    Recall the counter-example above. $e^{itB}$ is a translation with wrap-around. And, $e^{isA}$ is a multiplication operator by $e^{isx}$. Then,
+    \[
+        e^{itB}e^{isA} = e^{is(x + t\hbar - 2\pi n_{x, t})} e^{itB} = e^{i\cdot 2\pi sn_{x, t}}e^{-i\hbar s t} e^{isA} e^{itB},
+    \]
+    where $n_{x, t} \in \Z$ is such that $x + t\hbar - 2\pi n_{x, t} \in [0, 2\pi)$.
+    Since $e^{i\cdot 2\pi sn_{x, t}} \neq 1$, {\sffamily ECR} does not hold.
+\end{example}
+
+\begin{theorem}
+    [Stone-von Neumann]
+    If a pair on $\mathcal{H}$ satisfy {\sffamily ECR} and is irreducible, then it is unitarily equivalent to the Schr\"odinger pair $(Q, P)$ on $L^2(\R)$. That is, there exists a unitary operator $U : \mathcal{H} \to L^2(\R)$ such that
+    \[
+        U A U^{-1} = Q, \quad U B U^{-1} = P.
+    \]
+    Therefore, {\sffamily HUP} holds for any pair satisfying {\sffamily ECR}.
+\end{theorem}

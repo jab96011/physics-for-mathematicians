@@ -1,0 +1,95 @@
+\section{Rigid Body Dynamics}
+\begin{definition}
+    A \underbar{rigid body} is a mechanical system of point particles $\{x_i\}$ subject to the constraints \footnote{Imagine these to be implemented by central forces.}
+    \[ |x_i - x_j| = r_{ij} \quad (\text{constant}). \] 
+    To avoid non-degeneracies, assume there are three points not on the line.
+\end{definition}
+
+\begin{theorem}
+    The configuration space of a rigid body $D$ is the manifold $\text{SE}(3) \cong \R^3 \times SO(3)$.
+\end{theorem}
+\begin{proof} 
+    Take $x_1, x_2, x_3 \in D$ not on a line, then we can form right handed orthonormal basis:
+    \begin{align*}
+        e_1 &= \frac{x_2 - x_1}{|x_2 - x_1|}, \\
+        e_2 &= \frac{(x_3 - x_1) - \langle x_3 - x_1, e_1 \rangle e_1}{|(x_3 - x_1) - \langle x_3 - x_1, e_1 \rangle e_1|}, \\
+        e_3 &= e_1 \times e_2,
+    \end{align*}
+    where $e_2$ is an unit vector orthogonal to $e_1$ on the $x_3$-side.
+    By the definition, all points in $D$ are uniquely determined by $x_1, x_2, x_3$. Therefore, $D$ is defined by $x_1$ and $(e_1, e_2, e_3)$.
+\end{proof}
+
+If there are no external forces, we can find preserved quantities.
+Consider a rigid body in an inertial system such that the center of mass is at the origin at an initial time $t = 0$.
+Then, the speed of the point whose position in CM coordinate is $r$ is given by
+\[ v(r) = V + \Omega \times r \]
+where $\omega$ is the angular velocity and $V$ is the linear velocity of the center of mass. Note that $\Omega = \Omega'$ in another inertial system.
+Then, the kinetic energy is given by
+\begin{align*}
+    T = \frac{1}{2}\sum_i m_i |v_i|^2 &= \frac{1}{2} \sum_i m_i (|V|^2 + 2V \cdot \Omega \times r_i  + |\Omega \times r_i|^2) \\
+    &= \frac{1}{2} M |V|^2 + V \cdot \Omega \times \sum_i m_i r_i + \frac{1}{2} \sum_i m_i |\Omega \times r_i|^2
+\end{align*}
+where $M = \sum m_i$ is the total mass. Since $r$ is in CM coordinate, $\sum m_i r_i = 0$.
+Therefore,
+\[ T = \frac{1}{2} M |V|^2 + \frac{1}{2} \sum_i m_i (\Omega^2 r_i^2 - (\Omega \cdot r_i)^2)\]
+We can see that the summation is a quadratic form in $\Omega$.
+We write $r_i = \sum_j r_i^j e_j$ and $\Omega = \sum_j \Omega^j e_j$ in an orthonormal basis $\{e_j\}$.
+Then, the summation is given by
+\begin{align*}
+    \sum_i m_i (\Omega^2 r_i^2 - (\Omega \cdot r_i)^2) &= \sum_{i, j, k} m_i \Omega_j \Omega_k \delta_{jk} r_i^2 -  \sum_{i, j} m_i \Omega_j \Omega_k r_i^j r_i^k \\
+    &= \sum_{j, k} \underbrace{\qty(\sum_i m_i (r_i^2 \delta_{jk} - r_i^j r_i^k))}_{[I]_{jk}} \Omega_j \Omega_k
+    \\ &:= I(\Omega, \Omega).
+\end{align*}
+where the bilinear form $I$ is the \underbar{inertia tensor}.
+
+\begin{remark}
+    $I$ can be extended to continuous mass distribution by replacing the summation with integration:
+    \[
+    [I] = \mqty(
+        \int \rho (y^2 + z^2) & -\int \rho xy & -\int \rho xz \\
+        -\int \rho yx & \int \rho (z^2 + x^2) & -\int \rho yz \\
+        -\int \rho zx & -\int \rho zy & \int \rho (x^2 + y^2))
+    \]
+\end{remark}
+
+For the rigid body-configuration space $\text{SE}(3)$, the Lagrangian is given by
+\[L = T - U = \frac{1}{2} M |V|^2 + \frac{1}{2} I(\Omega, \Omega) - U.\]
+Now, consider an angular momentum relative to the center of mass:
+\[
+A = \sum_l m_l r_l \times v_l = \sum_l m_l r_l \times (\Omega \times r_l) = \sum_l m_l (r_l^2 \Omega - (r_l \cdot \Omega) r_l) = [I]\Omega.
+\]
+Note that $\text{SE}(3)$ is $6$-dimensional. For $\R^3$ part, write force action $l$-th particle as $f_l$. Then, $\dot{p}_l = f_l$.
+Assume that the force is derived from each potential $U_l(r_l)$, i.e. $f_l = -\nabla_l U_l$. Then, for the total potential $U = \sum_l U_l$, we have
+\[\dot{p}_l = -\nabla_l U_l = -\nabla_l U = f_l.\]
+If each $r_l$ has same speed $V$, then $\dot{U} = \sum_l \nabla_l U \cdot V = -V \cdot F$, where $F = \sum_l f_l$ is the total force.
+Thus, we can conclude that $F := -\pdv*{U}{R}$ for $R$ the position of the center of mass.
+
+First, consider an inertial frame such that $R = 0$ and $V = 0$. 
+The time derivative of $A$ is given by
+\begin{align*}
+    \dot{A} &= \sum_l r_l \times p_l = \sum_l \dot{r}_l \times p_l + r_l \times \dot{p}_l \\
+    &= \sum_l r_l \times f_l =: K
+\end{align*}
+where $K$ is the total \underbar{torque} relative to the center of mass, and $r_l \times f_l$ is the moment of force.
+
+\begin{claim}
+    $\dot{A} = K$ for any inertial frame.
+\end{claim}
+
+\begin{proof}
+    Let $A$ be an angular momentum in an inertial frame such that $R = 0$, and change to another inertial frame,
+    \begin{align*}
+        A = \sum_l m_l r_l \times v_l = \sum_l m_l r_l \times (v_l' + V') = \sum_l m_l r_l \times v_l' + MR \times V'.
+    \end{align*}
+    So we have $A = A' + MR\times V'$. 
+    Since $R = 0$, we have $\dot{A} = \dot{A}'$.
+\end{proof}
+
+\begin{remark}
+    Note here $A$, $K$ are defined with respect to the center of mass.
+    In general, $A, K$ depend on the choice of origin.
+\end{remark}
+
+\begin{claim}
+    Those equations are equivalent to the result of Euler-Lagrange equation on $\text{SE}(3)$ with the Lagrangian above.
+\end{claim}

@@ -1,0 +1,401 @@
+\section{States and observables}
+\begin{definition}
+    $\mathbb{C}$-vector space $\mathcal{H}$ with an inner product is called a \underbar{Hilbert space}, if it is complete (any Cauchy sequence converges), with respect to the metric coming from the associated norm.
+\end{definition}
+
+\begin{definition}
+    Let $\mathcal{H}$ be a Hilbert space. A \underbar{state} is a unit vector $\psi \in \mathcal{H}$, i.e., $\|\psi\| = 1$.
+\end{definition}
+
+\begin{remark}
+    Let $\psi_1, \psi_2 \in \mathcal{H}$ be states.
+    They are called \underbar{equivalent} if $\psi_1 = e^{i \theta} \psi_2$ for some $\theta \in \R$.
+\end{remark}
+
+\begin{definition}
+    Let $T : \mathcal{H} \to \mathcal{H}$ be a linear operator on a Hilbert space $\mathcal{H}$.
+    $T$ is called \underbar{bounded} if there exists $C > 0$ such that
+    \[
+        \|T \psi\| \leq C \|\psi\|
+    \]
+    for all $\psi \in \mathcal{H}$.
+\end{definition}
+
+\begin{remark}
+    $T$ is bounded if and only if it is continuous.
+\end{remark}
+
+\begin{theorem}
+    [Riesz representation theorem]
+    Let $\mathcal{H}$ be a Hilbert space.
+    If a linear functional $\varphi : \mathcal{H} \to \mathbb{C}$ is bounded, then there exists a unique $u \in \mathcal{H}$ such that
+    \[
+        \varphi(\psi) = \langle \psi, u \rangle
+    \]
+    for all $\psi \in \mathcal{H}$.
+\end{theorem}
+
+\begin{definition}
+    $A \subset \mathcal{P}(X)$ is called a \underbar{$\sigma$-algebra} on $X$ if
+    \begin{itemize}
+        \item $\varnothing \in A$,
+        \item closed under countable $\cup, \cap$,
+        \item closed under complement.
+    \end{itemize}
+\end{definition}
+
+\begin{definition}
+    \underbar{Borel $\sigma$-algebra} $\mathcal{B}(X)$ on a topological space $X$ is the smallest $\sigma$-algebra containing all open sets in $X$.
+\end{definition}
+
+\begin{proposition}
+    There is a function called \underbar{Lebesgue measure}
+    \[
+        \mu : \mathcal{B}(\mathbb{R}) \to [0, \infty]
+    \]
+    satisfying the following properties:
+    \begin{itemize}
+        \item $\mu(I) = \text{length of } I$ for any interval $I \subset \mathbb{R}$,
+        \item $\mu$ is countably additive, i.e., for disjoint, countable collections $\{A_n \in \mathcal{B}(\mathbb{R})\}$ ,
+        \[
+            \mu\left(\bigcup_{n} A_n\right) = \sum_{n} \mu(A_n).
+        \]
+    \end{itemize}
+\end{proposition}
+
+\begin{definition}
+    Let $A$ be a subset of $\mathbb{R}$, and \underbar{characteristic function} $\Id_A : \mathbb{R} \to \{0,1\}$ is defined by
+    \[
+        \Id_A(x) =
+        \begin{cases}
+            1 & x \in A, \\
+            0 & x \notin A.
+        \end{cases}
+    \]
+\end{definition}
+
+\begin{definition}
+    For the topological spaces $X$ and $Y$, a function $f: X \to Y$ is called \underbar{Borel measurable} if
+    $f^{-1}(B) \in \mathcal{B}(X)$
+    for all $B \in \mathcal{B}(Y)$.
+\end{definition}
+
+\begin{remark}
+    $f : \mathbb{R} \to [0, \infty]$ is Borel measurable if and only if
+    \[
+        \{x \in \mathbb{R} : f(x) > \lambda\} \in \mathcal{B}(\mathbb{R})
+    \]
+    for all $\lambda > 0$.
+\end{remark}
+
+\begin{proposition}
+    If $f$ and $g$ are Borel measurable, then so are $f+cg$, $fg$, for $c \in \mathbb{R}$.
+\end{proposition}
+
+\begin{definition}
+    $\phi : \mathbb{R} \to [0, \infty)$ is called a \underbar{simple function} if 
+    \[
+        \phi = \sum_{n = 1}^{M} a_n \Id_{A_n}
+    \]
+    for some $M \in \mathbb{N}$, $a_n \geq 0$, and $A_n \in \mathcal{B}(\mathbb{R})$.
+    And its integral is defined by
+    \[
+        \int_{\mathbb{R}} \phi \, d\mu := \sum_{n=1}^{M} a_n \mu(A_n).
+    \]
+\end{definition}
+
+\newpage
+\begin{definition}
+    $f : \mathbb{R} \to [0, \infty]$ is \underbar{Lebesgue integrable} if
+    \begin{itemize}
+        \item $f$ is Borel measurable,
+        \item $\displaystyle \int_\mathbb{R} f d\mu := \sup_{0 \leq \phi \leq f} \int _\mathbb{R} \phi\, d\mu$ is finite for simple functions $\phi$.
+    \end{itemize}
+\end{definition}
+
+\begin{definition}
+    $f : \mathbb{R} \to \mathbb{C}$ is \underbar{Lebesgue integrable} if  both $(\Re f)_\pm$ and $(\Im f)_\pm$ are Lebesgue integrable, where
+    \[
+        f = \Re f + i \Im f, \quad (\Re f)_\pm = \max\{\pm \Re f, 0\}, \quad (\Im f)_\pm = \max\{\pm \Im f, 0\}.
+    \]
+    And its integral is defined by
+    \[
+        \int_{\mathbb{R}} f \, d\mu := \int_{\mathbb{R}} (\Re f)_+ \, d\mu - \int_{\mathbb{R}} (\Re f)_- \, d\mu + i \left( \int_{\mathbb{R}} (\Im f)_+ \, d\mu - \int_{\mathbb{R}} (\Im f)_- \, d\mu \right).
+    \]
+\end{definition}
+    
+The following theorems are the reason why we use Lebesgue integral rather than Riemann integral in quantum mechanics.
+
+\begin{theorem}
+    [Monotone convergence theorem]
+    Let $\{f_n\}$ be a sequence of non-negative Lebesgue integrable functions such that $f_n(x) \leq f_{n+1}(x)$ for all $n$ and $x$.
+    If $f_n$ converges pointwise to a function $f$, then $f$ is Lebesgue integrable and
+    \[
+        \lim_{n \to \infty} \int_{\mathbb{R}} f_n \, d\mu = \int_{\mathbb{R}} f \, d\mu.
+    \]
+\end{theorem}
+\begin{theorem}
+    [Dominated convergence theorem]
+    Let $\{f_n\}$ be a sequence of Lebesgue integrable functions converging pointwise to a function $f$.
+    If there exists a Lebesgue integrable function $g$ such that $|f_n(x)| \leq g(x)$ for all $n$ and $x$, then $f$ is Lebesgue integrable and
+    \[
+        \lim_{n \to \infty} \int_{\mathbb{R}} f_n \, d\mu = \int_{\mathbb{R}} f \, d\mu.
+    \]
+\end{theorem}
+Thanks to these theorems, differentiation under the integral sign and term-by-term integration of infinite series are valid in many cases.
+
+\newpage
+\begin{definition}
+    The Hilbert space $L^2(\mathbb{R})$ is defined by
+    \[
+        L^2(\mathbb{R}) := \left\{ \psi : \mathbb{R} \to \mathbb{C} \mid |\psi|^2 \text{ is Lebesgue integrable} \right\}
+    \]
+    with the inner product
+    \[
+        \langle \psi, \phi \rangle := \int_{\mathbb{R}}\psi(x) \overline{\phi(x)} \, d\mu(x).
+    \]
+\end{definition}
+
+\begin{remark}
+    $L^2(\mathbb{R})$ is complete with respect to the metric induced by the inner product.
+\end{remark}
+
+\begin{remark}
+    Let $(X, d)$ be a metric space. There is a \uline{completion} $(\bar{X}, \bar{d})$ of $(X, d)$ defined by
+    \begin{itemize}
+        \item $\bar{X}$ is the set of all Cauchy sequences in $X$ modulo the equivalence relation: two Cauchy sequences $\{x_n\}$ and $\{y_n\}$ are equivalent if $\lim_{n \to \infty} d(x_n, y_n) = 0$,
+        \item $\bar{d}(\{x_n\}, \{y_n\}) := \lim_{n \to \infty} d(x_n, y_n)$.
+    \end{itemize}
+    Then, we may define $L^2(\mathbb{R})$ as the completion of $(C^\infty_c(\mathbb{R}), d)$, where $C^\infty_c(\mathbb{R})$ is the set of all smooth functions with compact support, and
+    \[
+        d(f, g) := ||f - g|| = \left(\int |f - g|^2\right)^{1/2}.
+    \]
+    We may come back to this definition and Schwarz class later.
+\end{remark}
+
+Recall the $Q$ operator defined in the previous lecture:
+\[
+    (Q\psi)(x) = x \psi(x).
+\]
+Let us set $\psi_n(x) = \Id_{[n, n+1]}(x)$ for $n \geq 1$. Then, $\psi_n \in L^2(\mathbb{R})$ and $\|\psi_n\| = 1$ for all $n$. But, $|Q\psi_n(x)| \geq n$ for $x \in [n, n+1]$. Thus, $\|Q \psi_n\| \geq n$ and $Q$ is not bounded.
+
+
+\begin{remark}
+    $Q$ is not globally defined on $L^2(\mathbb{R})$.
+    Let us consider a function
+    \[
+        \psi(x) = \begin{cases}
+            1/x & x \geq 1, \\
+            0 & x < 1.
+        \end{cases}
+    \]
+    Then, $\psi \in L^2(\mathbb{R})$. But,
+    \[
+        Q\psi(x) = \begin{cases}
+            1 & x \geq 1, \\
+            0 & x < 1,
+        \end{cases}
+    \]
+    and $Q\psi \notin L^2(\mathbb{R})$.
+\end{remark}
+
+
+For bounded linear operators, we can define the adjoint operator as in finite dimensional cases. (Thanks to Riesz representation theorem.)
+\begin{definition}
+    Let $T$ be a bounded linear operator on a Hilbert space $\mathcal{H}$, i.e., $T \in B(\mathcal{H})$.
+    The \underbar{adjoint} $T^*$ of $T$ is the unique bounded linear operator satisfying
+    \[
+        \langle T \psi, \phi \rangle = \langle \psi, T^* \phi \rangle
+    \]
+\end{definition}
+
+\begin{definition}
+    $T \in B(\mathcal{H})$ is called \underbar{self-adjoint} or \underbar{Hermitian} if $T = T^*$, \underbar{projection} if $T^2 = T$ and $T = T^*$, and \underbar{unitary} if $T T^* = T^* T = I_{\mathcal{H}}$.
+\end{definition}
+
+\begin{remark}
+    Let $T : \mathcal{H} \to \mathcal{H}$ be a unitary operator.
+    Then, $T$ is an inner product preserving isomorphism.
+\end{remark}
+
+But, adjoint operator for unbounded operators needs more care.
+\begin{definition}
+    Linear operator $T : \mathcal{D}(T) \subset \mathcal{H} \to \mathcal{H}$ is \underbar{densely defined} if $\mathcal{D}(T)$ is dense in $\mathcal{H}$.
+\end{definition}
+
+\begin{definition}
+    The adjoint $T^*$ of a densely defined linear operator $T : \mathcal{D}(T) \subset \mathcal{H} \to \mathcal{H}$ is defined by
+    \[
+        \mathcal{D}(T^*) := \left\{\psi \in \mathcal{H} : \tilde{\psi} \in \mathcal{D}(T) \mapsto \langle T \tilde{\psi}, \phi \rangle \text{ is linear and bounded} \right\},
+    \]
+    For $\phi \in \mathcal{D}(T^*)$, the vector $T^* \phi$ is the unique vector $u$ satisfying
+    \[
+        \langle T \tilde{\psi}, \phi \rangle = \langle \tilde{\psi}, u \rangle
+    \] 
+\end{definition}
+
+\newpage
+\begin{definition}
+    A densely defined linear operator $T : \mathcal{D}(T) \subset \mathcal{H} \to \mathcal{H}$ is called \underbar{symmetric} if
+    \[
+        \langle T \psi, \phi \rangle = \langle \psi, T \phi \rangle
+    \]
+    for all $\psi, \phi \in \mathcal{D}(T)$.
+\end{definition}
+
+\begin{definition}
+    A densely defined linear operator $T : \mathcal{D}(T) \subset \mathcal{H} \to \mathcal{H}$ is called \underbar{self-adjoint} if $T = T^*$.
+    Equivalently, $T$ is self-adjoint if
+    \begin{itemize}
+        \item $\mathcal{D}(T) = \mathcal{D}(T^*)$,
+        \item $T$ is symmetric.
+    \end{itemize}
+\end{definition}
+
+\begin{definition}
+    The \underbar{position operator} $Q$ is defined on the domain $\mathcal{D}(Q) \subset L^2(\mathbb{R})$ by
+    \[
+        \mathcal{D}(Q) := \left\{ \psi \in L^2(\mathbb{R}) : (x \mapsto x \psi(x)) \in L^2(\mathbb{R}) \right\} 
+    \]
+    with $ (Q \psi)(x) = x \psi(x). $
+\end{definition}
+
+\begin{theorem}
+    $Q$ is self-adjoint.
+\end{theorem}
+\begin{proof}
+    {\sffamily 1. $\mathcal{D}(Q)$ is dense in $L^2(\mathbb{R})$:} It can be easily checked that (think about the definition of $\mathcal{D}(Q)$ and supported functions)
+    \[
+        L^2(\mathbb{R}) \supseteq \mathcal{D}(Q) \supseteq C_c(\mathbb{R}),
+    \]
+    with $C_c(\mathbb{R})$ is the set of all continuous functions with compact support, and it is well-known to be dense in $L^2(\mathbb{R})$ . 
+
+    {\sffamily 2. $Q$ is symmetric:} For $\psi, \phi \in \mathcal{D}(Q)$,
+    \[
+        \langle Q \psi, \phi \rangle = \int_{\mathbb{R}} x \psi(x) \overline{\phi(x)} \, d\mu(x) = \int_{\mathbb{R}} \psi(x)\overline{x \phi(x)} \, d\mu(x) = \langle \psi, Q \phi \rangle.
+    \]
+
+    {\sffamily 3. $\mathcal{D}(Q^*) = \mathcal{D}(Q)$:}
+    Consider $\psi \in \mathcal{D}(Q)$. If $\psi \in \mathcal{D}(Q^*)$, then for any $\phi \in \mathcal{D}(Q)$, $\phi \mapsto \langle Q \phi, \psi \rangle$ is bounded. We have $Q$ is symmetric, so $\langle Q \phi, \psi \rangle = \langle \phi, Q \psi \rangle$. Cauchy-Schwarz inequality implies
+    \[
+        |\langle Q \phi, \psi \rangle| = |\langle \phi, Q \psi \rangle| \leq \|\phi\| \|Q \psi\|.
+    \]
+    Thus, $\psi \in \mathcal{D}(Q^*)$ and $\mathcal{D}(Q) \subseteq \mathcal{D}(Q^*)$.
+
+    Conversely, consider $\psi \in \mathcal{D}(Q^*)$. Then, the mapping
+    \[
+        \phi \in \mathcal{D}(Q) \mapsto \langle Q \phi, \psi \rangle
+    \]
+    is bounded and linear on $\mathcal{D}(Q)$. We know that this mapping can be extended to a bounded linear functional on $L^2(\mathbb{R})$ because $\mathcal{D}(Q)$ is dense in $L^2(\mathbb{R})$. By Riesz representation theorem, there exists a unique $u \in L^2(\mathbb{R})$ such that
+    \[
+        \langle Q \phi, \psi \rangle = \langle \phi, u \rangle
+    \]
+    for all $\phi \in \mathcal{D}(Q)$. Thus, we have
+    \[
+        \int_{\mathbb{R}} x \phi(x) \overline{\psi(x)} \, d\mu(x) = \int_{\mathbb{R}} \phi(x) \overline{u(x)} \, d\mu(x).
+    \]
+    for all $\phi \in \mathcal{D}(Q)$. Hence we get $x \psi(x) = u(x)$ for almost every $x \in \mathbb{R}$. Therefore, $x \psi(x) \in L^2(\mathbb{R})$ and $\psi \in \mathcal{D}(Q)$. This implies $\mathcal{D}(Q^*) \subseteq \mathcal{D}(Q)$.
+\end{proof}
+
+Recall the Fourier transform 
+\begin{align*} 
+    \mathcal{F} : f \mapsto \hat{f} : k \mapsto \frac{1}{\sqrt{2\pi}} \int_{\mathbb{R}} f(x) e^{-i k x} \, d\mu(x).
+\end{align*}
+For $\mathcal{F}$ being well-defined, $f$ needs to be integrable, i.e., $f \in L^1(\mathbb{R})$. However, our scope is $L^2(\mathbb{R})$. Firstly, we may set the domain of $\mathcal{F}$ as $L^1(\mathbb{R}) \cap L^2(\mathbb{R})$. From the similar argument as in before, we can check that $L^1(\mathbb{R}) \cap L^2(\mathbb{R})$ is dense in $L^2(\mathbb{R})$. Then, this property gives us the following theorem.
+
+\begin{theorem}
+    [Plancherel theorem]
+    Let $f \in L^1(\mathbb{R}) \cap L^2(\mathbb{R})$. Then, 
+    \[
+        \norm*{\hat{f}} = \norm{f} \implies \langle \hat{f}, \hat{g} \rangle = \langle f, g \rangle.
+    \]
+    and $\mathcal{F}$ can be extended to a unitary operator on $L^2(\mathbb{R})$.
+\end{theorem}
+
+\begin{definition}
+    The \underbar{momentum operator} $P$ is defined on the domain $\mathcal{D}(P) \subset L^2(\mathbb{R})$ by
+    \[
+        \mathcal{D}(P) := \left\{ \psi \in L^2(\mathbb{R}) : \mathcal{F}(\psi) \in \mathcal{D}(Q) \right\}
+    \]
+    with 
+    $
+        P := \hbar \mathcal{F}^{-1} Q \mathcal{F}.
+    $
+\end{definition}
+
+Since the unitary operator preserves structures of Hillbert spaces, we can infer that $P$ is self-adjoint from the self-adjointness of $Q$.
+
+\begin{corollary}
+    $P$ is self-adjoint.
+\end{corollary}
+
+\begin{definition}
+    The multiplication operator $M_f$ with respect to a Borel measurable function $f : \mathbb{R} \to \mathbb{C}$ is defined on the domain
+    \[
+        \mathcal{D}(M_f) := \left\{ \psi \in L^2(\mathbb{R}) : (x \mapsto f(x) \psi(x)) \in L^2(\mathbb{R}) \right\}
+    \]
+    with
+    $
+        (M_f \psi)(x) := f(x) \psi(x).
+    $
+\end{definition}
+
+\begin{theorem}
+    If $f : \mathbb{R} \to \mathbb{R}$ is Borel measurable, then $M_f$ is self-adjoint.
+\end{theorem}
+\begin{proof}
+    The proof is similar to that of $Q$.
+\end{proof}
+
+\begin{definition}
+    The Laplacian $\triangle$ is defined on the domain
+    \[
+        \mathcal{D} (\triangle) := \left\{ \psi \in L^2(\mathbb{R}^d) : \mathcal{F}(\psi) \in \mathcal{D}(M_{|k|^2}) \right\}
+    \]
+    with
+    $
+        \triangle := - \mathcal{F}^{-1} M_{|x|^2} \mathcal{F}.
+    $
+\end{definition}
+\begin{corollary}
+    $\triangle$ is self-adjoint.
+\end{corollary}
+
+\begin{definition}
+    The linear operator $T : \mathcal{D}(T) \subset \mathcal{H} \to \mathcal{H}$ is closed if the graph
+    \[
+        \mathrm{graph}(T) := \{(\psi, T \psi) \in \mathcal{H} \oplus \mathcal{H} : \psi \in \mathcal{D}(T)\}
+    \]
+    is a closed subset of $\mathcal{H} \oplus \mathcal{H}$. And $T$ is \underbar{closable} if 
+    \[
+        \overline{\mathrm{graph}(T)} = \mathrm{graph}(S)
+    \]
+    for some linear operator $S : \mathcal{D}(S) \subset \mathcal{H} \to \mathcal{H}$. In this case, it can be shown that $S$ is unique, and we call it the \underbar{closure} of $T$ and denote it by $\overline{T}$.
+\end{definition}
+
+\begin{definition}
+    The closable, linear and symmetric operator $T : \mathcal{D}(T) \subset \mathcal{H} \to \mathcal{H}$ is called \underbar{essentially self-adjoint} if its closure $\overline{T}$ is self-adjoint.
+\end{definition}
+
+It seems that momentum operator $P$ is not so hard to define as the differential operator $-i \hbar d/dx$ on the finite interval. However, there is some delicate issue; we need to be more careful about its domain.
+Let us consider the differential operators $f \mapsto -if'$ defined on the Hillbert space $\mathcal{H} = L^2([0, 1])$ with
+\begin{align*}
+    A : \mathcal{D}(A) &\to \mathcal{H}, \quad \mathcal{D}(A) := \left\{ f \in C^1([0, 1]) : f(0) = f(1) = 0 \right\}, \\
+    B : \mathcal{D}(B) &\to \mathcal{H}, \quad \mathcal{D}(B) := \left\{ f \in AC([0, 1]) : f' \in L^2([0, 1]), f(0) = f(1) \right\}, \\
+    T : \mathcal{D}(C) &\to \mathcal{H}, \quad \mathcal{D}(C) := \left\{ f \in C^\infty([0, 1]) : f(0) = f(1) \right\}.
+\end{align*}
+Here, $AC([0, 1])$ is the set of all absolutely continuous functions on $[0, 1]$.
+Then, we can check the following properties:
+\begin{itemize}
+    \item $A$ is symmetric but not self-adjoint. Moreover, $A$ is not essentially self-adjoint.
+    \item $B$ is self-adjoint.
+    \item $T$ is symmetric but not self-adjoint. However, $T$ is essentially self-adjoint and $\overline{T} = B$.
+\end{itemize}
+
+\begin{definition}
+    A function $f : [0, 1] \to \mathbb{C}$ is \uline{absolutely continuous} if for any $\epsilon > 0$, there exists $\delta > 0$ such that for any finite collection of pairwise disjoint sub-intervals $\{(a_n, b_n)\}$ of $[0, 1]$, we have
+    \[
+        \sum_n |b_n - a_n| < \delta \implies \sum_n |f(b_n) - f(a_n)| < \epsilon.
+    \]
+\end{definition}
+

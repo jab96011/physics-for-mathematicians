@@ -1,0 +1,270 @@
+\section{Homework 1}
+\begin{titleproblembox}{1}{Jacobi Identity}
+Consider smooth functions $F$, $G$, and $H$ on $P$.
+\begin{enumerate}[(a)]
+    \item Show that the Jacobi identity holds, i.e.,
+    \[\{F,\{G,H\}\} + \{G,\{H,F\}\} + \{H,\{F,G\}\} = 0.\]
+    \item Now suppose that $H$ is a Hamiltonian on a phase space $P$, and assume that $F$ and $G$ are integrals of motion for the flow of $H$. Conclude that $\{F, G\}$ is an integral of motion for $H$.
+    \item For an explicit example, consider two components of the angular momentum, say
+    \[
+        L_1 = q_1 p_2 - q_2 p_1, \quad L_2 = q_2 p_3 - q_3 p_2.
+    \]
+    Assume that $\{L_1, H\} = 0$ and $\{L_2, H\} = 0$, so $L_1$ and $L_2$ are preserved under the flow of $H$. Show that
+    $
+        L_3 = q_1 p_3 - q_3 p_1
+    $
+    is also preserved under the flow of $H$.
+\end{enumerate}
+\end{titleproblembox}
+
+\paragraph{(a)}
+Consider a matrix
+\[
+    \Omega = \begin{pmatrix}
+        0 & I_n \\
+        -I_n & 0
+    \end{pmatrix}, \quad \Omega^T = -\Omega.
+\]
+Using this matrix, Poisson bracket can be expanded as
+\[
+    \{F, \{G, H\}\} = (\nabla F)^T \Omega (\nabla ((\nabla G)^T \Omega (\nabla H))).
+\]
+Using the product rule, we have
+\[
+    \nabla ((\nabla G)^T \Omega (\nabla H)) = H_G \Omega (\nabla H) + H_H \Omega^T (\nabla G) = H_G \Omega (\nabla H) - H_H \Omega (\nabla G),
+\]
+where $H_F$ is the Hessian matrix of $F$. Therefore, we have
+\[
+    \{F, \{G, H\}\} = (\nabla F)^T \Omega H_G \Omega (\nabla H) - (\nabla F)^T \Omega H_H \Omega (\nabla G).
+\]
+Note that Hessian matrices are symmetric, i.e., $H_F^T = H_F$, so is $\Omega H_F \Omega$.
+By cyclically permuting $F, G, H$ and adding them up, all terms cancel out:
+\[
+    \{F,\{G,H\}\} + \{G,\{H,F\}\} + \{H,\{F,G\}\} = 0.
+\]
+
+\paragraph{(b)}
+$F$ is an integral of motion if and only if
+\[
+    \{F, H\} = -\pdv{F}{t}.
+\]
+Jacobi identity from (a) implies
+\[
+    \{\{F, G\}, H\} = -\{F, \{G, H\}\} - \{G, \{H, F\}\} = -\{F, -\pdv{G}{t}\} - \{G, -\pdv{F}{t}\} = \pdv{ }{t} \{F, G\}.
+\]
+Thus, $\{F, G\}$ is also an integral of motion.
+
+\paragraph{(c)}
+Evaluate the Poisson bracket:
+\begin{align*}
+    \{L_1, L_2\} &= \sum_{i=1}^3 \left( \pdv{L_1}{q_i} \pdv{L_2}{p_i} - \pdv{L_1}{p_i} \pdv{L_2}{q_i} \right) = -L_3.
+\end{align*}
+From (b), $L_3$ is also an integral of motion.
+
+
+\newpage
+\begin{titleproblembox}{2}{Lie brackets and Poisson brackets}
+Consider smooth functions $F$, $G$ on a phase space $P$. 
+Prove that
+\[
+    [X_F, X_G] = -X_{\{F,G\}}.
+\]
+\end{titleproblembox}
+We may deal with the vector fields as directional derivatives along themselves. 
+From the definition of the Hamiltonian vector field, we have
+\[
+    X_F(H) = \{H, F\}, \quad X_G(H) = \{H, G\}.
+\]
+for a smooth function $H$ on $P$. Also, the Lie bracket is defined as
+\[
+    [X_F, X_G](H) = X_F(X_G(H)) - X_G(X_F(H)) = \{F, \{G, H\}\} - \{G, \{F, H\}\}.
+\]
+Using the Jacobi identity, we have
+\[
+    \{F, \{G, H\}\} - \{G, \{F, H\}\} = -\{H, \{F, G\}\} = -X_{\{F,G\}}(H).
+\]
+
+\newpage
+\begin{titleproblembox}{3}{Kinetic energy}
+Consider a free particle in an inertial frame with coordinates $q = (q_1, q_2, q_3)$ and mass $m = 1$ (we work in a convenient units). The kinetic energy of this particle is given by
+\[
+    T = \frac{1}{2}|\dot{q}|^2.
+\]
+Introduce polar coordinates
+\[
+    q_1 = r \cos \phi, q_2 = r \sin \phi ,\quad q_3 = z.
+\]
+\begin{enumerate}[(a)]
+    \item Write down the kinetic energy in terms of polar coordinates, so write $T$ as a function of $r, \phi, z$ and their time derivatives.
+    \item Introduce the Lagrangian density $L = T$ and compute the Legendre transformation $H$, the Hamiltonian of the system. In the process, we obtain generalized momenta $p_r, p_\phi, p_z$. Show that $p_\phi$ is the angular momentum of the particle around the $z$-axis.
+\end{enumerate}
+\end{titleproblembox}
+
+\paragraph{(a)}
+Direct computation shows that
+\[
+    |\dot{q}|^2 = \dot{q}_1^2 + \dot{q}_2^2 + \dot{q}_3^2 = (\dot{r} \cos \phi - r \sin \phi \dot{\phi})^2 + (\dot{r} \sin \phi + r \cos \phi \dot{\phi})^2 + \dot{z}^2 = \dot{r}^2 + r^2 \dot{\phi}^2 + \dot{z}^2.
+\]
+Thus, the kinetic energy in polar coordinates is
+\[
+    T = \frac{1}{2}(\dot{r}^2 + r^2 \dot{\phi}^2 + \dot{z}^2).
+\]
+
+\paragraph{(b)}
+The generalized momenta are computed as
+\[
+    p_r = \pdv{L}{\dot{r}} = \dot{r}, \quad p_\phi = \pdv{L}{\dot{\phi}} = r^2 \dot{\phi}, \quad p_z = \pdv{L}{\dot{z}} = \dot{z}.
+\]
+The Hamiltonian is given by
+\[
+    H = p_r \dot{r} + p_\phi \dot{\phi} + p_z \dot{z} - L = \frac{1}{2}\qty(p_r^2 + \frac{p_\phi^2}{r^2} + p_z^2) = T.
+\]
+Note that the angular momentum around the $z$-axis is given by
+\[
+    L_z = q_1 p_2 - q_2 p_1 = r \cos \phi (r \sin \phi \dot{\phi}) - r \sin \phi (r \cos \phi \dot{\phi}) = r^2 \dot{\phi} = p_\phi.
+\]
+
+\newpage
+\begin{titleproblembox}{4}{Stability Pendulum}
+Consider the mathematical pendulum, given by equations
+\[
+    \dot{q} = p, \quad \dot{p} = -\sin q.
+\]
+We recognize two obvious solutions, namely $(q,p) = (0,0)$ and $(q,p) = (\pi, 0)$.
+\begin{enumerate}[(a)]
+    \item Give the linearized equation in both cases.
+    \item Solve the linearized equations and explain that $(0,0)$ is stable while $(\pi,0)$ is unstable.
+\end{enumerate}
+\end{titleproblembox}
+
+\paragraph{(a)}
+For $(q,p) = (0,0)$, we may expand $q = 0 + \xi$ and $p = 0 + \eta$ in the first order. Then, the linearized equation is
+\[
+    \dot{\xi} = \eta, \quad \dot{\eta} = -\xi.
+\]
+For $(q,p) = (\pi,0)$, we may expand $q = \pi + \xi$ and $p = 0 + \eta$ in the first order. Then, the linearized equation is
+\[
+    \dot{\xi} = \eta, \quad \dot{\eta} = \xi.
+\]
+
+\paragraph{(b)}
+For $(q,p) = (0,0)$, the linearized equation and its solution are given by
+\begin{align*}
+    \dv{ }{t} \begin{pmatrix}
+        \xi \\ \eta
+    \end{pmatrix} = \begin{pmatrix}
+        0 & 1 \\ -1 & 0
+    \end{pmatrix} \begin{pmatrix}
+        \xi \\ \eta
+    \end{pmatrix}
+    \implies
+    \begin{pmatrix}
+        \xi(t) \\ \eta(t)
+    \end{pmatrix} &= \exp(t \begin{pmatrix}
+        0 & 1 \\ -1 & 0
+    \end{pmatrix}) \begin{pmatrix}
+        \xi(0) \\ \eta(0)
+    \end{pmatrix} 
+    \\ 
+    &= \begin{pmatrix}
+        \cos t & \sin t \\ -\sin t & \cos t
+    \end{pmatrix} \begin{pmatrix}
+        \xi(0) \\ \eta(0)
+    \end{pmatrix}.
+\end{align*}
+The solution is bounded for all time $t$, so $(0,0)$ is stable.
+
+For $(q,p) = (\pi,0)$, the linearized equation and its solution are given by
+\begin{align*}
+    \dv{ }{t} \begin{pmatrix}
+        \xi \\ \eta
+    \end{pmatrix} = \begin{pmatrix}
+        0 & 1 \\ 1 & 0
+    \end{pmatrix} \begin{pmatrix}
+        \xi \\ \eta
+    \end{pmatrix}
+    \implies
+    \begin{pmatrix}
+        \xi(t) \\ \eta(t)
+    \end{pmatrix} &= \exp(t \begin{pmatrix}
+        0 & 1 \\ 1 & 0
+    \end{pmatrix}) \begin{pmatrix}
+        \xi(0) \\ \eta(0)
+    \end{pmatrix} 
+    \\ 
+    &= \begin{pmatrix}
+        \cosh t & \sinh t \\ \sinh t & \cosh t
+    \end{pmatrix} \begin{pmatrix}
+        \xi(0) \\ \eta(0)
+    \end{pmatrix}.
+\end{align*}
+The solution grows exponentially for large $t$, so $(\pi,0)$ is unstable.
+
+\newpage
+\begin{titleproblembox}{5}{Double pendulum}
+    The lagrangian for the double pendulum is given by
+    \[
+        L = \frac{1}{2}(m_1 + m_2)\ell_1^2 \dot{\theta}_1^2 + \frac{1}{2} m_2 \ell_2^2 \dot{\theta}_2^2 + m_2 \ell_1 \ell_2 \dot{\theta}_1 \dot{\theta}_2 \cos(\theta_1 - \theta_2) + (m_1 + m_2) g \ell_1 \cos \theta_1 + m_2 g \ell_2 \cos \theta_2.
+    \]
+    \begin{enumerate}[(a)]
+        \item Determine the Euler-Lagrange equations and write them as a system of first order equations.
+        \item Determine the linearized equations near the equilibrium point $\theta_1 = \theta_2 = 0$, and show that they are autonomous, i.e. they have the form $\dot{X} = A X$ for some matrix $A$, where $A$ is time independent.
+        Compute the eigenvalues of $A$ to find out whether the equilibrium point is stable or not.
+    \end{enumerate}
+\end{titleproblembox}
+
+\paragraph{(a)}
+Let us denote $p_1$ and $p_2$ as the generalized momenta corresponding to $\theta_1$ and $\theta_2$, respectively. Then, we have
+\begin{align*}
+    p_1 &= \pdv{L}{\dot{\theta}_1} = (m_1 + m_2) \ell_1^2 \dot{\theta}_1 + m_2 \ell_1 \ell_2 \dot{\theta}_2 \cos(\theta_1 - \theta_2), \\
+    p_2 &= \pdv{L}{\dot{\theta}_2} = m_2 \ell_2^2 \dot{\theta}_2 + m_2 \ell_1 \ell_2 \dot{\theta}_1 \cos(\theta_1 - \theta_2).
+\end{align*}
+We can solve these equations for $\dot{\theta}_1$ and $\dot{\theta}_2$:
+\begin{align*}
+    \dot{\theta}_1 &= \frac{p_1 - m_2 \ell_1 \ell_2 \dot{\theta}_2 \cos(\theta_1 - \theta_2)}{(m_1 + m_2) \ell_1^2}, \\
+    \dot{\theta}_2 &= \frac{p_2 - m_2 \ell_1 \ell_2 \dot{\theta}_1 \cos(\theta_1 - \theta_2)}{m_2 \ell_2^2}.
+\end{align*}
+On the other hand,
+\begin{align*}
+    \pdv{L}{\theta_1} &= -m_2 \ell_1 \ell_2 \dot{\theta}_1 \dot{\theta}_2 \sin(\theta_1 - \theta_2) - (m_1 + m_2) g \ell_1 \sin \theta_1, \\
+    \pdv{L}{\theta_2} &= m_2 \ell_1 \ell_2 \dot{\theta}_1 \dot{\theta}_2 \sin(\theta_1 - \theta_2) - m_2 g \ell_2 \sin \theta_2.
+\end{align*}
+Thus, the Euler-Lagrange equations are
+\begin{align*}
+    \dot{p}_1 &= -m_2 \ell_1 \ell_2 \dot{\theta}_1 \dot{\theta}_2 \sin(\theta_1 - \theta_2) - (m_1 + m_2) g \ell_1 \sin \theta_1, \\
+    \dot{p}_2 &= m_2 \ell_1 \ell_2 \dot{\theta}_1 \dot{\theta}_2 \sin(\theta_1 - \theta_2) - m_2 g \ell_2 \sin \theta_2.
+\end{align*}
+Therefore, the system of first order equations is
+\begin{align*}
+    \dot{\theta}_1 &= \frac{p_1 - m_2 \ell_1 \ell_2 \dot{\theta}_2 \cos(\theta_1 - \theta_2)}{(m_1 + m_2) \ell_1^2}, \\
+    \dot{\theta}_2 &= \frac{p_2 - m_2 \ell_1 \ell_2 \dot{\theta}_1 \cos(\theta_1 - \theta_2)}{m_2 \ell_2^2}, \\
+    \dot{p}_1 &= -m_2 \ell_1 \ell_2 \dot{\theta}_1 \dot{\theta}_2 \sin(\theta_1 - \theta_2) - (m_1 + m_2) g \ell_1 \sin \theta_1, \\
+    \dot{p}_2 &= m_2 \ell_1 \ell_2 \dot{\theta}_1 \dot{\theta}_2 \sin(\theta_1 - \theta_2) - m_2 g \ell_2 \sin \theta_2.
+\end{align*}
+
+\paragraph{(b)}
+Linearizing near the equilibrium point $\theta_1 = \theta_2 = 0$, we have
+\begin{align*}
+    \dot{\theta}_1 &= \frac{p_1}{(m_1 + m_2) \ell_1^2}, \\
+    \dot{\theta}_2 &= \frac{p_2}{m_2 \ell_2^2}, \\
+    \dot{p}_1 &= -(m_1 + m_2) g \ell_1 \theta_1, \\
+    \dot{p}_2 &= -m_2 g \ell_2 \theta_2.
+\end{align*}
+Thus, the linearized equations can be written as
+\[
+    \dv{ }{t} \begin{pmatrix}
+        \theta_1 \\ \theta_2 \\ p_1 \\ p_2
+    \end{pmatrix} = \begin{pmatrix}
+        0 & 0 & \frac{1}{(m_1 + m_2) \ell_1^2} & 0 \\
+        0 & 0 & 0 & \frac{1}{m_2 \ell_2^2} \\
+        -(m_1 + m_2) g \ell_1 & 0 & 0 & 0 \\
+        0 & -m_2 g \ell_2 & 0 & 0
+    \end{pmatrix} \begin{pmatrix}
+        \theta_1 \\ \theta_2 \\ p_1 \\ p_2
+    \end{pmatrix}.
+\]
+The eigenvalues of the matrix are
+\[
+    \lambda = \pm i \sqrt{\frac{g}{\ell_1}}, \quad \pm i \sqrt{\frac{g}{\ell_2}}.
+\]
+Since all eigenvalues are purely imaginary, the equilibrium point is stable. 

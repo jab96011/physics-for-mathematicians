@@ -1,0 +1,218 @@
+\section{Schr\"odinger equation}
+\begin{definition}
+    \underbar{Schr\"odinger equation} is
+    \[
+        \pdv{\psi}{t} = \frac{1}{i \hbar} H \psi,
+    \]
+    for a self-adjoint operator $H$, which is called \underbar{Hamiltonian} of the system, on a Hilbert space $\mathcal{H}$. 
+\end{definition}
+We usually consider a Hamiltonian of the form
+\[
+    H = -\frac{\hbar^2}{2m} \triangle + M_V,
+\]
+where $M_V$ is a multiplication operator defined by $(M_V \psi)(x) = V(x) \psi(x)$ for a potential function $V : \R^d \to \R$. 
+We have seen that $\triangle$ and $M_V$ are self-adjoint operators on $L^2(\R^d)$ with appropriate domains, but, is their sum $H$ also self-adjoint?
+\begin{theorem}
+    [Kato-Rellich theorem]
+    Let $A$ and $B$ be self-adjoint operators on a Hilbert space $\mathcal{H}$. Suppose there exists $0<a<1$ and $b>0$ such that
+    \[
+        \|B \psi\| \leq a \|A \psi\| + b \|\psi\|
+    \]
+    for all $\psi \in \mathcal{D}(A) \subseteq \mathcal{D}(B)$. Then, $A + B$ is self-adjoint on $\mathcal{D}(A)$.
+\end{theorem}
+\begin{theorem}
+    For $d \leq 3$, $V \in L^2(\R^d) + C_b(\R^d)$, then
+    \[
+        H = -\frac{\hbar^2}{2m} \triangle + M_V
+    \]
+    is self-adjoint on $\mathcal{D}(\triangle)$. 
+    Here, $C_b(\R^d)$ is the set of bounded continuous functions on $\R^d$.
+\end{theorem}
+\begin{theorem}
+    For $d \leq 3$, $V \in L^2(\R^d) + C_b(\R^d) + L^{2+}_{loc}(\R^d)$, then
+    \[
+        H = -\frac{\hbar^2}{2m} \triangle + M_V
+    \]
+    is essentially self-adjoint on $C_c^\infty(\R^d)$.
+    Here, $L^{2+}_{loc}(\R^d)$ is the set of positive, locally square-integrable functions on $\R^d$, i.e.,
+    \[
+        L^{2+}_{loc}(\R^d) = \{ V : \R^d \to \R \mid V(x) \geq 0, V|_K \in L^2(K) \text{ for any compact } K \subseteq \R^d \}.
+    \]
+\end{theorem}
+
+\begin{remark}
+    $H$ comes from the classical Hamiltonian
+    \[
+        H(p, q) = \frac{|p|^2}{2m} + V(q)
+    \]
+    by \underbar{quantization}:
+    \[
+        p \mapsto P = \hbar \mathcal{F}\inv Q \mathcal{F}, \quad q \mapsto Q.
+    \]
+    Many mathematicians have tried to make this procedure rigorous, but there is no satisfactory solution yet.
+\end{remark}
+
+Consider a mathematical toy model 
+\[
+    \dv{\psi}{t} = A\psi,\quad \psi(t) \in \C^n, A \in M_{n\times n}(\C). 
+\]
+And its solution is well-known:
+\[
+    \psi(t) = e^{tA} \psi(0),
+\]
+with the matrix exponential defined by
+\[
+    e^{B} = I + B + \frac{B^2}{2!} + \frac{B^3}{3!} + \cdots = \sum_{k=0}^\infty \frac{B^k}{k!}.
+\]
+For the analysis, there should exist a norm of matrices. We usually use the Euclidean norm:
+\[
+    \norm{B}_2 := \qty(\sum_{i,j} |B_{ij}|^2)^{1/2}.
+\]
+
+\begin{proposition}
+    $\norm{BC}_2 \leq \norm{B}_2 \norm{C}_2$ for any $B, C \in M_{n\times n}(\C)$, and thus
+    \[
+        \norm{B^k}_2 \leq \norm{B}_2^k.
+    \]
+\end{proposition}
+
+\begin{proposition}
+    $e^A$ converges in the norm $\norm{\cdot}_2$ for any $A \in M_{n\times n}(\C)$. 
+    And, 
+    \[
+        \dv{t} e^{tA} = A e^{tA} \implies \dv{t}\eval_{t=0} e^{tA} = A.
+    \] 
+\end{proposition}
+\begin{proof}
+    \[
+        \norm{I + A + \frac{A^2}{2!} + \cdots + \frac{A^k}{k!}}_2 \leq 1 + \norm{A}_2 + \frac{\norm{A}_2^2}{2!} + \cdots + \frac{\norm{A}_2^k}{k!} \leq e^{\norm{A}_2},\quad \forall k \in \N.
+    \]
+\end{proof}
+
+\begin{theorem}
+    [spectral theorem]
+    If $A \in M_{n\times n}(\C)$ is self-adjoint (i.e. $A = A^*$), there exists a unitary matrix $U$ and  $\lambda_1, \ldots, \lambda_n \in \R$ such that
+    \[
+        A = U \diag(\lambda_1, \ldots, \lambda_n) U^*.
+    \]
+\end{theorem}
+
+\begin{corollary}
+    There exists an orthonormal basis $\{\psi_n\}$ of $\C^n$ consisting of eigenvectors of self-adjoint $A$, with real eigenvalues $\lambda_n$:
+    \[
+        A \psi_n = \lambda_n \psi_n.
+    \]
+    And we have the solution of the initial value problem
+    \[
+        \dv{\psi}{t} = A \psi, \quad \psi(0) = \psi_0,
+    \]
+    given by
+    \[
+        \psi(t) = \sum_{n=1}^N a_n e^{\lambda_n t} \psi_n, \quad \psi_0 = \sum_{n=1}^N a_n \psi_n.
+    \]
+\end{corollary}
+But, it is not easy to generalize this to infinite-dimensional cases.
+Let us introduce \textit{functional calculus} for self-adjoint operators.
+
+\begin{definition}
+    A family of projection on $\mathcal{H}$
+    \[\{E(\lambda) \in \mathcal{B}(\mathcal{H}): \lambda \in \mathbb{R}\}\]
+    is called a \underline{resolution of identity} if it satisfies the following properties:
+    \begin{enumerate}[(i)]
+        \item $E(\lambda) \leq E(\mu)$ for $\lambda \leq \mu$ (i.e. $\rank(E(\lambda)) \leq \rank(E(\mu))$),
+        \item $\lim_{\lambda \to \mu -} E(\lambda) \psi = E(\mu) \psi$ for all $\psi \in \mathcal{H}$,
+        \item $\lim_{\lambda \to -\infty} E(\lambda) = 0$ and $\lim_{\lambda \to +\infty} E(\lambda) = I$
+    \end{enumerate}
+\end{definition}
+
+\begin{definition}
+    For a continuous function $f : \R \to \C$ and a resolution of identity $\{E(\lambda)\}$, we define a \underbar{spectral integral} as
+    \[
+        \int_\R f \dd{E}
+    \]
+\end{definition}
+
+\begin{proposition}
+    \label{prop:spectral_integral_inner_product}
+    For $h,k \in \mathcal{D} \subset \mathcal{H}$,
+    \[
+        \left\langle \int_\R f dE \, h, k \right\rangle = \int_\R f(\lambda) \dd{\langle E(\lambda) h, k \rangle}
+    \]
+    in the Riemann-Stieltjes sense.
+\end{proposition}
+\begin{theorem}
+    [spectral theorem]
+    Let $A : \mathcal{D}(A) \subseteq \mathcal{H} \to \mathcal{H}$ be a self-adjoint operator. Then, there exists a unique resolution of identity $\{E(\lambda)\}$ such that
+    \[
+        A = \int_\R \lambda \dd{E(\lambda)}.
+    \]
+\end{theorem}
+
+\begin{definition}
+    Let $g : \R \to \C$ be a continuous function. We define a \underbar{functional calculus} of a self-adjoint operator $A$ as
+    \[
+        g(A) := \int_\R g(\lambda) \dd{E(\lambda)}.
+    \]
+\end{definition}
+
+\begin{remark}
+    Intuitively, $E(\lambda)$ is the projection to the subspace spanned by eigenvectors with eigenvalues less than or equal to $\lambda$. In the physics notation,
+    \[
+        E(\lambda) = \int_{-\infty}^\lambda \dd{\lambda'} |\lambda' \rangle \langle \lambda' | .
+    \]
+    Then, we have
+    \[
+        A = \int \dd{\lambda}\, \lambda |\lambda \rangle \langle \lambda |, \quad g(A) = \int \dd{\lambda}\, g(\lambda) |\lambda \rangle \langle \lambda |.
+    \]
+    Also, \ref{prop:spectral_integral_inner_product} can be interpreted as
+    \[
+        \langle f(A) h, k \rangle = \mel{k}{f(A)}{h} = \int \langle k | \lambda \rangle \dd{\lambda} \langle \lambda | h \rangle\, f(\lambda) .
+    \]
+\end{remark}
+
+\begin{theorem}
+    [Stone's theorem]
+    Let $A:\mathcal{D}(A) \subseteq \mathcal{H} \to \mathcal{H}$ be a self-adjoint operator. Then, the functional calculus $e^{itA}$ is a unitary for all $t \in \R$ with the whole domain. Moreover, the map
+    \[
+        t\in \R \mapsto e^{itA} \psi \in \mathcal{H}
+    \]
+    is continuous for all $\psi \in \mathcal{H}$. Furthermore, we have 
+    \[
+        \mathcal{D}(A) = \qty{\psi \in \mathcal{H} : \lim_{t \to 0} \frac{e^{itA} \psi - \psi}{t} \text{ exists}}
+    \]
+\end{theorem}
+\begin{corollary}
+    $\psi(t) = e^{itA}\psi(0)$ satisfies
+    \[
+        \dv{\psi}{t} = i A \psi.
+    \]
+\end{corollary}
+
+\begin{definition}
+    Let $\{U(t) : t \in \mathbb{R}\}$ be a family of unitary operators on $\mathcal{H}$. It is called a \underbar{strongly continuous one-parameter unitary group} if
+    \begin{enumerate}[(i)]
+        \item ({\sffamily one-parameter group}) $U(t+s) = U(t) U(s)$ for all $t,s \in \R$,
+        \item ({\sffamily strongly continuous}) The map $t \in \R \mapsto U(t) \psi \in \mathcal{H}$ is continuous for all $\psi \in \mathcal{H}$.
+    \end{enumerate}
+\end{definition}
+
+\begin{corollary}
+    There is self-adjoint operator $A$ such that $U(t) = e^{itA}$.
+\end{corollary}
+
+\begin{definition}
+    $\psi \in \mathcal{H}$ is called a bounded vector for $A$ if there exists $C>0$ such that
+    \[
+        \norm{A^n \psi} \leq C^n
+    \]
+    In particular, there exist bounded eigenvectors of $A$.
+\end{definition}
+
+\begin{theorem}
+    Let $\psi$ be a bounded vector for a self-adjoint operator $A$. Then,
+    \[
+        e^{itA} \psi = \sum_{n=0}^\infty \frac{(itA)^n}{n!} \psi
+    \]
+    for all $t \in \R$.
+\end{theorem}
+

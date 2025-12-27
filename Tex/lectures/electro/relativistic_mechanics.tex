@@ -1,0 +1,272 @@
+\section{Relativistic Mechanics}
+Let us recall the quadratic form
+\[
+ds^2 = c^2 dt^2 - dx^2
+\]
+is invariant under Lorentz transformation.
+Let us use think a functional
+\[
+S = \alpha \int ds
+\]
+for some constant $\alpha$.
+For the free particle, which is moving along a straight line, $\int ds$ is maximized along the trajectory.
+If we parametrize a curve by $t$, then
+\[
+S = \alpha \int_{t_1}^{t_2} \sqrt{1 - \frac{1}{c^2}\qty(\dv{x}{t})^2} dt.
+\]
+To reproduce the classical action in the limit $c \to \infty$, we need $\alpha = -mc^2$ for mass $m$.
+Then,
+\[
+S = -mc^2 \int_{t_1}^{t_2} \sqrt{1 - \frac{1}{c^2}\qty(\dv{x}{t})^2} dt \simeq \int_{t_1}^{t_2} \qty(-mc^2 + \frac{1}{2}m\qty(\dv{x}{t})^2) dt.
+\]
+Then, the Lagrangian is
+\[
+L = -mc^2 \sqrt{1 - \frac{v^2}{c^2}}.
+\]
+Differentiating $L$ by $v$, we get
+\[
+p = \pdv{L}{v} = \frac{mv}{\sqrt{1 - v^2/c^2}}.
+\]
+And define an energy of a free particle by Legendre transformation:
+\[
+\mathcal{E} = pv - L = \frac{mc^2}{\sqrt{1 - v^2/c^2}}.
+\]
+Then, we get a relation
+\[
+\mathcal{E}^2 = p^2 c^2 + m^2 c^4.
+\]
+For photons, $m = 0$, so $\mathcal{E} = pc$, and for a particle at rest, $p = 0$, so $\mathcal{E} = mc^2$.
+\begin{definition}
+    \underbar{4-momentum} is defined by a single vector in $\R^4$:
+    \[
+    \sfp = \qty(\displaystyle \mathcal{E}/c , \displaystyle \frac{mv}{\sqrt{1 - v^2/c^2}})^T.
+    \]
+    In $\Lambda \in \SO(1,3)$, $\sfp$ transforms as $\sfp = \Lambda \sfp'$, we get
+    \[
+        \sfp^\mu = \Lambda^\mu_\nu {\sfp'}^\nu.
+    \]
+\end{definition}
+\begin{definition}
+    Let $\sfv$ be a vector in $\R^4$. Then, there is a identification
+    \begin{align*}
+        \flat : \R^4 &\to (\R^4)^* \\
+        \sfv &\mapsto \eta(\sfv, \cdot)
+    \end{align*}
+    for the Minkowski metric $\eta$.
+    Then, the vector $\sfv^\flat$ is called \underbar{covector} associated to $\sfv$. In index notation,
+    \[
+        (\sfv^\flat)_\mu = \eta_{\mu\nu} \sfv^\nu.
+    \]
+    For convenience, we may write $\sfv_\mu = (\sfv^\flat)_\mu$.
+\end{definition}
+We can find the covector associated to 4-momentum:
+\[
+\sfp_\mu = \eta_{\mu\nu} \sfp^\nu = \qty(\displaystyle \mathcal{E}/c , \displaystyle -\frac{mv}{\sqrt{1 - v^2/c^2}})^T.
+\]
+And the \textit{inner product} is
+\[
+\eta(\sfp, \sfp) = \eta_{\mu\nu} \sfp^\mu \sfp^\nu = \sfp^\mu \sfp_\mu = \frac{\mathcal{E}^2}{c^2} - \frac{m^2 v^2}{1 - v^2/c^2} = m^2 c^2.
+\]
+\begin{definition}
+    Let $C$ be the space-time, and $V$ be its tangent space.
+    with basis $e_0, e_1, e_2, e_3$ of $V$, we define a dual basis $e^0, e^1, e^2, e^3$ of $V^*$ by $e^\mu(e_\nu) = \delta^\mu_\nu$.
+    And suppose $\sfT$ is a $(k, l)$-tensor, i.e. $\sfT \in \underbrace{V \otimes \cdots \otimes V}_{k} \otimes \underbrace{V^* \otimes \cdots \otimes V^*}_{l}$.
+    Then, we can write $\sfT$ with respect to the basis:
+    \[
+    \sfT = \sfT^{\mu_1, \ldots, \mu_k}{}_{\nu_1, \ldots, \nu_l} e_{\mu_1} \otimes \cdots \otimes e_{\mu_k} \otimes e^{\nu_1} \otimes \cdots \otimes e^{\nu_l}.
+    \]
+    We call $\sfT$ is \underbar{Lorentz covariant}\footnote{One can ask that any tensor can be Lorentz covariant. In physics, people use an basis-dependent indexed component of something, and they use Lorentz covariance to check whether the indexed component is really a tensor or not.} if $\sfT$ satisfies the relation
+    \[
+    (\sfT')^{\mu_1, \ldots, \mu_k}{}_{\nu_1, \ldots, \nu_l} = \Lambda^{\mu_1}_{\rho_1} \cdots \Lambda^{\mu_k}_{\rho_k} (\Lambda^{-1})^{\sigma_1}_{\nu_1} \cdots (\Lambda^{-1})^{\sigma_l}_{\nu_l} \sfT^{\rho_1, \ldots, \rho_k}{}_{\sigma_1, \ldots, \sigma_l}
+    \]
+    Here, $\sfT'$ is a component of $\sfT$ with respect to the new basis $e'_\mu = \Lambda^\nu_\mu e_\nu$.
+\end{definition}
+
+\begin{example}
+    Energy-momentum vector $\sfp^\mu$ is Lorentz invariant. 
+\end{example}
+\begin{example}
+    4-velocity is defined by
+    \[\sfu^\mu = \dv{\sfx^\mu}{s} = \qty(\frac{1}{\sqrt{1 - v^2/c^2}} , \frac{v}{c\sqrt{1 - v^2/c^2}}).\]
+    Then, $\sfu^\mu$ is Lorentz covariant.
+\end{example}
+
+\begin{proposition}
+    The vector field $\sfJ^\mu = (\rho c, J)^T$ is Lorentz covariant for charge density $\rho$ and current density $J$.
+\end{proposition}
+\begin{proof}
+    Let us consider static charged region with $\sfJ = (c\rho, 0)^T$ in $F_0$.
+    In $F'$, which is moving with velocity $v$ relative to $F_0$, we get
+    \[\sfJ' = \Lambda \sfJ = \mqty(\gamma & \gamma v/c \\ \gamma v/c & \gamma) \mqty(c\rho \\ 0) = \mqty(\gamma c\rho \\ \gamma v \rho).\]
+    So, $\rho' = \gamma \rho$ and $J' = \gamma v \rho$.
+\end{proof}
+
+Consider a \underbar{Lorentz force action} 
+\[
+S(\gamma) = \int_\gamma \qty(-mc\, ds - \frac{Q}{c} \sfA_\mu\, dx^\mu)
+\]
+for charge $Q$ and 4-potential $\sfA_\mu$ defined by
+\[\sfA_\mu = (\phi/c, -A)^T\]
+for electric potential $\phi$ and vector potential $A$.
+In a frame,
+\[
+S(\gamma) = \int_{t_1}^{t_2} \qty(-mc^2 \sqrt{1 - \frac{v^2}{c^2}} + Q\phi - \frac{Q}{c} A \cdot v) dt,
+\]
+with its associate Hamiltonian
+\[
+H = \sqrt{m^2 c^4 + c^2 \qty(p - \frac{Q}{c} A)^2} + Q\phi.
+\]
+Assume $\gamma : [a,b] \to C, \tau \mapsto (\sfx^\mu(\tau))$ be a time-like curve.
+Then, the Lagrangian of Lorentz force action is
+\[
+L = -mc \sqrt{\pdv{\sfx^\mu}{\tau} \pdv{\sfx_\mu}{\tau}} - \frac{Q}{c} \sfA_\mu \pdv{\sfx^\mu}{\tau}.
+\]
+If we denote $\pdv*{\sfx^\mu}{\tau} = \dot{\sfx}^\mu$, then,
+\[
+\dv{\tau} \qty(\pdv{L}{\dot{\sfx}^\mu}) = \dv{\tau} \qty(-mc \frac{\dot{\sfx}_\mu}{\sqrt{\dot{\sfx}^\nu \dot{\sfx}_\nu}} - \frac{Q}{c} \sfA_\mu) = -mc \dv{\tau} \qty(\frac{\dot{\sfx}_\mu}{\sqrt{\dot{\sfx}^\nu \dot{\sfx}_\nu}}) - \frac{Q}{c} \pdv{\sfx^\lambda} \sfA_\mu \dot{\sfx}^\lambda.
+\]
+Since $\dot{\sfx}/\sqrt{\dot{\sfx}^\nu \dot{\sfx}_\nu}$ is 4-velocity, we may write
+\[
+\dv{\tau} \qty(\frac{\dot{\sfx}_\mu}{\sqrt{\dot{\sfx}^\nu \dot{\sfx}_\nu}}) = \dot{\sfu}_\mu.
+\]
+Since there is only $\sfA_\mu$ depends on $\sfx^\mu$, we have
+\[
+\pdv{L}{\sfx^\mu} = -\frac{Q}{c} \pdv{\sfx^\mu} \sfA_\lambda \dot{\sfx}^\lambda.
+\]
+Then, the Euler-Lagrange equation is
+\[
+mc \dot{\sfu}_\mu = -\frac{Q}{c} \qty(\pdv{\sfx^\lambda} \sfA_\mu - \pdv{\sfx^\mu} \sfA_\lambda) \sfu^\lambda.
+\]
+Let us define the \underbar{Feraday tensor} by
+\[
+\sfF_{\mu \lambda} = \pdv{\sfx^\lambda} \sfA_\mu - \pdv{\sfx^\mu} \sfA_\lambda.
+\]
+Then, we have
+\[
+    \sfF_{\mu \lambda} = \mqty(0 & E_x/c & E_y/c & E_z/c \\ -E_x/c & 0 & -B_z & B_y \\ -E_y/c & B_z & 0 & -B_x \\ -E_z/c & -B_y & B_x & 0)
+\]
+for electric field $E$ and magnetic field $B$.
+
+\begin{claim}
+    $\sfA$ is Lorentz covariant, and $\sfF_{\mu \lambda}$ is Lorentz invariant.
+\end{claim}
+
+Let us consider $x$-axis boost on $\sfF$:
+\[
+E_x = E_x', \quad E_y = \gamma\qty(E_y' + \frac{v}{c} B_z'), \quad E_z = \gamma\qty(E_z' - \frac{v}{c} B_y'),
+\]
+and 
+\[B_x = B_x', \quad B_y = \gamma\qty(B_y' - \frac{v}{c} E_z'), \quad B_z = \gamma\qty(B_z' + \frac{v}{c} E_y').\]
+Then, in low velocity limit $v \ll c$, we get
+\[
+E = E' + \frac{1}{c}B' \times v, \quad B = B' - \frac{1}{c}E' \times v.
+\]
+
+Let us consider a action (in Gaussian unit)
+\[
+    S = -\sum_j m_j c \int ds - \sum_j \frac{Q_j}{c} \int \sfA_\mu d\sfx^\mu - \frac{1}{16\pi} \int \sfF_{\mu \nu} \sfF^{\mu \nu} d\Omega.
+\]  
+for $d\Omega = c \dd t \dd x \dd y \dd z$.
+First term is called matter action $S_m$, second term is called matter-field coupling $S_{mf}$, and last term is called field action $S_f$.
+Computing $S_f$, we get
+\[
+S_f = -\frac{1}{16\pi} \int \sfF_{\mu \nu} \sfF^{\mu \nu} d\Omega = \frac{1}{8\pi} \int (E^2 - B^2) d^3x dt.
+\]
+Also, in continuum, $S_{mf}$ is replaced by
+\[
+S_{mf} = -\frac{1}{c^2} \int \sfA_\mu \sfJ^\mu d\Omega
+\]
+for 4-current $\sfJ^\mu = (c\rho, J)^T$.
+
+\begin{claim}
+    [Bianchi identity]
+    The Feraday tensor $\sfF_{\mu \nu}$ satisfies
+    \[
+    \partial_\lambda \sfF_{\mu \nu} + \partial_\nu \sfF_{\lambda \mu} + \partial_\mu \sfF_{\nu \lambda} = 0.
+    \]
+\end{claim}
+\begin{proof}
+    Write out.
+\end{proof}
+
+\begin{remark}
+    The Bianchi identity is equivalent to the homogeneous Maxwell equations:
+    \[
+    \div{B} = 0, \quad \curl{E} + \frac{1}{c} \pdv{B}{t} = 0.
+    \]
+\end{remark}
+
+Let $\sfA$ is a fast decaying smooth function(for integration by parts), Then we have $S_f$ is a map
+\[
+    S_f : \text{Map}_\text{fast}(C, \mathbb{R}^4) \to \mathbb{R}, \quad \sfA \mapsto \int (\partial_\mu \sfA_\nu - \partial_\nu \sfA_\mu)(\partial^\mu \sfA^\nu - \partial^\nu \sfA^\mu) d\Omega.
+\]
+Note that 
+$ L = L(A_\mu, \partial_\nu A_\mu).$
+
+\begin{claim}
+    The EL equation of multi-parameter Lagrangian $L(\sfx^\mu, \sfA_\lambda, \partial_\nu \sfA_\lambda)$ is
+    \[
+    \partial_{\mu} \qty(\pdv{L}{(\partial_\mu \sfA_\nu)}) - \pdv{L}{\sfA_\nu} = 0.
+    \]
+\end{claim}
+
+To solve the EL equation, we compute the derivatives:
+\begin{align*}
+    \pdv{L}{(\partial_\mu \sfA_\nu)} &= 2(\delta^\mu_\lambda \delta^\nu_\sigma - \delta^\mu_\sigma \delta^\nu_\lambda) \eta^{\lambda \alpha} \eta^{\sigma \beta} \sfF_{\alpha \beta} \cdot -\frac{1}{16\pi c} \\
+    &= -\frac{1}{4\pi c} \sfF^{\mu \nu}, \\
+    \pdv{L}{\sfA_\nu} &= -\frac{1}{c^2} \sfJ^\nu.
+\end{align*}
+Thus, the Euler-Lagrange equation is
+\[
+    \partial_\mu \sfF^{\mu \nu} = \frac{4\pi}{c} \sfJ^\nu,
+\]
+Put the definition of $\sfF^{\mu \nu}$, 
+\[
+    \partial_\mu \partial^\mu \sfA^\nu - \partial_\mu \partial^\nu \sfA^\mu = \frac{4\pi}{c} \sfJ^\nu.
+\]
+
+\begin{definition}
+    [Lorentz gauge]
+    We can choose a gauge condition $\partial_\mu \sfA^\mu = 0$, then we say $\sfA$ satisfies Lorentz gauge condition.
+\end{definition}
+Then, the equation becomes
+\[
+    \partial_\mu \partial^\mu \sfA^\nu = \frac{4\pi}{c} \sfJ^\nu.
+\]
+With the definition of d'Alembertian operator(or, wave operator) $\Box = \partial_\mu \partial^\mu = \frac{1}{c^2} \pdv[2]{}{t} - \triangle$, we have
+\[
+    \Box \sfA^\mu = \frac{4\pi}{c} \sfJ^\mu.
+\]
+In components, we have inhomogeneous wave equations:
+\begin{align*}
+    \frac{1}{c^2} \pdv[2]{\phi}{t} - \triangle \phi &= 4\pi \rho, \\
+    \frac{1}{c^2} \pdv[2]{A}{t} - \triangle A &= \frac{4\pi}{c} J.
+\end{align*}
+We can derive a solution from the 1d solutions of the equations.
+\begin{align*}
+    \phi(x,t) &= \int \frac{1}{|r - r'|} \rho\qty(r', t - \frac{|r - r'|}{c}) d^3x' + \phi_0\\
+    A(x,t) &= \frac{1}{c} \int \frac{1}{|r - r'|} J\qty(r', t - \frac{|r - r'|}{c}) d^3x' + A_0.
+\end{align*}    
+It is related to the moving point particles - {Liénard-Wiechert potential}.
+
+Consider the energy of electromagnetic field (in SI unit):
+\[
+    W_{EB} = \frac{1}{2} \int \qty(\epsilon_0 E^2 + \frac{1}{\mu_0} B^2) d^3x.
+\]
+Let us denote the integrand by energy density $u$, then, its time derivative is
+\begin{align*}
+    \pdv{u}{t} &= \epsilon_0 E \cdot \pdv{E}{t} + \frac{1}{\mu_0} B \cdot \pdv{B}{t} \\
+    &= \epsilon_0 E \cdot \qty(\nabla \times B - \mu_0 J) + \frac{1}{\mu_0} B \cdot (-\nabla \times E) \\
+    &= -\frac{1}{\mu_0} \mathrm{div}(E \times B) - E \cdot J.
+\end{align*}
+Here, we define the \underbar{Poynting vector} $S$ by
+\[
+    S = \frac{1}{\mu_0} E \times B.
+\]
+Then, we have
+\[
+   \pdv{t} \qty(W_{EB})_{\mathbb{B}_R} = - \int_{\partial\mathbb{B}_R}  S\cdot \nu dS - \int_{\mathbb{B}_R}  E \cdot J \, d^3x.
+\]
+
+This is the end of the electromagnetism part. 
+Even though there are more topics like multi-pole expansion, waveguides, etc., we stop here and move to another field, quantum mechanics.

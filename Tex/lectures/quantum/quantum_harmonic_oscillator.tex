@@ -1,0 +1,144 @@
+\section{Quantum Harmonic Oscillator}
+We have considered only (almost) free particle systems until now.
+In this section, we consider a particle in a quadratic potential well, which is called \underbar{quantum harmonic oscillator}.
+That is, we now consider the Hamiltonian
+\[
+    H = \frac{P^2}{2m} + \frac{m\omega^2}{2} Q^2,\quad \omega = \frac{k}{m},
+\]
+where $k$ is the spring constant of the harmonic oscillator and $\omega$ is the angular frequency of the classical harmonic oscillator.
+It is very hard problem to determine the domain of self-adjointness of $H$ explicitly, but we can show the following:
+\begin{theorem}
+    $H$ is essentially self-adjoint on $C_c^\infty(\R) \subseteq L^2(\R)$.
+\end{theorem}
+
+\begin{remark}
+    Physically, this model is very important since we can approximate numerous physical systems near their equilibrium points as harmonic oscillators.
+    Also, this model is one of the very few quantum systems which can be solved exactly.
+\end{remark}
+
+\begin{definition}
+    Define the \underbar{annihilation operator} $a$ and the \underbar{creation operator} $a^*$ as
+    \[
+        a = \sqrt{\frac{m\omega}{2\hbar}} \left( Q + \frac{i}{m\omega} P \right), \quad a^* = \sqrt{\frac{m\omega}{2\hbar}} \left( Q - \frac{i}{m\omega} P \right).
+    \]
+    on $C_c^\infty(\R)$ or the Schwartz class $\mathcal{S}(\R)$.
+\end{definition}
+\begin{proposition}
+    $C_c^\infty(\R)$ and $\mathcal{S}(\R)$ are invariant under $a$ and $a^*$, and therefore we can consider their multiplications as operators on these spaces.
+\end{proposition}
+
+\begin{proposition}
+    The Hamiltonian of the quantum harmonic oscillator can be written as
+    \[
+        H = \hbar \omega \left( a^* a + \frac{1}{2} I \right)
+    \]
+    on $C_c^\infty(\R)$ or $\mathcal{S}(\R)$.
+\end{proposition}
+This form is much more convenient to analyze the eigenvalues and eigenvectors of $H$.
+\begin{proposition}
+    [canonical commutation relation in 1D]
+    On the restriction to $\mathcal{S}(\R)$, the position operator $Q$ and the momentum operator $P$ satisfy
+    \[
+        [Q,P] := QP - PQ = i\hbar I
+    \]
+    and it is equivalent to
+    \[
+        [a, a^*] = a a^* - a^* a = I.
+    \]
+\end{proposition}
+
+\begin{proposition}
+    Let there be $\psi \in \mathcal{S}(\R)$ and $\lambda \in \R$ such that
+    \[
+        a^* a \psi = \lambda \psi.
+    \]
+    Then, we have
+    \begin{align*}
+        a^* a (a \psi) &= (\lambda - 1) (a \psi), \\
+        a^* a (a^* \psi) &= (\lambda + 1) (a^* \psi).
+    \end{align*}
+\end{proposition}
+In the quantum field theory, $a$ and $a^*$ are interpreted as the operators which annihilate and create a particle, respectively.
+Suppose we have an unit eigenvector $\psi_0$ of $a^* a$ corresponding to the eigenvalue $0$. We know that $a^* a$ is a positive operator, hence all eigenvalues of $a^* a$ are non-negative, and therefore $0$ is the smallest eigenvalue if it exists.
+We define
+\[
+    \psi_n = (a^*)^n \psi_0, \quad n = 0, 1, 2, \ldots
+\]
+Then, $\psi_n$ satisfies
+\[
+    H\psi_n = \hbar \omega \left( n + \frac{1}{2} \right) \psi_n.
+\]
+In this case, $\psi_0$ is called the \underbar{ground state}, and $\psi_n$ is called the \underbar{$n$-th excited state}.
+
+\begin{proposition}
+    The set $\{\psi_n / \sqrt{n!} : n = 0, 1, 2, \ldots \}$ forms an orthonormal set of $L^2(\R)$. Moreover, $a\psi_0 = 0$.
+\end{proposition}
+
+\begin{proof}
+    We want to show that
+    \[
+        \inner{\psi_m}{\psi_n} = n! \delta_{mn}.
+    \]
+    When $n = m$,
+    \[
+        \inner{\psi_{n+1}}{\psi_{n+1}} = \inner{a^* \psi_n}{a^* \psi_n} = \inner{\psi_n}{a a^* \psi_n} = \inner{\psi_n}{(a^* a + I) \psi_n} = (n+1) \inner{\psi_n}{\psi_n}.
+    \]
+    Thus, by induction, we have $\inner{\psi_n}{\psi_n} = n!$.
+    When $n \neq m$, $\psi_n$ and $\psi_m$ are eigenvectors corresponding to different eigenvalues, hence they are orthogonal.
+    Finally, if $a \psi_0 \neq 0$, then $a^* a (a \psi_0) = -1 (a \psi_0)$, which is a contradiction since $a^* a$ is a positive operator. Thus, we have $a \psi_0 = 0$.
+\end{proof}
+We have supposed the existence of the ground state $\psi_0$ until now. We can find it solving the 1st order ODE $a \psi_0 = 0$ explicitly:
+\[
+    \psi_0(x) = \left( \frac{m\omega}{\pi \hbar} \right)^{1/4} \exp\left( -\frac{m\omega}{2\hbar} x^2 \right).
+\]
+For the convinience, we may use a dimensionless variable
+\[
+    y = \sqrt{\frac{m\omega}{\hbar}} x.
+\]
+Then, we can write
+\[
+    \psi_0(y) = \pi^{-1/4} e^{-y^2/2}.
+\]
+and the \textit{ladder operators} are
+\[
+    a = \frac{1}{\sqrt{2}} \left( y + \dv{}{y} \right), \quad a^* = \frac{1}{\sqrt{2}} \left( y - \dv{}{y} \right).
+\]
+
+\begin{proposition}
+    For the $n-$th excited state $\psi_n$, we have
+    \[
+        \psi_n(y) = H_n(y)\psi_0(y),
+    \]
+    where $H_n(y)$ is the \underbar{n-th Hermite polynomial} with $H_0 \equiv 1$ and
+    \[
+        H_{n+1}(y) = \frac{1}{\sqrt{2}} \left( 2y H_n(y) - \dv{H_n}{y} \right).
+    \]
+\end{proposition}
+
+\newpage
+\begin{theorem} \label{thm:QHO_ortho_complete}
+    The set $\{\psi_n / \sqrt{n!} : n = 0, 1, 2, \ldots \}$ forms an orthonormal basis of $L^2(\R)$.
+\end{theorem}
+\begin{proof}
+    We have shown that the set is orthonormal, it is sufficient to check the set is complete. Then, we have to show that $\forall f \in L^2(\R)$ such that $\inner{f}{\psi_n} = 0$ for all $n$, then $f = 0$. Note that $\mathrm{span}\{H_n\}$ is the set of all polynomials.
+    Therefore, there is a coefficient sequence $\{c_{n,l}(k)\}_{n=0}^l$ such that for any $l \in \N$,
+    \[
+        \sum_{n=0}^l \frac{(-ik)^n}{n!}y^n = \sum_{n=0}^l c_{n,l}(k) H_n(y),
+    \]
+    And we have
+    \[
+        \sum_{n=0}^\infty \frac{(-ik)^n}{n!} y^n = e^{-i k y}, \quad \forall k,y \in \R.
+    \]
+    Then, one may show that for each fixed $k \in \R$, $\lim_{l \to \infty} c_{n,l}(k) = c_n(k)$ exists for all $n$ and
+    \[
+        e^{-i k y} = \sum_{n=0}^\infty c_n(k) H_n(y), \quad \forall k,y \in \R.
+    \]
+    Then, consider the function $g(y) = f(y)e^{-y^2/2}$. Its fourier transform satisfies
+    \[
+        \hat{g}(k) = \frac{1}{\sqrt{2\pi}} \int_\R f(y) e^{-y^2/2} e^{-i k y} \dd{y} = \frac{1}{\sqrt{2\pi}} \int_\R f(y)e^{-y^2/2} \sum_{n=0}^\infty c_n(k) H_n(y) \dd{y} 
+    \]
+    Using the result of the real analysis, we can interchange the summation and the integration:
+    \[
+        \hat{g}(k) = \sum_{n=0}^\infty c_n(k) {\frac{1}{\sqrt{2\pi}} \int_\R f(y) H_n(y) e^{-y^2/2} \dd{y}} = \sum_{n=0}^\infty c_n(k) \inner{f}{\psi_n} = 0, \quad \forall k \in \R.
+    \]
+\end{proof}

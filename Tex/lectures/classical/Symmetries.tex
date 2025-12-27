@@ -1,0 +1,272 @@
+\section{Symmetries}
+\begin{notation}
+    $P$ denotes \underbar{phase space} with underlying configuration space $C$.
+    It is $T^*C$ which is isomorphic to $C \times C$ in our case. 
+\end{notation}
+
+\begin{notation}
+    A function $H$ is \underbar{Hamiltonian} on $P$ is equivalent to $H \in C^\infty(\mathbb{R} \times P, \R)$. 
+\end{notation}
+
+\begin{definition}
+    Let $H$ be a Hamiltonian on $P$.
+    A \underbar{Hamiltonian vector field} $X_H$ is a vector field on $P$ defined by
+    \[  \Omega(X_H, \cdot) = -dH. \]
+    where $\Omega$ is a \underbar{Poincaré 2-form} on $P$, which is a symplectic 2-form given by
+    \[ \Omega = dq^i \wedge dp_i. \]
+    It can be written in $(q^i, p_i) \in \R^d \times \R^d$ coordinates as
+    \[ X_H = \left( \pdv{H}{p}, -\pdv{H}{q} \right)^T = \mqty(0 & 1 \\ -1 & 0) \grad{H} =: [\Omega] \grad{H}. \]
+\end{definition}
+
+\begin{observation}
+    The equation of motion for a Hamiltonian $H$ is given by
+    \begin{align*}
+        \dot{q} &= \pdv{H}{p} \\
+        \dot{p} &= -\pdv{H}{q}.
+    \end{align*}
+    or equivalently,
+    \[ \dot{x} = X_H(x) \]
+    where $x = (q, p)^T$.
+\end{observation}
+
+\begin{proposition}
+    Let $G \in C^\infty(\R \times P , \R)$ be an observable. 
+    Then, the time evolution of $G$ along solutions of $\dot{x} = X_H(x)$ is given by
+    \[    \frac{d}{dt} G(t, x(t)) = \pdv{G}{t}(t, x(t)) + \{G, H\}(t, x(t)). \]
+    where, the \underbar{Poisson bracket} $\{G, H\}$ is defined by
+    \[    \{G, H\} := \Omega(X_H, X_G) = dG(X_H) = X_H^T [\Omega] X_G = \pdv{G}{q} \pdv{H}{p} - \pdv{G}{p} \pdv{H}{q}. \]
+\end{proposition}
+\begin{proof}
+    $x(t) = (q(t), p(t))$ satisfies Hamilton's equation, i.e. $\dot{x}(t) = X_H(x(t))$.
+    Then, by chain rule,
+    \begin{align*}
+        \frac{d}{dt} G(t, x(t)) &= \pdv{G}{t}(t, x(t)) + dG(x(t))(\dot{x}(t)) \\
+        &= \pdv{G}{t}(t, x(t)) + dG(x(t))(X_H(x(t))) \\
+        &= \pdv{G}{t}(t, x(t)) + \{G, H\}(t, x(t)).
+    \end{align*}
+\end{proof}
+
+\begin{proposition}
+    Poisson bracket forms a \underbar{Lie algebra structure} on $C^\infty(\R \times P, \R)$, i.e.
+    \begin{itemize}
+        \item {\sffamily bilinearity : } $\{aF + bG, H\} = a\{F, H\} + b\{G, H\}$ for $a, b \in \R$.
+        \item {\sffamily antisymmetry : } $\{F, G\} = -\{G, F\}$.
+        \item {\sffamily Jacobi identity : } $\{F, \{G, H\}\} + \{G, \{H, F\}\} + \{H, \{F, G\}\} = 0$.
+        \item {\sffamily Leibniz rule : } $\{FG, H\} = F\{G, H\} + G\{F, H\}$.
+    \end{itemize}
+\end{proposition}
+
+\begin{proof}
+    { \sffamily Bilinearity} and {\sffamily antisymmetry} are obvious. \\
+    {\sffamily Jacobi identity : }
+    Poisson bracket can be expanded as
+    \[
+        \{F, \{G, H\}\} = (\nabla F)^T \Omega (\nabla ((\nabla G)^T \Omega (\nabla H))).
+    \]
+    Using the product rule, we have
+    \[
+        \nabla ((\nabla G)^T \Omega (\nabla H)) = H_G \Omega (\nabla H) + H_H \Omega^T (\nabla G) = H_G \Omega (\nabla H) - H_H \Omega (\nabla G),
+    \]
+    where $H_F$ is the Hessian matrix of $F$. Therefore, we have
+    \[
+        \{F, \{G, H\}\} = (\nabla F)^T \Omega H_G \Omega (\nabla H) - (\nabla F)^T \Omega H_H \Omega (\nabla G).
+    \]
+    Note that Hessian matrices are symmetric, i.e., $H_F^T = H_F$, so is $\Omega H_F \Omega$.
+    By cyclically permuting $F, G, H$ and adding them up, all terms cancel out:
+    \[
+        \{F,\{G,H\}\} + \{G,\{H,F\}\} + \{H,\{F,G\}\} = 0.
+    \]
+
+    {\sffamily Leibniz rule : }
+    \begin{align*}
+        \{FG, H\} &= [\Omega]^{ij} \pdv{(FG)}{x^i} \pdv{H}{x^j} \\
+        &= [\Omega]^{ij} \qty( F \pdv{G}{x^i} + G \pdv{F}{x^i} ) \pdv{H}{x^j} \\
+        &= F\{G, H\} + G\{F, H\}.
+    \end{align*}
+\end{proof}
+
+Given a vector field $X$ on $P$, get locally defined flow, i.e. for $x_0 \in P$, 
+\begin{align*}
+    \begin{cases}
+        \dot{x}(t) = X(x(t)) \\
+        x(0) = x_0
+    \end{cases}
+    \implies \exists ! \text{ solution } t \mapsto x(t) \text{ for } t \in (-\eps, \eps).
+\end{align*}
+for \textit{nice} Lipschitz $X$, by Picard-Lindel\"of theorem. 
+Furthermore, by $C^\infty$ dependence on initial conditions (needs $X$ to be $C^\infty$), get locally defined \underbar{flow map}
+\begin{align*}
+    \sigma^X_t : U \subset P \to P 
+\end{align*}
+such that $\sigma^X_t(x_0) = x(t)$ where $x(t)$ is the solution of above IVP.
+
+\begin{definition}
+    A vector field $X$ is called \underbar{complete} if $\sigma^X_t$ is defined for all $t \in \R$.
+\end{definition}
+
+\begin{proposition}
+    If $H\inv(c)$ is compact for any $c \in \R$, a Hamiltonian $H$, then $X_H$ is complete.
+\end{proposition}
+
+\begin{example}
+    Let $\dot{x} = x^2$, $x(0) = 1$, then $x(t) = {1}/{(1-t)}$ is not defined for all $t \in \R$, so $X(x) = x^2$ is not complete.
+\end{example}
+
+\begin{example}
+    [rotational symmetry]
+    For a Lagrangian $L$ on $C$, assume that $L$ in polar coordinates $(r, \theta)$ does not depend on $\theta$, i.e. $\pdv*{L}{\theta} = 0$.
+    Then, $p_\theta = {\partial L}/{\partial \dot{\theta}}$ (it is called as the angular momentum along the rotational axis) is preserved along the motion.
+\end{example}
+
+\begin{definition}
+    For vector fields $X = (X^1,\dots,X^n)^T, Y = (Y^1,\dots,Y^n)^T$ on $P$, 
+    the \underbar{Lie bracket} or \underbar{commutator} $[X, Y]$ is defined by
+    \begin{align*}
+        [X, Y]^i = \sum_{j=1}^n \left( X^j \pdv{Y^i}{x^j} - Y^j \pdv{X^i}{x^j} \right), \quad i = 1, \dots, n.
+    \end{align*}
+\end{definition}
+
+\begin{proposition}
+    \(    [X, Y] \equiv 0  \iff \sigma^X_t \circ \sigma^Y_s = \sigma^Y_s \circ \sigma^X_t. \)
+\end{proposition}
+\begin{proof}
+    Look Spivak I.
+\end{proof}
+
+\begin{lemma}
+    \(    [X_F, X_G] = -X_{\{F, G\}}. \)
+\end{lemma}
+\begin{proof}
+    Note that
+    \[ X_G F = dF(X_G) = \{F, G\}. \]
+    Then,
+    \begin{align*}
+        X_{\qty{F, G}} H &= dH(X_{\{F, G\}}) = \{H, \{F, G\}\} \\
+        &= \{ \{H, F\}, G\} + \{F, \{H, G\}\} \quad \text{(by Jacobi identity)} \\
+        &= -X_G X_F H + X_F X_G H \\
+        &= -[X_F, X_G] H.
+    \end{align*}
+    For any $H$.
+\end{proof}
+
+\begin{observation}
+    $G$ preserves along flow line of $X_F$ $\iff$ $\{G, F\} \equiv 0$
+\end{observation}
+
+Consider a matrix group $G$ $(\text{O}(n), \SO(n), \text{U}(n), \SU(n))$.
+\begin{lemma}
+    For $g \in \SO(n)$ or $\text{U}(n)$ or $\SU(n)$, then $g = \exp(A)$ for some $A$.
+    \\
+    If $g \in \SO(n)$, then $A$ is real and skew-symmetric.
+    \\
+    If $g \in \text{U}(n)$, then $A$ is complex and skew-Hermitian.
+    \\
+    If $g \in \SU(n)$, then $A$ is complex, skew-Hermitian and traceless.
+\end{lemma}
+
+Assume $G$ acts on $P$. By lemma, any $g \in G$ can be written as $g = \exp(tA)$ for some $A \in \mathfrak{g} = \text{Lie algebra of } G$. Then, a flow generated by $A$ starts from $x \in P$ can be written as
+\begin{align*}
+    t \mapsto \exp(tA) x.
+\end{align*}
+It defines a vector field $\xi_A$ on $P$ by
+\begin{align*}
+    \xi_A(x) = \left. \frac{d}{dt} \right|_{t=0} \exp(tA) x.
+\end{align*}
+This vector field generates action of a one-parameter subgroup $\{\exp(tA) : t \in \R\} \subset G$.
+
+\begin{example}
+    Let $P = \R^2 = (q, p)$ and $G = \SO(2)$ acting on $P$ by rotation.
+    Then, 
+    \[A = \mqty(0 & -1 \\ 1 & 0) \in \mathfrak{so}(2)\] 
+    and 
+    \begin{align*}
+        \mqty(\cos t & -\sin t \\ \sin t & \cos t) \mqty(q \\ p) = \exp(tA) \mqty(q \\ p).
+    \end{align*}
+    So, $\xi_A(q, p) = (-p, q)^T$, and $\xi_A = X_{H_A}$ where $H_A(q, p) = \frac{1}{2}(q^2 + p^2)$.
+\end{example}
+
+\begin{definition}
+    The group action is \underbar{Hamiltonian} if each $\xi_A$ is a Hamiltonian vector field for some Hamiltonian $H_A$.
+\end{definition}
+
+\begin{theorem}
+    [Noether's theorem]
+    Suppose $G$ acts Hamiltonianly on $P$, and a Hamiltonian $H$ is invariant under the action of $G$, i.e. $H(gx) = H(x)$ for all $g \in G$ and $x \in P$.
+    Then, for each $A \in \mathfrak{g} := \text{LieAlg}(G)$, the Hamiltonian $H_A$ is preserved along the flow of $X_H$.
+\end{theorem}
+
+\begin{proof}
+    Take any $A \in \mathfrak{g}$.
+    Then, there is a vector field $\xi_A = X_{H_A}$ for some Hamiltonian $H_A$.
+    Along the flow of $\xi_A$, $H$ is invariant. So,
+    \begin{align*}
+        \qty{H, H_A} = dH(\xi_A) = 0.
+    \end{align*}
+    By observation, $H_A$ is preserved along the flow of $X_H$.
+\end{proof}
+
+\begin{example}
+    For $H = \frac{1}{2}|p|^2 + V(|q|)$ on $P = \R^3 \times \R^3$, $G = \SO(3)$ acts on $P$ by $g(q, p) = (gq, gp)$.
+    Then, $H$ is invariant under the action of $G$. Let $g_t = \exp(tA)$ for skew-symmetric $A \in \mathfrak{so}(3)$.
+    Then, the vector field generated by $A$ is
+    \begin{align*}
+        \xi_A(q, p) = \left. \frac{d}{dt} \right|_{t=0} (g_t q, g_t p) = (Aq, Ap).
+    \end{align*}
+    This is Hamiltonian vector field for $L_A = p^T Aq$, which defines angular momentum.
+\end{example}
+
+\begin{lemma}
+    $\text{div}{X_H} = 0$ for any Hamiltonian $H$.
+\end{lemma}
+\begin{proof}
+    In $C \times C$ notation, $X_H = ([\Omega] \grad{H})$ where $[\Omega] = \mqty(0 & 1 \\ -1 & 0)$.
+    So,
+    \begin{align*}
+        \text{div}{X_H} = \sum_{i=1}^n \pdv{}{q^i} \left( \pdv{H}{p_i} \right) + \sum_{i=1}^n \pdv{}{p_i} \left( -\pdv{H}{q^i} \right) = 0.
+    \end{align*}
+\end{proof}
+
+\begin{proposition}
+    [Liouville's theorem]
+    Hamiltonian flow preserves volume, defined by
+    \begin{align*}
+        D \subset P, \quad \text{vol}(D) = \int_D dqdp.
+    \end{align*}
+\end{proposition}
+
+\begin{proof} 
+    Let us denote $X = X_H$ for simplicity.
+    Then,
+    \begin{align*}
+        \text{vol}(D_t) := \int_{\sigma^X_t(D)} dqdp = \int_D \qty|\det(J(\sigma^X_t))| dqdp.
+    \end{align*}
+    where $J(\sigma^X_t)$ is the Jacobian matrix of $\sigma^X_t$. Up to 1st order,
+    \begin{align*}
+        (\sigma^{X}_\epsilon)^j(x) = x^j + \epsilon X^j(x) + O(\epsilon^2) \implies J(\sigma^{X}_\epsilon)(x) &= I +  \epsilon J(X)(x) + O(\epsilon^2).
+    \end{align*}
+    So, 
+    \begin{align*}
+        \det(J(\sigma^{X}_\epsilon)(x)) &= \det(I + \epsilon J(X)(x) + O(\epsilon^2)) \\
+        &= 1 + \epsilon\text{tr}(J(X)(x)) + O(\epsilon^2) \\
+        &= 1 + \epsilon\text{div}(X)(x) + O(\epsilon^2).
+    \end{align*}
+    Therefore,
+    \begin{align*}
+        \dv{t}(\det(J(\sigma^X_t)(x))) = \text{div} X = 0.
+    \end{align*}
+    So, $\det(J(\sigma^X_t)(x)) \equiv 1$ for all $t$ and $x$.
+    Hence, $\text{vol}(D_t) = \text{vol}(D)$ for all $t$.
+\end{proof}
+
+\begin{theorem}
+    [Poincaré recurrence theorem]
+    Let $D$ be a bounded volume in $P$, and $g : D \to D$ be a volume preserving homeomorphism.
+    Then for an any open set $U \subset D$, there is an $x \in U$ returning to $U$; i.e. $\exists n > 0$ such that $g^n(x) \in U$.
+\end{theorem}
+
+\begin{proof}
+    Consider $U$, $g(U)$, $g^2(U)$, $\dots$ with all same volume $>0$.
+    Assume by contradiction, that $U \cap g^n(U) = \emptyset$ for all $n > 0$, then $g^i(U) \cap g^j(U) = \emptyset$ for all $i \neq j$.
+    So, $\bigcup_{n=0}^\infty g^n(U) \subset D$ is a disjoint union of infinitely many sets with positive volume, which contradicts the boundedness of $D$.
+\end{proof}
+

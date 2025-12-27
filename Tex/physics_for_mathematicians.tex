@@ -1,0 +1,174 @@
+\documentclass[12pt]{report}
+\usepackage[english]{babel}
+\usepackage{sty/scribe}
+\def\breakafterinlinemath{\hskip2pt}
+\usepackage{physics}
+\usepackage[shortlabels]{enumitem}
+\usepackage{tabularx}
+\usepackage{ulem}
+
+\usepackage{dcolumn}
+\newcolumntype{2}{D{.}{c}{2.0}}
+\newcolumntype{C}{>{$}c<{$}}
+
+\usepackage{titlesec}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Physics for Mathematicians},
+    pdfpagemode=FullScreen,
+    }
+
+\usepackage[symbol]{footmisc}
+\usepackage{subfig}
+\usepackage{bbm}
+
+\CJKscale{0.95} %한글 글씨만 줄이기
+\renewcommand{\baselinestretch}{1.5} %행간 늘리기
+
+
+\ReviewType{Lecture Note}
+\ReviewDate{}
+
+\PaperTitle{Physics for Mathematicians}
+\PaperPeriodical{Prof. Otto van Koert\\ Prof. Lee Hun Hee}
+\PaperAuthor{Lee Jaebin}
+
+\titleformat{\chapter}[display]{\normalfont\Huge\fontfamily{qag}\selectfont\bfseries}{Chapter \thechapter.}{0.5em}{}
+\titleformat{\section}{\normalfont\large\bfseries\fontfamily{qag}\selectfont}{\thesection.}{1em}{}
+\titleformat{\subsection}{\normalfont\large\sffamily}{\thesubsection.}{1em}{}
+\titleformat{\subsubsection}{\normalfont\sffamily}{\thesubsubsection.}{1em}{}
+\titleformat{\paragraph}[runin]{\normalfont\bfseries\small\sffamily}{}{1em}{}
+
+\lstset{style=mystyle}
+
+%%% Define a new math font
+\DeclareSymbolFont{boldoperators}{OT1}{cmr}{bx}{n}
+\SetSymbolFont{boldoperators}{bold}{OT1}{cmr}{bx}{n}
+\edef\bar{\unexpanded{\protect\mathaccentV{bar}}\number\symboldoperators16}
+
+
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Alt}{Alt}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\OO}{O}
+\DeclareMathOperator{\diag}{diag}
+%\DeclareMathOperator{\SO}{SO}
+
+\newcommand{\so}{\mathfrak{so}}
+\newcommand{\su}{\mathfrak{su}}
+
+\newcommand{\dq}{\dot{q}}
+\newcommand{\bx}{{\bar{x}}}
+\newcommand{\by}{{\bar{y}}}
+\newcommand{\bv}{{\bar{v}}}
+\newcommand{\be}{{\bar{e}}}
+\newcommand{\bi}{{\bar{i}}}
+\newcommand{\bj}{{\bar{j}}}
+\newcommand{\Id}{{\mathbbm{1}}}
+\newcommand{\bbeta}{{\bar{\beta}}}
+\newcommand{\odo}{\otimes\cdots\otimes}
+\newcommand{\wdw}{\wedge\cdots\wedge}
+\renewcommand{\eps}{\varepsilon}
+\newcommand{\inv}{^{-1}}
+
+\newcommand{\inner}[2]{\left\langle #1, #2 \right\rangle}
+\newcommand{\ipsph}[2]{\langle\langle #1, #2 \rangle\rangle}
+
+\newcommand{\bin}[1][]{{\bar{i_{#1}}}}
+\newcommand{\bjn}[1][]{{\bar{j_{#1}}}}
+
+\setlength{\parindent}{5pt}
+% \numberwithin{equation}{section}
+
+% \renewcommand*{\chapterpagestyle}{empty}
+
+\begin{document}
+
+\pagestyle{fancy}
+\thispagestyle{first}
+
+\MakeScribeTop
+\noindent
+\textbf{\fontfamily{qag}\selectfont Course Description.}
+It is a lecture note for the course \textbf{Physics for Mathematicians} given by Prof. Otto van Koert and Prof. Lee Hun Hee in Autumn 2025 at Seoul National University for junior students in the Department of Mathematical Sciences.
+Prof. Otto teaches classical mechanics part and electrodynamics part, and Prof. Lee teaches quantum mechanics part and statistical mechanics part.
+This lecture requires the knowledge in calculus, linear algebra, introduction to analysis, and differential equations.
+
+% \vspace{3mm}
+% \noindent
+% \textbf{\fontfamily{qag}\selectfont Prerequisites.}
+% Calculus, Linear Algebra, Introduction to Analysis, Differential Equations.
+
+\vspace{4mm}
+\noindent
+\textbf{\fontfamily{qag}\selectfont References.}
+\begin{itemize}
+    \setlength\itemsep{0.2em}
+    \item \textit{Mathematical Methods of Classical Mechanics}, V. I. Arnold, Springer.
+    \item \textit{Mechanics}, L. D. Landau and E. M. Lifshitz, Butterworth-Heinemann.
+    \item \textit{Lecture Notes on Theoretical Physics, Volume 2: Electromagnetism}, D. Tong, Cambridge University.
+    \item \textit{Quantum Theory for Mathematicians}, B. C. Hall, Springer.
+    \item \textit{Statistical Mechanics of Lattice Systems: A Concrete Mathematical Introduction}, S. Friedli, Y. Velenik, Cambridge University Press.
+    \item \textit{Lectures on Mathematical Statistical Mechanics}, S. Adams.
+\end{itemize}
+
+\newpage
+\thispagestyle{first}
+\tableofcontents
+\newpage
+
+\chapter{Classical Mechanics}
+\thispagestyle{first}
+
+\input{lectures/classical/axiom_of_cm_and_constant_of_motion}
+\include{lectures/classical/central_force_problem}
+\include{lectures/classical/least_action_principle_and_non_inertial_frame}
+\include{lectures/classical/Legendre_transformation_and_Hamiltonian}
+\include{lectures/classical/Symmetries}
+\include{lectures/classical/Linearization_and_perturbation}
+\include{lectures/classical/Canonical_transformation}
+\include{lectures/classical/rigid_body}
+
+\chapter{Electrodynamics}
+\thispagestyle{first}
+
+\input{lectures/electro/electrostatics_and_electromagnetism}
+\include{lectures/electro/em_wave}
+\include{lectures/electro/relativity}
+\include{lectures/electro/relativistic_mechanics}
+\include{lectures/electro/relativistic_mechanics_2}
+
+\chapter{Quantum Mechanics}
+\thispagestyle{first}
+\input{lectures/quantum/QM_intro}
+\include{lectures/quantum/state_and_observables}
+\include{lectures/quantum/Schrodinger_equation}
+\include{lectures/quantum/1d_free}
+\include{lectures/quantum/quantum_harmonic_oscillator}
+\include{lectures/quantum/hydrogen_atom}
+\include{lectures/quantum/angular_momentum}
+\include{lectures/quantum/uncertainty_principle}
+
+\chapter{Statistical Mechanics}
+\thispagestyle{first}
+\input{lectures/stat/thermodynamics}
+\include{lectures/stat/statistical_mechanics_intro.tex}
+\include{lectures/stat/thermodynamic_limit.tex}
+
+% \input{lec0930}
+
+\appendix
+\chapter{Problem Sets}
+These solutions are not official ones. If you find any mistakes, please kindly inform me.
+\thispagestyle{first}
+\input{Homeworks/HW1.tex}
+\include{Homeworks/HW2.tex}
+\include{Homeworks/HW3.tex}
+\include{Homeworks/HW4.tex}
+\end{document}
